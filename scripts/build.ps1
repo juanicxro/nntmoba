@@ -1,5 +1,8 @@
 [CmdletBinding()]
 param(
+    [Parameter(Mandatory)]
+    [ValidateSet('Windows', 'LinuxServer')]
+    [string] $Target,
     [string] $Editor = $env:UNITY_EDITOR
 )
 
@@ -20,23 +23,27 @@ if ($executable.Name -ne 'Unity.exe' -or ($executable.VersionInfo.ProductVersion
     throw "Este projeto exige Unity.exe da versão $version."
 }
 
+$build = switch ($Target) {
+    Windows { @{ Platform = 'Win64'; Method = 'Windows'; Kind = 'Player'; Output = 'Builds/Windows/nntmoba.exe' } }
+    LinuxServer { @{ Platform = 'Linux64'; Method = 'LinuxServer'; Kind = 'Server'; Output = 'Builds/LinuxServer/nntmoba.x86_64' } }
+}
 $logs = New-Item -ItemType Directory -Path (Join-Path $project 'Logs') -Force
-$log = Join-Path $logs.FullName "linux-server-build-$([guid]::NewGuid().ToString('N')).log"
+$log = Join-Path $logs.FullName "$Target-build-$([guid]::NewGuid().ToString('N')).log"
 Write-Host "Log do editor: $log"
 $arguments = @(
     '-batchmode', '-nographics', '-quit',
     '-projectPath', ('"{0}"' -f $project),
-    '-buildTarget', 'Linux64', '-standaloneBuildSubtarget', 'Server',
-    '-executeMethod', 'NntMoba.Builds.Builds.LinuxServer',
+    '-buildTarget', $build.Platform, '-standaloneBuildSubtarget', $build.Kind,
+    '-executeMethod', "NntMoba.Builds.Builds.$($build.Method)",
     '-logFile', ('"{0}"' -f $log)
 )
 $process = Start-Process -FilePath $executable.FullName -ArgumentList $arguments -WindowStyle Hidden -PassThru -Wait
 if ($process.ExitCode -ne 0) {
     throw "Unity encerrou com código $($process.ExitCode). Consulte $log"
 }
-$binary = Join-Path $project 'Builds/LinuxServer/nntmoba.x86_64'
+$binary = Join-Path $project $build.Output
 if (-not (Test-Path -LiteralPath $binary -PathType Leaf) -or
-    -not (Select-String -LiteralPath $log -SimpleMatch 'NNTMOBA_LINUX_SERVER_OK' -Quiet)) {
+    -not (Select-String -LiteralPath $log -SimpleMatch "NNTMOBA_BUILD_OK $($build.Output)" -Quiet)) {
     throw "O editor não confirmou a geração do executável nesta execução. Consulte $log"
 }
 Write-Output $binary
