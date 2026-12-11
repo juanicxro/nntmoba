@@ -9,7 +9,8 @@ namespace NntMoba.Server
 
         public bool TryJoin(int connectionId, ArenaPoint spawn)
         {
-            return markers.TryAdd(connectionId, new MarkerState(spawn));
+            return Arena.Contains(spawn.X, spawn.Z) &&
+                markers.TryAdd(connectionId, new MarkerState(spawn));
         }
 
         public bool TryGetMarker(int connectionId, out MarkerState marker)
