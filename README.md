@@ -6,9 +6,9 @@ Linux. Cada jogador controlará um marcador na mesma arena usando mouse ou toque
 
 ## Estado do projeto
 
-O projeto em `game/` usa Unity 6.3 LTS com URP. A cena inicial contém câmera,
-iluminação e perfis gráficos para desktop e mobile. A arena e a conexão entre
-jogadores estão previstas no [plano de desenvolvimento](PLANO.md).
+O projeto em `game/` usa Unity 6.3 LTS com URP. A cena inicial contém uma
+arena de 16 × 8 unidades com duas entradas e uma câmera ortográfica a 60°.
+O [plano de desenvolvimento](PLANO.md) descreve as próximas entregas.
 
 ## Preparar uma cópia local
 
@@ -30,9 +30,14 @@ Em uma cópia limpa, o último comando não exibe arquivos.
    e ative uma licença no computador. A revisão exata fica em
    [ProjectVersion.txt](game/ProjectSettings/ProjectVersion.txt).
 2. No Unity Hub, abra a pasta `game/` e aguarde a importação dos pacotes.
-3. Abra `Assets/Scenes/SampleScene.unity`, entre em Play Mode e confira se
-   a câmera exibe o céu sem erros no Console.
-4. Saia do Play Mode, feche o editor e execute `git status --short` na raiz.
+3. Abra `Assets/Scenes/SampleScene.unity` e entre em Play Mode. Na janela Game,
+   alterne entre 1920 × 1080 e 2400 × 1080. Confira os quatro cantos do piso,
+   o centro e as duas entradas circulares, uma turquesa e outra coral.
+   Verifique se não há erros no Console.
+4. Clique com o botão esquerdo ou toque no piso. O marcador deve partir
+   da entrada turquesa e parar no destino. Um clique fora da arena durante
+   o trajeto deve manter o destino anterior.
+5. Saia do Play Mode, feche o editor e execute `git status --short` na raiz.
    O resultado esperado é uma cópia limpa.
 
 Para preparar os builds Linux no Windows, inclua os módulos **Linux Build
@@ -47,6 +52,8 @@ Ambos dependem de `NntMoba.Simulation` e podem ser compilados separadamente.
 
 No editor, abra **Window → General → Test Runner** e execute **EditMode → Run All**.
 Os testes em `Tests/EditMode/` não precisam de uma cena aberta nem de conexão de rede.
+Em **PlayMode → Run All**, os testes de ponteiro simulam mouse e touchscreen
+com e sem uma interface sobre o piso.
 
 ## Testar conexão direta
 
