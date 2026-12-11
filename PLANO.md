@@ -4,7 +4,7 @@ O primeiro marco é conectar dois clientes a um servidor Linux, mover um marcado
 
 ## Preparação
 
-- [ ] **Antes da PR 01** — usar este plano como primeiro commit na branch base e configurar o remoto quando disponível. O repositório começou sem histórico.
+- [x] **Antes da PR 01** — plano publicado no primeiro commit da `main` e remoto `origin` configurado.
 - [ ] **Antes da PR 02** — escolher e registrar a versão exata do Unity 6 LTS após conferir a compatibilidade com FishNet e os módulos de build disponíveis.
 - [ ] **Antes dos testes em dispositivos** — reservar um Android e um iPhone, além de acesso a macOS, Xcode e assinatura para instalar no iPhone.
 

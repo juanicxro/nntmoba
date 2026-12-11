@@ -1,0 +1,44 @@
+# Unity project
+/game/[Ll]ibrary/
+/game/[Tt]emp/
+/game/[Oo]bj/
+/game/[Bb]uild/
+/game/[Bb]uilds/
+/game/[Ll]ogs/
+/game/[Uu]ser[Ss]ettings/
+/game/[Mm]emoryCaptures/
+/game/[Rr]ecordings/
+/game/.utmp/
+/game/[Ee]xported[Oo]bj/
+/game/sysinfo.txt
+/game/crashlytics-build.properties
+
+# IDE and Unity-generated project files
+.vs/
+.idea/
+/game/*.csproj
+/game/*.sln
+/game/*.slnx
+/game/*.user
+/game/*.userprefs
+/game/*.suo
+/game/*.pidb
+/game/*.booproj
+/game/*.unityproj
+
+# Local credentials and packages
+.env
+.env.local
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.apk
+*.aab
+*.ipa
+*.unitypackage
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
