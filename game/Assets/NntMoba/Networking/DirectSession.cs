@@ -18,14 +18,20 @@ namespace NntMoba.Networking
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
         {
-            if (SceneManager.GetActiveScene().path != "Assets/Scenes/SampleScene.unity")
-                return;
-
 #if UNITY_SERVER && !UNITY_EDITOR
-            const bool dedicated = true;
+            bool dedicated = true;
 #else
-            const bool dedicated = false;
+            bool dedicated = false;
 #endif
+            if (SceneManager.GetActiveScene().path != "Assets/Scenes/SampleScene.unity")
+            {
+                if (dedicated)
+                {
+                    Debug.LogError("Servidor iniciado sem a cena da arena.");
+                    Application.Quit(2);
+                }
+                return;
+            }
             ConnectionOptions options;
             try
             {
