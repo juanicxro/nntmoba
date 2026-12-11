@@ -38,6 +38,16 @@ Em uma cópia limpa, o último comando não exibe arquivos.
 Para preparar os builds Linux no Windows, inclua os módulos **Linux Build
 Support (Mono)** e **Linux Dedicated Server Build Support** no editor.
 
+## Assemblies e testes
+
+O código em `game/Assets/NntMoba/` separa a simulação em C# puro das
+responsabilidades do servidor e do cliente. O servidor associa cada conexão
+a um marcador. O cliente converte as coordenadas XZ da arena em posições 3D.
+Ambos dependem de `NntMoba.Simulation` e podem ser compilados separadamente.
+
+No editor, abra **Window → General → Test Runner** e execute **EditMode → Run All**.
+Os testes em `Tests/EditMode/` não precisam de uma cena aberta nem de conexão de rede.
+
 ## Versionar alterações do Unity
 
 - Inclua os arquivos de `game/Assets/` e seus `.meta` na mesma alteração.
