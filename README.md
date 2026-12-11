@@ -130,8 +130,8 @@ computador local. Encerre com Ctrl+C e confira o log de desligamento.
 
 1. Gere os dois builds acima a partir do mesmo commit. Registre a saída de
    `git rev-parse HEAD`, `[Environment]::OSVersion.Version` e `docker version`.
-2. Inicie o servidor Linux no Docker e aguarde `Servidor: Started`. Feche
-   eventuais servidores locais que já estejam usando a porta 7777.
+2. Feche os servidores de teste que já estejam usando a porta 7777.
+   Inicie o servidor Linux no Docker e aguarde `Servidor: Started`.
 3. Em outro terminal, abra duas janelas em sequência. Aguarde a mensagem
    `Conectado` da primeira antes de abrir a segunda.
 
