@@ -14,6 +14,7 @@ namespace NntMoba.Networking
         private bool authenticated;
         private bool quitting;
         private string status;
+        private ConnectionPanel panel;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
@@ -46,13 +47,13 @@ namespace NntMoba.Networking
             if (options.Role == SessionRole.Offline)
             {
                 if (Application.isMobilePlatform || Array.IndexOf(Environment.GetCommandLineArgs(), "-mobaLobby") >= 0)
-                    new GameObject("LAN").AddComponent<ConnectionPanel>();
+                    new GameObject("LAN", typeof(RectTransform), typeof(ConnectionPanel));
                 return;
             }
             StartNetwork(options);
         }
 
-        internal static void StartNetwork(ConnectionOptions options)
+        internal static DirectSession StartNetwork(ConnectionOptions options, ConnectionPanel panel = null)
         {
             var root = new GameObject("Direct session");
             root.SetActive(false);
@@ -62,7 +63,9 @@ namespace NntMoba.Networking
             session.prefabs = ScriptableObject.CreateInstance<SinglePrefabObjects>();
             session.manager.SpawnablePrefabs = session.prefabs;
             root.SetActive(true);
+            session.panel = panel;
             session.StartSession(options);
+            return session;
         }
 
         private void StartSession(ConnectionOptions options)
@@ -85,8 +88,16 @@ namespace NntMoba.Networking
             {
                 manager.ClientManager.OnClientConnectionState += OnClientState;
                 manager.ClientManager.OnAuthenticated += OnAuthenticated;
-                if (!manager.ClientManager.StartConnection(options.Address, options.Port))
-                    SetStatus("Falha ao iniciar conexão");
+                Connect(options);
+            }
+        }
+
+        internal void Connect(ConnectionOptions options)
+        {
+            if (!manager.ClientManager.StartConnection(options.Address, options.Port))
+            {
+                SetStatus("Falha ao iniciar conexão");
+                panel?.SetConnected(false, status);
             }
         }
 
@@ -118,6 +129,8 @@ namespace NntMoba.Networking
                     ClearViews();
                     SetStatus(authenticated ? "Desconectado" : "Falha de conexão");
                     authenticated = false;
+                    if (!quitting && panel != null)
+                        panel.SetConnected(false, status);
                     break;
             }
         }
@@ -125,6 +138,7 @@ namespace NntMoba.Networking
         private void OnAuthenticated()
         {
             authenticated = true;
+            panel?.SetConnected(true, status);
             SetStatus($"Conectado · jogador {manager.ClientManager.Connection.ClientId}");
         }
 
@@ -141,12 +155,6 @@ namespace NntMoba.Networking
             float scale = Mathf.Max(1, safe.height / 540f);
             var style = new GUIStyle(GUI.skin.label) { fontSize = Mathf.RoundToInt(14 * scale) };
             GUI.Label(new Rect(safe.x + 12, Screen.height - safe.yMax + 4, safe.width - 24, 32 * scale), status, style);
-            if (!authenticated && manager.ClientManager != null &&
-                manager.TransportManager.Transport.GetConnectionState(false) == LocalConnectionState.Stopped &&
-                !manager.ServerManager.Started &&
-                GUI.Button(new Rect(safe.center.x - 100 * scale, Screen.height - safe.center.y - 24 * scale,
-                    200 * scale, 48 * scale), "Reconectar"))
-                manager.ClientManager.StartConnection();
         }
 #endif
 
