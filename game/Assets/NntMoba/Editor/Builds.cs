@@ -15,6 +15,12 @@ namespace NntMoba.Builds
         public static void Windows() => Build(BuildTarget.StandaloneWindows64,
             StandaloneBuildSubtarget.Player, "Builds/Windows/nntmoba.exe");
 
+        public static void Android()
+        {
+            EditorUserBuildSettings.buildAppBundle = false;
+            Build(BuildTarget.Android, StandaloneBuildSubtarget.Player, "Builds/Android/nntmoba.apk");
+        }
+
         private static void Build(BuildTarget target, StandaloneBuildSubtarget subtarget, string output)
         {
             var scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled)

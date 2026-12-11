@@ -34,9 +34,6 @@ namespace NntMoba.Networking
                 Application.Quit(2);
                 return;
             }
-            if (options.Role == SessionRole.Offline)
-                return;
-
             if (SceneManager.GetActiveScene().path != "Assets/Scenes/SampleScene.unity")
             {
                 if (options.Role == SessionRole.Server)
@@ -46,6 +43,17 @@ namespace NntMoba.Networking
                 }
                 return;
             }
+            if (options.Role == SessionRole.Offline)
+            {
+                if (Application.isMobilePlatform || Array.IndexOf(Environment.GetCommandLineArgs(), "-mobaLobby") >= 0)
+                    new GameObject("LAN").AddComponent<ConnectionPanel>();
+                return;
+            }
+            StartNetwork(options);
+        }
+
+        internal static void StartNetwork(ConnectionOptions options)
+        {
             var root = new GameObject("Direct session");
             root.SetActive(false);
             var session = root.AddComponent<DirectSession>();
@@ -129,7 +137,16 @@ namespace NntMoba.Networking
 #if !UNITY_SERVER
         private void OnGUI()
         {
-            GUI.Label(new Rect(16, 12, 360, 30), status);
+            var safe = Screen.safeArea;
+            float scale = Mathf.Max(1, safe.height / 540f);
+            var style = new GUIStyle(GUI.skin.label) { fontSize = Mathf.RoundToInt(14 * scale) };
+            GUI.Label(new Rect(safe.x + 12, Screen.height - safe.yMax + 4, safe.width - 24, 32 * scale), status, style);
+            if (!authenticated && manager.ClientManager != null &&
+                manager.TransportManager.Transport.GetConnectionState(false) == LocalConnectionState.Stopped &&
+                !manager.ServerManager.Started &&
+                GUI.Button(new Rect(safe.center.x - 100 * scale, Screen.height - safe.center.y - 24 * scale,
+                    200 * scale, 48 * scale), "Reconectar"))
+                manager.ClientManager.StartConnection();
         }
 #endif
 

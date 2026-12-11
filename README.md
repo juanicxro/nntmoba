@@ -150,6 +150,30 @@ Select-String -Path game/Logs/player*.log -SimpleMatch '[NntMoba] Repouso'
 5. Encerre os clientes e depois o servidor. Registre o resultado, incluindo
    quaisquer erros do Console. Não publique logs completos com dados locais.
 
+## Validar Android com um desktop
+
+1. Instale **Android Build Support** com SDK, NDK r27c e OpenJDK 17 pelo Unity.
+   Gere o APK no Windows com `./scripts/build.ps1 -Target Android`. O alvo é
+   IL2CPP para ARM64 e x86_64, com SDK 36. O emulador serve como teste preliminar.
+2. Conecte um aparelho físico com depuração USB autorizada. Confira o destino
+   em `adb devices -l` e use o identificador do aparelho no comando abaixo.
+
+```powershell
+adb -s SERIAL install -r game/Builds/Android/nntmoba.apk
+```
+
+3. Ligue o aparelho à mesma rede local do computador. No exemplo Docker,
+   substitua `127.0.0.1` no mapeamento UDP pelo IPv4 da interface de rede
+   do computador. Use esse mesmo IP no cliente desktop e no celular.
+4. Abra o jogo, preencha o IPv4 e a porta e toque em **Conectar**. Para conferir
+   a tela de entrada no desktop, inicie o player com `-mobaLobby`.
+5. Mova os dois jogadores e compare os logs conforme o roteiro anterior.
+   No Android, use `adb -s SERIAL logcat -s Unity`. Confira as duas orientações
+   horizontais, o recorte da tela e se o toque na interface preserva o destino.
+   Interrompa e reinicie o servidor e toque em **Reconectar**.
+6. Registre commit, modelo, versão do Android e resultado. Ao compartilhar
+   as evidências, omita o número de série do aparelho.
+
 ## Versionar alterações do Unity
 
 - Inclua os arquivos de `game/Assets/` e seus `.meta` na mesma alteração.
