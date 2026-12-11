@@ -5,7 +5,7 @@ O primeiro marco é conectar dois clientes a um servidor Linux, mover um marcado
 ## Preparação
 
 - [x] **Antes da PR 01** — plano publicado no primeiro commit da `main` e remoto `origin` configurado.
-- [ ] **Antes da PR 02** — escolher e registrar a versão exata do Unity 6 LTS após conferir a compatibilidade com FishNet e os módulos de build disponíveis.
+- [x] **Antes da PR 02** — [Unity 6.3 LTS 6000.3.30f1](https://unity.com/releases/editor/whats-new/6000.3.30f1). O catálogo para Windows inclui Android, iOS, Linux Mono, servidor Linux e macOS Mono. O [manifesto do FishNet 4.7.5](https://github.com/FirstGearGames/FishNet/blob/4.7.5/Assets/FishNet/package.json) exige Unity 2021.3 ou superior. A PR 08 deve confirmar a compatibilidade em execução.
 - [ ] **Antes dos testes em dispositivos** — reservar um Android e um iPhone, além de acesso a macOS, Xcode e assinatura para instalar no iPhone.
 
 ## PRs
