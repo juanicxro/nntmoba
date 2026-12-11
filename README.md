@@ -6,9 +6,9 @@ Linux. Cada jogador controlará um marcador na mesma arena usando mouse ou toque
 
 ## Estado do projeto
 
-O projeto em `game/` usa Unity 6.3 LTS com URP. A cena inicial contém câmera,
-iluminação e perfis gráficos para desktop e mobile. A arena e a conexão entre
-jogadores estão previstas no [plano de desenvolvimento](PLANO.md).
+O projeto em `game/` usa Unity 6.3 LTS com URP. A cena inicial contém uma
+arena de 16 × 8 unidades com duas entradas e uma câmera ortográfica a 60°.
+O [plano de desenvolvimento](PLANO.md) descreve as próximas entregas.
 
 ## Preparar uma cópia local
 
@@ -30,8 +30,10 @@ Em uma cópia limpa, o último comando não exibe arquivos.
    e ative uma licença no computador. A revisão exata fica em
    [ProjectVersion.txt](game/ProjectSettings/ProjectVersion.txt).
 2. No Unity Hub, abra a pasta `game/` e aguarde a importação dos pacotes.
-3. Abra `Assets/Scenes/SampleScene.unity`, entre em Play Mode e confira se
-   a câmera exibe o céu sem erros no Console.
+3. Abra `Assets/Scenes/SampleScene.unity` e entre em Play Mode. Na janela Game,
+   alterne entre 1920 × 1080 e 2400 × 1080. Confira os quatro cantos do piso,
+   o centro e as duas entradas circulares, uma turquesa e outra coral.
+   Verifique se não há erros no Console.
 4. Saia do Play Mode, feche o editor e execute `git status --short` na raiz.
    O resultado esperado é uma cópia limpa.
 
