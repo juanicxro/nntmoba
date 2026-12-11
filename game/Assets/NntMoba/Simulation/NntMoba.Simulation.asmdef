@@ -1,0 +1,6 @@
+{
+    "name": "NntMoba.Simulation",
+    "rootNamespace": "NntMoba.Simulation",
+    "references": [],
+    "noEngineReferences": true
+}
