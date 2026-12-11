@@ -48,6 +48,34 @@ Ambos dependem de `NntMoba.Simulation` e podem ser compilados separadamente.
 No editor, abra **Window → General → Test Runner** e execute **EditMode → Run All**.
 Os testes em `Tests/EditMode/` não precisam de uma cena aberta nem de conexão de rede.
 
+## Integração contínua
+
+O [workflow de testes](.github/workflows/tests.yml) verifica PRs para `main`.
+O job `simulation` usa o SDK .NET 10 para executar os testes da lógica em C#
+e publica `simulation.trx`. Para reproduzir na raiz do repositório, execute
+`dotnet test tests/Simulation.Tests`.
+
+O job `editmode` executa o projeto completo no Unity e publica o XML do
+Test Runner. A imagem do editor está fixada por versão e digest no workflow.
+Ao atualizar o editor, atualize também essa referência.
+
+Para ativar o Unity no GitHub, siga a [documentação de ativação do GameCI](https://game.ci/docs/github/activation/).
+Em **Settings → Secrets and variables → Actions**, configure `UNITY_EMAIL` e
+`UNITY_PASSWORD` da conta de CI, mais **uma** opção de licença compatível:
+
+- `UNITY_LICENSE` com o conteúdo do arquivo de licença Personal.
+- `UNITY_SERIAL` com o serial da licença profissional.
+
+Mantenha esses valores fora do Git, dos logs e dos comentários de PR.
+Sem os segredos, a etapa de ativação falha antes do download do editor.
+Em PRs de forks, apenas `simulation` roda. Para validar o EditMode de uma
+contribuição externa, revise o código antes de levá-lo a uma branch interna.
+
+Para verificar a propagação de falhas, crie uma PR de teste com uma asserção
+deliberadamente incorreta em `MarkerStateTests.cs`. Confirme a falha de
+ambos os jobs e baixe os relatórios em **Actions → Summary → Artifacts**.
+Restaure a asserção e confira se os dois jobs passam no commit corrigido.
+
 ## Versionar alterações do Unity
 
 - Inclua os arquivos de `game/Assets/` e seus `.meta` na mesma alteração.

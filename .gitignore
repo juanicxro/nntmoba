@@ -13,6 +13,11 @@
 /game/sysinfo.txt
 /game/crashlytics-build.properties
 
+# Standalone simulation tests
+/tests/**/bin/
+/tests/**/obj/
+/tests/**/TestResults/
+
 # IDE and Unity-generated project files
 .vs/
 .idea/
