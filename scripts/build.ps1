@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('Windows', 'LinuxServer')]
+    [ValidateSet('Windows', 'LinuxServer', 'Android')]
     [string] $Target,
     [string] $Editor = $env:UNITY_EDITOR
 )
@@ -24,6 +24,7 @@ if ($executable.Name -ne 'Unity.exe' -or ($executable.VersionInfo.ProductVersion
 }
 
 $build = switch ($Target) {
+    Android { @{ Platform = 'Android'; Method = 'Android'; Output = 'Builds/Android/nntmoba.apk' } }
     Windows { @{ Platform = 'Win64'; Method = 'Windows'; Kind = 'Player'; Output = 'Builds/Windows/nntmoba.exe' } }
     LinuxServer { @{ Platform = 'Linux64'; Method = 'LinuxServer'; Kind = 'Server'; Output = 'Builds/LinuxServer/nntmoba.x86_64' } }
 }
@@ -33,10 +34,13 @@ Write-Host "Log do editor: $log"
 $arguments = @(
     '-batchmode', '-nographics', '-quit',
     '-projectPath', ('"{0}"' -f $project),
-    '-buildTarget', $build.Platform, '-standaloneBuildSubtarget', $build.Kind,
+    '-buildTarget', $build.Platform,
     '-executeMethod', "NntMoba.Builds.Builds.$($build.Method)",
     '-logFile', ('"{0}"' -f $log)
 )
+if ($build.Kind) {
+    $arguments += @('-standaloneBuildSubtarget', $build.Kind)
+}
 $process = Start-Process -FilePath $executable.FullName -ArgumentList $arguments -WindowStyle Hidden -PassThru -Wait
 if ($process.ExitCode -ne 0) {
     throw "Unity encerrou com código $($process.ExitCode). Consulte $log"
