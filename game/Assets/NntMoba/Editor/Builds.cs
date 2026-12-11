@@ -29,7 +29,7 @@ namespace NntMoba.Builds
             if (report.summary.result != BuildResult.Succeeded || !File.Exists(output))
                 throw new BuildFailedException($"Build {report.summary.result}: {report.summary.totalErrors} erro(s).");
 
-            Debug.Log($"Servidor Linux gerado em {Path.GetFullPath(output)}");
+            Debug.Log($"NNTMOBA_LINUX_SERVER_OK {Path.GetFullPath(output)}");
         }
     }
 }

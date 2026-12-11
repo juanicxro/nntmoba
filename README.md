@@ -82,7 +82,7 @@ a Unity CLI. Se preferir, passe o caminho de `Unity.exe` em `-Editor`.
 ./scripts/build-linux-server.ps1
 ```
 
-O log fica em `game/Logs/linux-server-build.log`. Copie a pasta
+Cada execução informa o caminho do log em `game/Logs/`. Copie a pasta
 `game/Builds/LinuxServer/` inteira para Linux x86_64. Dentro dela, execute:
 
 ```sh
