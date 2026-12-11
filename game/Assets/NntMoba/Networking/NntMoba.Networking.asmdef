@@ -1,5 +1,5 @@
 {
     "name": "NntMoba.Networking",
     "rootNamespace": "NntMoba.Networking",
-    "references": ["FishNet.Runtime"]
+    "references": ["FishNet.Runtime", "NntMoba.Client", "NntMoba.Server", "NntMoba.Simulation"]
 }

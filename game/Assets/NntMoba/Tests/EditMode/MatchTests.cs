@@ -9,29 +9,45 @@ namespace NntMoba.Simulation.Tests
         public void DuplicateJoinDoesNotReplaceAnExistingMarker()
         {
             var match = new Match();
-            var spawn = new ArenaPoint(2, 1);
-            Assert.That(match.TryJoin(1, spawn), Is.True);
-            Assert.That(match.TryJoin(1, new ArenaPoint(-3, 0)), Is.False);
-            Assert.That(match.TryGetMarker(1, out var marker), Is.True);
-            Assert.That(marker.Position, Is.EqualTo(spawn));
+            Assert.That(match.TryJoin(0), Is.True);
+            var original = match.Find(0);
+            Assert.That(match.TryJoin(0), Is.False);
+            Assert.That(match.Find(0), Is.SameAs(original));
+            Assert.That(match.Right, Is.Null);
         }
 
         [Test]
-        public void RejoiningCreatesANewMarkerWithoutReplacingTheOtherPlayer()
+        public void OnlyTwoDistinctValidConnectionsHaveSlots()
         {
             var match = new Match();
-            match.TryJoin(1, default);
-            match.TryJoin(2, default);
-            match.TryGetMarker(2, out var other);
-            Assert.That(match.Leave(1), Is.True);
-            Assert.That(match.TryGetMarker(1, out _), Is.False);
+            Assert.That(match.TryJoin(-1), Is.False);
+            Assert.That(match.TryJoin(3), Is.True);
+            Assert.That(match.TryJoin(10), Is.True);
+            Assert.That(match.Left.Marker.Position.X, Is.EqualTo(-Arena.SpawnOffset));
+            Assert.That(match.Right.Marker.Position.X, Is.EqualTo(Arena.SpawnOffset));
+            Assert.That(match.TryJoin(12), Is.False);
+            Assert.That(match.Find(12), Is.Null);
+        }
 
-            var spawn = new ArenaPoint(4, -1);
-            Assert.That(match.TryJoin(1, spawn), Is.True);
-            match.TryGetMarker(1, out var player);
-            Assert.That(player.Position, Is.EqualTo(spawn));
-            match.TryGetMarker(2, out var remaining);
-            Assert.That(remaining, Is.SameAs(other));
+        [TestCase(1, 1)]
+        [TestCase(1, 42)]
+        [TestCase(2, 42)]
+        public void RejoiningReusesOnlyTheVacantSlot(int leavingId, int returningId)
+        {
+            var match = new Match();
+            match.TryJoin(1);
+            match.TryJoin(2);
+            var original = match.Find(leavingId);
+            int remainingId = 3 - leavingId;
+            var other = match.Find(remainingId);
+            Assert.That(match.Leave(leavingId), Is.True);
+            Assert.That(match.Leave(leavingId), Is.False);
+            Assert.That(match.Find(leavingId), Is.Null);
+            Assert.That(match.TryJoin(returningId), Is.True);
+            var replacement = match.Find(returningId);
+            Assert.That(replacement, Is.Not.SameAs(original));
+            Assert.That(replacement.Marker.Position, Is.EqualTo(original.Marker.Position));
+            Assert.That(match.Find(remainingId), Is.SameAs(other));
         }
     }
 }

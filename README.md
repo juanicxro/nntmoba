@@ -79,6 +79,15 @@ padrão em `127.0.0.1:7777` (UDP). Para testar em uma rede local, use
 `-mobaBind` com o IPv4 da interface do servidor e passe esse mesmo endereço
 em `-mobaConnect` no cliente. Use a mesma porta nos dois processos.
 
+### Conferir os dois jogadores
+
+Abra duas instâncias do cliente com o mesmo endereço e arquivos de log
+diferentes. O primeiro jogador ocupa o círculo turquesa e o segundo, o coral.
+Cada tela deve mostrar os mesmos dois marcadores. Um terceiro cliente é
+recusado enquanto a arena estiver cheia. Feche o primeiro cliente, espere
+o servidor registrar a saída e abra-o novamente. Apenas o marcador turquesa
+deve desaparecer e voltar. O marcador coral permanece na arena.
+
 ## Versionar alterações do Unity
 
 - Inclua os arquivos de `game/Assets/` e seus `.meta` na mesma alteração.

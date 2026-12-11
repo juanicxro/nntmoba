@@ -71,7 +71,6 @@ namespace NntMoba.Simulation.Tests
         public void CannotStartOutsideTheArena()
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => new MarkerState(new ArenaPoint(0f, 5f)));
-            Assert.That(new Server.Match().TryJoin(1, new ArenaPoint(9f, 0f)), Is.False);
         }
     }
 }
