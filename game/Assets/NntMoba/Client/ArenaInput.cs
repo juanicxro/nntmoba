@@ -12,18 +12,44 @@ namespace NntMoba.Client
     {
         private readonly List<RaycastResult> hits = new List<RaycastResult>();
         private Camera view;
+        private InputAction press;
+        private Vector2? pendingPress;
 
         private void Awake()
         {
             view = GetComponent<Camera>();
+            press = new InputAction("Destination", InputActionType.Button);
+            press.AddBinding("<Mouse>/leftButton");
+            press.AddBinding("<Touchscreen>/primaryTouch/press");
+            press.performed += CapturePress;
+        }
+
+        private void OnEnable() => press.Enable();
+
+        private void OnDisable()
+        {
+            press.Disable();
+            pendingPress = null;
+        }
+
+        private void OnDestroy() => press.Dispose();
+
+        private void CapturePress(InputAction.CallbackContext context)
+        {
+            Vector2 position = context.control.device is Touchscreen screen
+                ? screen.primaryTouch.startPosition.ReadValue()
+                : ((Mouse)context.control.device).position.ReadValue();
+            pendingPress = IsOverUI(position) ? null : position;
         }
 
         public bool TryReadDestination(out ArenaPoint destination)
         {
             destination = default;
-            if (!isActiveAndEnabled || !TryReadPress(out var position) || IsOverUI(position))
+            if (!isActiveAndEnabled || !pendingPress.HasValue)
                 return false;
 
+            Vector2 position = pendingPress.Value;
+            pendingPress = null;
             return TryProject(view.ScreenPointToRay(position), out destination);
         }
 
@@ -40,26 +66,6 @@ namespace NntMoba.Client
 
             destination = ArenaProjection.FromWorld(point);
             return true;
-        }
-
-        private static bool TryReadPress(out Vector2 position)
-        {
-            var touch = Touchscreen.current?.primaryTouch;
-            if (touch != null && touch.press.wasPressedThisFrame)
-            {
-                position = touch.startPosition.ReadValue();
-                return true;
-            }
-
-            var mouse = Mouse.current;
-            if (mouse != null && mouse.leftButton.wasPressedThisFrame)
-            {
-                position = mouse.position.ReadValue();
-                return true;
-            }
-
-            position = default;
-            return false;
         }
 
         private bool IsOverUI(Vector2 position)

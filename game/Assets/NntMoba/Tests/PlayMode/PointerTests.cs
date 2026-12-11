@@ -40,6 +40,9 @@ namespace NntMoba.PlayMode.Tests
                 {
                     var state = new MouseState { position = position };
                     InputSystem.QueueStateEvent(device, state.WithButton(MouseButton.Left));
+                    // The pointer moves to an uncovered pixel before the next Update.
+                    state.position = camera.WorldToScreenPoint(new Vector3(-1, 0, -1));
+                    InputSystem.QueueStateEvent(device, state.WithButton(MouseButton.Left));
                 }
 
                 InputSystem.Update();
@@ -66,9 +69,10 @@ namespace NntMoba.PlayMode.Tests
             panel.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
             var image = new GameObject("Blocker", typeof(Image)).GetComponent<Image>();
             image.transform.SetParent(panel.transform, false);
-            image.rectTransform.anchorMin = Vector2.zero;
+            image.rectTransform.anchorMin = new Vector2(0.5f, 0);
             image.rectTransform.anchorMax = Vector2.one;
             image.rectTransform.sizeDelta = Vector2.zero;
+            image.rectTransform.anchoredPosition = Vector2.zero;
             Canvas.ForceUpdateCanvases();
         }
     }
