@@ -4,7 +4,7 @@ namespace NntMoba.Simulation
     {
         public const float HalfWidth = 8f;
         public const float HalfDepth = 4f;
-        public const float MovementSpeed = 4f;
+        public const float SpawnOffset = 6f;
 
         public static bool Contains(float x, float z)
         {

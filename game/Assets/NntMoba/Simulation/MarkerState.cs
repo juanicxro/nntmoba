@@ -4,6 +4,8 @@ namespace NntMoba.Simulation
 {
     public sealed class MarkerState
     {
+        public const float MovementSpeed = 4f;
+
         public ArenaPoint Position { get; private set; }
         public ArenaPoint Destination { get; private set; }
 
@@ -33,7 +35,7 @@ namespace NntMoba.Simulation
             double dx = Destination.X - (double)Position.X;
             double dz = Destination.Z - (double)Position.Z;
             double distance = Math.Sqrt(dx * dx + dz * dz);
-            double travel = Arena.MovementSpeed * (double)seconds;
+            double travel = MovementSpeed * (double)seconds;
             if (travel >= distance)
             {
                 Position = Destination;
