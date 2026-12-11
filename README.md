@@ -50,7 +50,7 @@ Os testes em `Tests/EditMode/` não precisam de uma cena aberta nem de conexão 
 
 ## Integração contínua
 
-O [workflow de testes](.github/workflows/tests.yml) verifica PRs para `main`.
+O [workflow de testes](.github/workflows/tests.yml) verifica cada PR.
 O job `simulation` usa o SDK .NET 10 para executar os testes da lógica em C#
 e publica `simulation.trx`. Para reproduzir na raiz do repositório, execute
 `dotnet test tests/Simulation.Tests`.
