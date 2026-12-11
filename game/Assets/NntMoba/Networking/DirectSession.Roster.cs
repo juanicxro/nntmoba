@@ -15,8 +15,11 @@ namespace NntMoba.Networking
         private void InitializeRoster(SessionRole role)
         {
             var template = FindFirstObjectByType<LocalMarker>();
-            template.enabled = false;
-            template.gameObject.SetActive(false);
+            if (template != null)
+            {
+                template.enabled = false;
+                template.gameObject.SetActive(false);
+            }
             if (role == SessionRole.Server)
             {
                 match = new Match();
@@ -25,6 +28,8 @@ namespace NntMoba.Networking
                 return;
             }
 
+            if (template == null)
+                throw new System.InvalidOperationException("A cena do cliente precisa de um marcador local.");
             leftView = template.gameObject;
             rightView = Instantiate(leftView);
             var colors = new MaterialPropertyBlock();
@@ -65,6 +70,7 @@ namespace NntMoba.Networking
                 Left = MarkerSnapshot.From(match.Left),
                 Right = MarkerSnapshot.From(match.Right)
             };
+            LogPositions(snapshot);
             foreach (var connection in manager.ServerManager.Clients.Values)
                 if (connection.IsActive && match.Find(connection.ClientId) != null)
                     manager.ServerManager.Broadcast(connection, snapshot);
@@ -72,6 +78,7 @@ namespace NntMoba.Networking
 
         private void ReceiveSnapshot(MatchSnapshot snapshot, Channel channel)
         {
+            LogPositions(snapshot);
             Apply(leftView, snapshot.Left);
             Apply(rightView, snapshot.Right);
         }
@@ -83,9 +90,11 @@ namespace NntMoba.Networking
                 view.SetActive(false);
                 return;
             }
-            view.name = $"Player {marker.ConnectionId}";
+            if (!view.activeSelf)
+                view.name = $"Player {marker.ConnectionId}";
             view.transform.position = new Vector3(marker.X, 0.35f, marker.Z);
-            view.SetActive(true);
+            if (!view.activeSelf)
+                view.SetActive(true);
         }
 
         private void ClearViews()

@@ -41,6 +41,32 @@ namespace NntMoba.Server
             return Right?.ConnectionId == connectionId ? Right : null;
         }
 
+        public bool TryMove(int senderId, float x, float z)
+        {
+            return Find(senderId)?.Marker.TrySetDestination(x, z) == true;
+        }
+
+        public bool Step(float seconds)
+        {
+            bool leftMoved = Advance(Left, seconds);
+            bool rightMoved = Advance(Right, seconds);
+            return leftMoved || rightMoved;
+        }
+
+        private static bool Advance(Player player, float seconds)
+        {
+            if (player == null)
+                return false;
+
+            var marker = player.Marker;
+            var before = marker.Position;
+            if (before.X == marker.Destination.X && before.Z == marker.Destination.Z)
+                return false;
+
+            marker.Step(seconds);
+            return before.X != marker.Position.X || before.Z != marker.Position.Z;
+        }
+
         public bool Leave(int connectionId)
         {
             if (Left?.ConnectionId == connectionId)
