@@ -79,6 +79,38 @@ padrão em `127.0.0.1:7777` (UDP). Para testar em uma rede local, use
 `-mobaBind` com o IPv4 da interface do servidor e passe esse mesmo endereço
 em `-mobaConnect` no cliente. Use a mesma porta nos dois processos.
 
+## Servidor dedicado Linux
+
+No Windows, feche o editor e execute na raiz com o módulo **Linux Dedicated
+Server Build Support** instalado. O script procura a versão fixada usando
+a Unity CLI. Se preferir, passe o caminho de `Unity.exe` em `-Editor`.
+
+```powershell
+./scripts/build-linux-server.ps1
+```
+
+Cada execução informa o caminho do log em `game/Logs/`. Copie a pasta
+`game/Builds/LinuxServer/` inteira para Linux x86_64. Dentro dela, execute:
+
+```sh
+chmod +x nntmoba.x86_64
+./nntmoba.x86_64 -batchmode -nographics -mobaPort 7777 -logFile -
+```
+
+Para testar a partir do Windows com Docker Desktop em modo Linux, execute
+na raiz do projeto em PowerShell:
+
+```powershell
+docker run --rm --init --publish 127.0.0.1:7777:7777/udp `
+  --mount "type=bind,source=$PWD/game/Builds/LinuxServer,target=/server,readonly" `
+  --workdir /server debian:bookworm-slim `
+  ./nntmoba.x86_64 -batchmode -nographics -mobaBind 0.0.0.0 -mobaPort 7777 -logFile -
+```
+
+Confirme a mensagem `Servidor: Started` e inicie o cliente em outro terminal
+com `-mobaConnect 127.0.0.1`. O mapeamento Docker acima limita a publicação ao
+computador local. Encerre com Ctrl+C e confira o log de desligamento.
+
 ## Versionar alterações do Unity
 
 - Inclua os arquivos de `game/Assets/` e seus `.meta` na mesma alteração.
