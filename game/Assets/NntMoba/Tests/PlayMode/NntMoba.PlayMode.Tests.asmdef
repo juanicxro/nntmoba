@@ -1,0 +1,12 @@
+{
+    "name": "NntMoba.PlayMode.Tests",
+    "rootNamespace": "NntMoba.PlayMode.Tests",
+    "references": [
+        "NntMoba.Client",
+        "NntMoba.Simulation",
+        "Unity.InputSystem",
+        "UnityEngine.UI"
+    ],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}
