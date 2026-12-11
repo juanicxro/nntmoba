@@ -48,6 +48,30 @@ Ambos dependem de `NntMoba.Simulation` e podem ser compilados separadamente.
 No editor, abra **Window → General → Test Runner** e execute **EditMode → Run All**.
 Os testes em `Tests/EditMode/` não precisam de uma cena aberta nem de conexão de rede.
 
+## Testar conexão direta
+
+O projeto usa [FishNet 4.7.5](https://github.com/FirstGearGames/FishNet/tree/feab0ac48b503dda6db6b9bdebf5161f46850825)
+via Git. Deixe o Git no PATH durante a primeira importação no Unity.
+Para um teste local, gere um player Windows com a cena inicial em
+`game/Builds/Windows/nntmoba.exe`. Execute em dois terminais na raiz:
+
+```powershell
+# Terminal 1
+./game/Builds/Windows/nntmoba.exe -batchmode -nographics -mobaServer -mobaPort 7777 -logFile server.log
+
+# Terminal 2
+./game/Builds/Windows/nntmoba.exe -mobaConnect 127.0.0.1 -mobaPort 7777 -logFile client.log
+```
+
+Confirme `Servidor: Started` no log e `Conectado` no cliente. Encerre o
+servidor e aguarde `Desconectado`. Inicie outro cliente sem o servidor
+para conferir `Falha de conexão` após o tempo limite do transporte.
+
+O cliente sem argumentos abre em modo local. O servidor dedicado escuta por
+padrão em `127.0.0.1:7777` (UDP). Para testar em uma rede local, use
+`-mobaBind` com o IPv4 da interface do servidor e passe esse mesmo endereço
+em `-mobaConnect` no cliente. Use a mesma porta nos dois processos.
+
 ## Versionar alterações do Unity
 
 - Inclua os arquivos de `game/Assets/` e seus `.meta` na mesma alteração.

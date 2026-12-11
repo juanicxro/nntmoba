@@ -1,0 +1,8 @@
+{
+    "name": "NntMoba.Networking.Tests",
+    "rootNamespace": "NntMoba.Networking.Tests",
+    "references": ["NntMoba.Networking"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}
