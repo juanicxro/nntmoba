@@ -6,9 +6,9 @@ Linux. Cada jogador controlará um marcador na mesma arena usando mouse ou toque
 
 ## Estado do projeto
 
-O repositório contém o [plano de desenvolvimento](PLANO.md) e a configuração
-do Git. O projeto Unity 6 LTS com URP será criado em `game/` na PR 02.
-Ainda não há uma cena executável.
+O projeto em `game/` usa Unity 6.3 LTS com URP. A cena inicial contém câmera,
+iluminação e perfis gráficos para desktop e mobile. A arena e a conexão entre
+jogadores estão previstas no [plano de desenvolvimento](PLANO.md).
 
 ## Preparar uma cópia local
 
@@ -23,6 +23,20 @@ git status --short
 ```
 
 Em uma cópia limpa, o último comando não exibe arquivos.
+
+## Abrir a cena inicial
+
+1. Instale o [Unity 6000.3.30f1](https://unity.com/releases/editor/whats-new/6000.3.30f1)
+   e ative uma licença no computador. A revisão exata fica em
+   [ProjectVersion.txt](game/ProjectSettings/ProjectVersion.txt).
+2. No Unity Hub, abra a pasta `game/` e aguarde a importação dos pacotes.
+3. Abra `Assets/Scenes/SampleScene.unity`, entre em Play Mode e confira se
+   a câmera exibe o céu sem erros no Console.
+4. Saia do Play Mode, feche o editor e execute `git status --short` na raiz.
+   O resultado esperado é uma cópia limpa.
+
+Para preparar os builds Linux no Windows, inclua os módulos **Linux Build
+Support (Mono)** e **Linux Dedicated Server Build Support** no editor.
 
 ## Versionar alterações do Unity
 
