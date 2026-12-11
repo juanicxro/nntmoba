@@ -2,7 +2,9 @@
     "name": "NntMoba.Client",
     "rootNamespace": "NntMoba.Client",
     "references": [
-        "NntMoba.Simulation"
+        "NntMoba.Simulation",
+        "Unity.InputSystem",
+        "UnityEngine.UI"
     ],
     "noEngineReferences": false
 }

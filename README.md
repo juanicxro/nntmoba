@@ -34,7 +34,10 @@ Em uma cópia limpa, o último comando não exibe arquivos.
    alterne entre 1920 × 1080 e 2400 × 1080. Confira os quatro cantos do piso,
    o centro e as duas entradas circulares, uma turquesa e outra coral.
    Verifique se não há erros no Console.
-4. Saia do Play Mode, feche o editor e execute `git status --short` na raiz.
+4. Clique com o botão esquerdo ou toque no piso. O marcador deve partir
+   da entrada turquesa e parar no destino. Um clique fora da arena durante
+   o trajeto deve manter o destino anterior.
+5. Saia do Play Mode, feche o editor e execute `git status --short` na raiz.
    O resultado esperado é uma cópia limpa.
 
 Para preparar os builds Linux no Windows, inclua os módulos **Linux Build
@@ -49,6 +52,8 @@ Ambos dependem de `NntMoba.Simulation` e podem ser compilados separadamente.
 
 No editor, abra **Window → General → Test Runner** e execute **EditMode → Run All**.
 Os testes em `Tests/EditMode/` não precisam de uma cena aberta nem de conexão de rede.
+Em **PlayMode → Run All**, os testes de ponteiro simulam mouse e touchscreen
+com e sem uma interface sobre o piso.
 
 ## Versionar alterações do Unity
 
