@@ -12,6 +12,9 @@ namespace NntMoba.Builds
         public static void LinuxServer() => Build(BuildTarget.StandaloneLinux64,
             StandaloneBuildSubtarget.Server, "Builds/LinuxServer/nntmoba.x86_64");
 
+        public static void Linux() => Build(BuildTarget.StandaloneLinux64,
+            StandaloneBuildSubtarget.Player, "Builds/Linux/nntmoba.x86_64");
+
         public static void Windows() => Build(BuildTarget.StandaloneWindows64,
             StandaloneBuildSubtarget.Player, "Builds/Windows/nntmoba.exe");
 

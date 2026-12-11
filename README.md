@@ -126,6 +126,24 @@ Confirme a mensagem `Servidor: Started` e inicie o cliente em outro terminal
 com `-mobaConnect 127.0.0.1`. O mapeamento Docker acima limita a publicação ao
 computador local. Encerre com Ctrl+C e confira o log de desligamento.
 
+## Validar o cliente gráfico Linux
+
+No Windows com o módulo **Linux Build Support (Mono)**, execute
+`./scripts/build.ps1 -Target Linux`. Copie a pasta `game/Builds/Linux/`
+completa para o Linux x86_64. Em uma sessão gráfica, entre na pasta e
+execute os comandos abaixo. Ajuste o endereço se o servidor estiver em
+outra máquina.
+
+```sh
+chmod +x nntmoba.x86_64
+./nntmoba.x86_64 -mobaConnect 127.0.0.1 -mobaPort 7777 -logFile "$PWD/client-linux.log"
+```
+
+Confira a arena na janela e execute o [roteiro de dois jogadores](#conferir-os-dois-jogadores).
+Registre o commit do build, a distribuição (`cat /etc/os-release`),
+a arquitetura (`uname -m`) e o renderizador indicado no log. Após reconectar,
+confira se há um único marcador para cada conexão.
+
 ## Validar Windows com o servidor Linux
 
 1. Gere os dois builds acima a partir do mesmo commit. Registre a saída de
