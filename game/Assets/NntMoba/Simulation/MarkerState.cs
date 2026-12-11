@@ -8,6 +8,7 @@ namespace NntMoba.Simulation
 
         public ArenaPoint Position { get; private set; }
         public ArenaPoint Destination { get; private set; }
+        public bool AtDestination => Position.X == Destination.X && Position.Z == Destination.Z;
 
         public MarkerState(ArenaPoint spawn)
         {

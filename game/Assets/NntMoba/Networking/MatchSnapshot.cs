@@ -22,13 +22,12 @@ namespace NntMoba.Networking
                 return new MarkerSnapshot { ConnectionId = -1 };
 
             var point = player.Marker.Position;
-            var target = player.Marker.Destination;
             return new MarkerSnapshot
             {
                 ConnectionId = player.ConnectionId,
                 X = point.X,
                 Z = point.Z,
-                AtDestination = point.X == target.X && point.Z == target.Z
+                AtDestination = player.Marker.AtDestination
             };
         }
     }

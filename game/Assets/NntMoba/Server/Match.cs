@@ -4,6 +4,8 @@ namespace NntMoba.Server
 {
     public sealed class Match
     {
+        private bool stopPending;
+
         public sealed class Player
         {
             public int ConnectionId { get; }
@@ -43,14 +45,26 @@ namespace NntMoba.Server
 
         public bool TryMove(int senderId, float x, float z)
         {
-            return Find(senderId)?.Marker.TrySetDestination(x, z) == true;
+            var marker = Find(senderId)?.Marker;
+            if (marker == null)
+                return false;
+
+            bool wasMoving = !marker.AtDestination;
+            if (!marker.TrySetDestination(x, z))
+                return false;
+
+            // A stop at the current position changes state without moving on the next tick.
+            stopPending |= wasMoving && marker.AtDestination;
+            return true;
         }
 
         public bool Step(float seconds)
         {
             bool leftMoved = Advance(Left, seconds);
             bool rightMoved = Advance(Right, seconds);
-            return leftMoved || rightMoved;
+            bool changed = leftMoved || rightMoved || stopPending;
+            stopPending = false;
+            return changed;
         }
 
         private static bool Advance(Player player, float seconds)
@@ -60,7 +74,7 @@ namespace NntMoba.Server
 
             var marker = player.Marker;
             var before = marker.Position;
-            if (before.X == marker.Destination.X && before.Z == marker.Destination.Z)
+            if (marker.AtDestination)
                 return false;
 
             marker.Step(seconds);
