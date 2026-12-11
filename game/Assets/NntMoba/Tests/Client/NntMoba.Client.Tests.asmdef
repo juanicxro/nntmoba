@@ -1,0 +1,11 @@
+{
+    "name": "NntMoba.Client.Tests",
+    "rootNamespace": "NntMoba.Client.Tests",
+    "references": [
+        "NntMoba.Client",
+        "NntMoba.Simulation"
+    ],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}
