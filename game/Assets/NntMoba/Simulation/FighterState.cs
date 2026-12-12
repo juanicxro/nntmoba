@@ -1,0 +1,324 @@
+using System;
+using System.Collections.Generic;
+using static NntMoba.Simulation.CombatGeometry;
+using static NntMoba.Simulation.CombatTarget;
+using static NntMoba.Simulation.MuayThaiFighterConfig;
+
+namespace NntMoba.Simulation
+{
+    public enum Skill { Q, W, E, R }
+    public enum FighterMove
+    {
+        Jab, Straight, LowKick, Knee, Teep, Drag, Elbow, Dash, Clinch, Throw, Pressure, Finish, Release
+    }
+    public enum HitKind { Normal, Critical, Burst, Wall, Clash, Protected, Immune }
+
+    // The offline fighter owns no scene objects. The view consumes the same
+    // events for animations, impacts, damage numbers and audio.
+    public sealed partial class FighterState
+    {
+        public MarkerState Body { get; }
+        public IReadOnlyList<CombatTarget> Targets { get; }
+        public ArenaPoint Position => Body.Position;
+        public ArenaPoint Facing { get; private set; } = new ArenaPoint(0, -1);
+        public float Health { get; private set; } = MaxHealth;
+        public float Lombra { get; private set; }
+        public bool Heated => Lombra >= Hot;
+        public bool InCombat => combatTime > 0;
+        public float RegenLeft { get; private set; }
+        public float ShieldLeft { get; private set; }
+        public float Shield { get; private set; }
+        public float SpeedLeft { get; private set; }
+        public float StunLeft { get; private set; }
+        public float Speed => MoveSpeed * (1 + SpeedBoost * SpeedLeft / SpeedDuration);
+        public CombatTarget AttackTarget { get; private set; }
+        public CombatTarget ClinchTarget { get; private set; }
+        public float ClinchLeft { get; private set; }
+        public bool Clinched => ClinchTarget != null;
+        public bool Dashing => dashLeft > 0;
+        public float DashProgress => 1 - dashLeft / DashRange;
+        public bool Locked => Clinched || Dashing || StunLeft > 0;
+        public CombatTarget Shooter { get; private set; }
+        public ArenaPoint? Shot { get; private set; }
+        public float Cooldown(Skill skill) => cooldowns[(int)skill];
+        public event Action<FighterMove, ArenaPoint, ArenaPoint, bool> Performed;
+        // A null target denotes the local fighter.
+        public event Action<CombatTarget, HitKind, float> Impact;
+
+        private readonly float[] cooldowns = new float[4];
+        private readonly Func<double> roll;
+        private float combatTime, regenRate, charging, nextShot, dashLeft;
+        private float attackWait, comboLeft, followDelay;
+        private CombatTarget followTarget;
+        private bool pressure, dashHeated;
+
+        public FighterState(MarkerState body, IReadOnlyList<CombatTarget> targets, Func<double> criticalRoll = null)
+        {
+            Body = body ?? throw new ArgumentNullException(nameof(body));
+            Targets = targets ?? throw new ArgumentNullException(nameof(targets));
+            roll = criticalRoll ?? new Random().NextDouble;
+        }
+
+        public bool Move(ArenaPoint goal)
+        {
+            if (Locked || !Body.TrySetDestination(goal.X, goal.Z)) return false;
+            AttackTarget = null;
+            return true;
+        }
+
+        public void Stop()
+        {
+            AttackTarget = null;
+            Body.StopAt(Position);
+        }
+
+        public bool Attack(CombatTarget target)
+        {
+            if (Locked || target == null || !target.Targetable) return false;
+            Stop();
+            AttackTarget = target;
+            if (InReach(target) && attackWait <= 0 && followTarget == null) Strike(target);
+            return true;
+        }
+
+        public void Step(float seconds)
+        {
+            if (!(seconds >= 0) || float.IsInfinity(seconds))
+                throw new ArgumentOutOfRangeException(nameof(seconds));
+            // Bound the integration error for decaying effects, multiple impacts
+            // and short decision windows even when the renderer drops frames.
+            double remaining = seconds;
+            while (remaining > 0)
+            {
+                float dt = (float)Math.Min(.01, remaining);
+                remaining -= dt;
+                if (dt < .0000001f) break;
+                for (int i = 0; i < cooldowns.Length; i++)
+                    cooldowns[i] = Tick(cooldowns[i], dt);
+                attackWait = Tick(attackWait, dt);
+                comboLeft = Tick(comboLeft, dt);
+                StunLeft = Tick(StunLeft, dt);
+                StepResource(dt);
+                // Age every status before adding new ones. Otherwise a clash
+                // shortens the stun on whichever dummy has the higher index.
+                for (int i = 0; i < Targets.Count; i++)
+                    Targets[i].Step(dt);
+                for (int i = 0; i < Targets.Count; i++)
+                {
+                    var target = Targets[i];
+                    if (target.PushLeft > 0) StepPush(target, dt);
+                }
+                if (Clinched)
+                {
+                    ClinchLeft -= dt;
+                    if (ClinchLeft <= .000005f) EndClinch(null, default);
+                }
+                else if (Dashing) StepDash(dt);
+                else if (StunLeft <= 0) StepBasic(dt);
+                SpeedLeft = Tick(SpeedLeft, dt);
+                StepShot(dt);
+            }
+        }
+
+        private void StepResource(float dt)
+        {
+            if (charging > 0)
+            {
+                Gain(DragGain * Math.Min(dt, charging) / DragDuration);
+                charging = Tick(charging, dt);
+            }
+            if (RegenLeft > 0)
+            {
+                Heal(regenRate * Math.Min(RegenLeft, dt));
+                RegenLeft = Tick(RegenLeft, dt);
+            }
+            ShieldLeft = Tick(ShieldLeft, dt);
+            if (ShieldLeft <= 0) Shield = 0;
+            float draining = dt - combatTime;
+            combatTime = Tick(combatTime, dt);
+            if (draining <= 0 || Lombra <= 0) return;
+            float amount = Math.Min(Lombra, DrainRate * draining);
+            Lombra -= amount;
+            Heal(amount * (HealPerPoint + MissingHealthHealPerPoint * (MaxHealth - Health)));
+        }
+
+        private void Gain(float points)
+        {
+            Lombra = Math.Min(MaxLombra, Lombra + points);
+            if (Math.Abs(Lombra - Hot) < .001f) Lombra = Hot;
+        }
+
+        private void Heal(float points) => Health = Math.Min(MaxHealth, Health + points);
+
+        private bool Hit(CombatTarget target, float damage, HitKind kind = HitKind.Normal)
+        {
+            float applied = target.TakeDamage(damage);
+            if (applied <= 0) return false;
+            combatTime = OutOfCombat;
+            Impact?.Invoke(target, kind, applied);
+            return true;
+        }
+
+        public float ReceiveDamage(float damage)
+        {
+            if (!(damage > 0)) return 0;
+            if (Clinched)
+            {
+                Impact?.Invoke(null, HitKind.Immune, 0);
+                return 0;
+            }
+            combatTime = OutOfCombat;
+            bool protectedHit = RegenLeft > 0 || Shield > 0;
+            if (RegenLeft > 0) damage *= 1 - DamageReduction;
+            float absorbed = Math.Min(Shield, damage);
+            Shield -= absorbed;
+            // Practice cannot leave the local player permanently dead.
+            float applied = Math.Min(Health - 1, damage - absorbed);
+            Health -= applied;
+            Impact?.Invoke(null, protectedHit ? HitKind.Protected : HitKind.Normal, applied);
+            return applied;
+        }
+
+        public bool TryStun(float seconds)
+        {
+            if (Clinched || !(seconds > 0)) return false;
+            StunLeft = Math.Max(StunLeft, seconds);
+            dashLeft = 0;
+            followTarget = null;
+            Stop();
+            return true;
+        }
+
+        private void StepBasic(float dt)
+        {
+            if (followTarget != null)
+            {
+                followDelay = Tick(followDelay, dt);
+                if (followDelay <= 0)
+                {
+                    var second = followTarget;
+                    followTarget = null;
+                    if (second.Targetable && (pressure || InReach(second)))
+                    {
+                        Facing = Direction(Position, second.Position, Facing);
+                        Perform(pressure ? FighterMove.Pressure : FighterMove.Straight, false);
+                        if (Hit(second, pressure ? PressureDamage : StraightDamage) && !pressure)
+                            Gain(PairGain * .5f * second.Efficiency);
+                    }
+                }
+            }
+            var target = AttackTarget;
+            if (target != null && !target.Targetable)
+            {
+                Stop();
+                return;
+            }
+
+            if (target != null && InReach(target))
+            {
+                if (!Body.AtDestination) Body.StopAt(Position);
+                if (attackWait <= 0 && followTarget == null) Strike(target);
+                return;
+            }
+            if (target != null && (Body.Destination.X != target.Position.X || Body.Destination.Z != target.Position.Z))
+                Body.TrySetDestination(target.Position.X, target.Position.Z);
+            var before = Position;
+            Body.Step(dt * Speed / MarkerState.MovementSpeed);
+            Facing = Direction(before, Position, Facing);
+        }
+
+        private bool InReach(CombatTarget target) =>
+            Distance(Position, target.Position) <= BasicRange && Visible(Position, target.Position);
+
+        private void Strike(CombatTarget target)
+        {
+            Facing = Direction(Position, target.Position, Facing);
+            attackWait = AttackInterval;
+            if (comboLeft <= 0)
+            {
+                comboLeft = ComboReset;
+                Perform(FighterMove.Jab, false);
+                if (Hit(target, JabDamage))
+                    Gain(PairGain * .5f * target.Efficiency);
+                FollowUp(target, false);
+                return;
+            }
+            comboLeft = 0;
+            if (Heated && target.CanKnee)
+            {
+                Perform(FighterMove.Knee, true);
+                Lombra -= KneeCost;
+                Hit(target, KneeDamage);
+                target.Knee();
+            }
+            else
+            {
+                Perform(FighterMove.LowKick, false);
+                if (Hit(target, LowDamage))
+                    Gain(LowGain * target.Efficiency);
+                target.ApplySlow(LowSlow);
+            }
+        }
+
+        private void Perform(FighterMove move, bool enhanced) =>
+            Performed?.Invoke(move, Position, Facing, enhanced);
+
+        private void FollowUp(CombatTarget target, bool isPressure)
+        {
+            followTarget = target;
+            pressure = isPressure;
+            followDelay = isPressure ? PressureGap : JabGap;
+        }
+
+        public void CycleLombra()
+        {
+            charging = 0;
+            Lombra = Lombra < Hot ? Hot : Lombra < MaxLombra ? MaxLombra : 0;
+            combatTime = OutOfCombat;
+        }
+
+        public void ResetCooldowns() => Array.Clear(cooldowns, 0, cooldowns.Length);
+
+        public void ToggleShooter()
+        {
+            if (Shooter != null)
+            {
+                Shooter.RecoveryLocked = false;
+                Shooter = null;
+                Shot = null;
+                return;
+            }
+            float best = float.PositiveInfinity;
+            foreach (var target in Targets)
+            {
+                if (target.Kind != TargetKind.Dummy || !target.Targetable) continue;
+                float distance = Distance(Position, target.Position);
+                if (distance >= best) continue;
+                best = distance;
+                Shooter = target;
+            }
+            if (Shooter != null) Shooter.RecoveryLocked = true;
+            nextShot = 0;
+        }
+
+        private void StepShot(float dt)
+        {
+            if (Shooter == null) return;
+            nextShot = Tick(nextShot, dt);
+            if (Shot == null && nextShot <= 0 && Shooter.CanAct && !Clinched)
+            {
+                Shot = Shooter.Position;
+                nextShot = ShotInterval;
+            }
+            if (Shot == null) return;
+            var start = Shot.Value;
+            if (Distance(start, Position) <= ShotSpeed * dt + Arena.MarkerRadius)
+            {
+                ReceiveDamage(ShotDamage);
+                Shot = null;
+            }
+            else
+                Shot = Offset(start, Direction(start, Position, Facing), ShotSpeed * dt);
+        }
+    }
+}

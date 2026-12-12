@@ -48,16 +48,27 @@ namespace NntMoba.Simulation
         // Clip the entire segment against each expanded footprint, including its edges.
         private static double VisibleDistance(ArenaPoint a, ArenaPoint b)
         {
-            const float r = Arena.MarkerRadius;
+            return double.IsInfinity(FirstObstacle(a, b, Arena.MarkerRadius, true))
+                ? Distance(a, b) : double.PositiveInfinity;
+        }
+
+        // Fraction along a -> b. A* only needs to know if any footprint blocks
+        // the segment. Forced movement needs the nearest one, in either direction.
+        internal static double FirstObstacle(ArenaPoint a, ArenaPoint b, float r, bool any = false)
+        {
+            double first = double.PositiveInfinity;
             for (int i = 0; i < Arena.Blocks.Count; i++)
             {
                 var block = Arena.Blocks[i];
                 double enter = 0, exit = 1;
                 if (Clip(a.X, b.X, block.Left - r, block.Right + r, ref enter, ref exit) &&
                     Clip(a.Z, b.Z, block.Bottom - r, block.Top + r, ref enter, ref exit))
-                    return double.PositiveInfinity;
+                {
+                    if (any) return enter;
+                    first = Math.Min(first, enter);
+                }
             }
-            return Distance(a, b);
+            return first;
         }
 
         private static bool Clip(double a, double b, double min, double max, ref double enter, ref double exit)
