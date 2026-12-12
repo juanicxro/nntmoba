@@ -1,6 +1,7 @@
 using System;
 using NntMoba.Simulation;
 using NUnit.Framework;
+using UnityEngine;
 
 namespace NntMoba.Client.Tests
 {
@@ -12,8 +13,8 @@ namespace NntMoba.Client.Tests
         public void EntireFloorAndBothSpawnsFitWithAMargin(int width, int height)
         {
             float aspect = (float)width / height;
-            float size = ArenaFraming.SizeFor(aspect);
-            double pitch = ArenaFraming.Pitch * Math.PI / 180;
+            float size = ArenaFraming.OverviewSize(aspect);
+            double pitch = ArenaFraming.OverviewPitch * Math.PI / 180;
             double halfWidth = size * aspect;
             double floorDepth = Arena.HalfDepth * Math.Sin(pitch);
             Assert.That(halfWidth - Arena.HalfWidth, Is.GreaterThan(0.5));
@@ -29,7 +30,36 @@ namespace NntMoba.Client.Tests
         [TestCase(float.PositiveInfinity)]
         public void InvalidAspectIsRejected(float aspect)
         {
-            Assert.Throws<ArgumentOutOfRangeException>(() => ArenaFraming.SizeFor(aspect));
+            Assert.Throws<ArgumentOutOfRangeException>(() => ArenaFraming.OverviewSize(aspect));
+            Assert.Throws<ArgumentOutOfRangeException>(() => ArenaFraming.PlaySize(aspect, 25, 57));
+        }
+
+        [TestCase(16f / 9)]
+        [TestCase(20f / 9)]
+        [TestCase(4f / 3)]
+        public void DefaultViewShowsAboutAQuarterOfTheArena(float aspect)
+        {
+            float size = ArenaFraming.PlaySize(aspect, ArenaFraming.Zoom, ArenaFraming.Pitch);
+            Assert.That(size * aspect / Arena.HalfWidth, Is.InRange(0.2f, 0.25f));
+            Assert.That(ArenaFraming.Pitch, Is.InRange(55f, 60f));
+        }
+
+        [TestCase(16f / 9)]
+        [TestCase(20f / 9)]
+        [TestCase(4f / 3)]
+        [TestCase(0.5f)]
+        public void EvenAtZoomAndPitchLimitsTheFootprintStaysOnTheFloor(float aspect)
+        {
+            foreach (float zoom in new[] { ArenaFraming.MinZoom, ArenaFraming.MaxZoom })
+            foreach (float pitch in new[] { ArenaFraming.MinPitch, ArenaFraming.MaxPitch })
+            foreach (float side in new[] { -1f, 1f })
+            {
+                float size = ArenaFraming.PlaySize(aspect, zoom, pitch);
+                var corner = ArenaFraming.ClampFocus(Vector2.one * side * 1000, aspect, size, pitch);
+                float depth = size / Mathf.Sin(pitch * Mathf.Deg2Rad);
+                Assert.That(side * corner.x + size * aspect, Is.EqualTo(Arena.HalfWidth).Within(0.001f));
+                Assert.That(side * corner.y + depth, Is.EqualTo(Arena.HalfDepth).Within(0.001f));
+            }
         }
     }
 }

@@ -11,6 +11,7 @@ namespace NntMoba.Networking
         private Match match;
         private GameObject leftView;
         private GameObject rightView;
+        private ArenaCamera arenaCamera;
 
         private void InitializeRoster(SessionRole role)
         {
@@ -32,6 +33,7 @@ namespace NntMoba.Networking
                 throw new System.InvalidOperationException("A cena do cliente precisa de um marcador local.");
             leftView = template.gameObject;
             rightView = Instantiate(leftView);
+            arenaCamera = FindFirstObjectByType<ArenaCamera>();
             var colors = new MaterialPropertyBlock();
             colors.SetColor("_BaseColor", new Color(1f, 0.45f, 0.2f));
             rightView.GetComponent<Renderer>().SetPropertyBlock(colors);
@@ -81,6 +83,14 @@ namespace NntMoba.Networking
             LogPositions(snapshot);
             Apply(leftView, snapshot.Left);
             Apply(rightView, snapshot.Right);
+
+            int local = manager.ClientManager.Connection.ClientId;
+            if (local < 0 || arenaCamera == null)
+                return;
+            if (snapshot.Left.ConnectionId == local)
+                arenaCamera.Follow(leftView.transform);
+            else if (snapshot.Right.ConnectionId == local)
+                arenaCamera.Follow(rightView.transform);
         }
 
         private static void Apply(GameObject view, MarkerSnapshot marker)

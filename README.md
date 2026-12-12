@@ -7,7 +7,8 @@ valida o destino e envia as posições aos dois clientes.
 ## Estado do projeto
 
 O projeto em `game/` usa Unity 6.3 LTS com URP. A cena inicial contém uma
-arena horizontal de 144 × 88 unidades com câmera ortográfica a 60°.
+arena horizontal de 144 × 88 unidades. A câmera ortográfica acompanha o
+personagem a 57° e mostra cerca de 22,5% da largura da arena.
 Para testar o jogo, siga o [roteiro para Windows com o servidor Linux](#validar-windows-com-o-servidor-linux).
 O cliente Linux também foi testado em partida com Windows. macOS, iOS e
 Android estão no [backlog](PLANO.md#backlog-de-plataformas).
@@ -33,7 +34,8 @@ Em uma cópia limpa, o último comando não exibe arquivos.
    [ProjectVersion.txt](game/ProjectSettings/ProjectVersion.txt).
 2. No Unity Hub, abra a pasta `game/` e aguarde a importação dos pacotes.
 3. Abra `Assets/Scenes/SampleScene.unity` e entre em Play Mode. Na janela Game,
-   alterne entre 1920 × 1080 e 2400 × 1080. Confira os quatro cantos do piso,
+   alterne entre 1920 × 1080 e 2400 × 1080. Confira o marcador na base azul.
+   Pressione **F2** para conferir os quatro cantos do piso,
    as bases azul e vermelha, as duas rotas de areia e o centro roxo.
    Verifique se não há erros no Console.
 4. Clique com o botão esquerdo no piso. Saia da base azul, passe pela rota
@@ -44,6 +46,29 @@ Em uma cópia limpa, o último comando não exibe arquivos.
 
 Para preparar os builds Linux no Windows, inclua os módulos **Linux Build
 Support (Mono)** e **Linux Dedicated Server Build Support** no editor.
+
+## Câmera no Windows
+
+| Controle | Ação |
+|---|---|
+| Clique esquerdo | Move o personagem até o ponto escolhido no chão. |
+| Y | Alterna entre o acompanhamento suave e a câmera livre. |
+| Espaço | Volta ao personagem imediatamente. Segure para acompanhá-lo mesmo em modo livre. |
+| Bordas da janela | Na câmera livre, posicione o mouse a até 16 pixels da borda para deslocar a visão. |
+| Botão do meio | Na câmera livre, segure e arraste o chão. |
+| Roda do mouse | Aproxima ou afasta a câmera entre os valores 16 e 36. |
+| `[` e `]` | Diminuem ou aumentam a inclinação em 2° entre 55°, 57° e 59°. |
+| F2 | Mostra a arena inteira a 60°. Pressione novamente para recuperar a visão anterior. |
+
+O canto superior direito mostra o modo, o zoom e a inclinação. Perto das
+bordas, a câmera mantém a tela dentro da arena e o personagem pode sair do
+centro. O Espaço também sai do panorama. Os ajustes de teste duram até fechar o jogo.
+
+Para mudar os padrões, edite [ArenaFraming.cs](game/Assets/NntMoba/Client/ArenaFraming.cs).
+`Zoom` representa a distância virtual. Valores menores aproximam a visão.
+`Fov` é o campo vertical equivalente em 16:9. A projeção ortográfica
+preserva a largura visível ao redimensionar a janela. Ajuste `Pitch`,
+`FollowSmoothness` (segundos) e `PanSpeed` (unidades por segundo) no mesmo arquivo.
 
 ## Ajustar o mapa
 
