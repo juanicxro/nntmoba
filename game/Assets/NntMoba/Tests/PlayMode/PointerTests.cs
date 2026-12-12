@@ -190,8 +190,10 @@ namespace NntMoba.PlayMode.Tests
         [UnityTest] public IEnumerator TouchReachesFloor() => CheckPress(true, false);
         [UnityTest] public IEnumerator OverlayBlocksMouse() => CheckPress(false, true);
         [UnityTest] public IEnumerator OverlayBlocksTouch() => CheckPress(true, true);
+        [UnityTest] public IEnumerator CameraReadoutBlocksMouse() => CheckPress(false, false, true);
+        [UnityTest] public IEnumerator CameraReadoutBlocksTouch() => CheckPress(true, false, true);
 
-        private static IEnumerator CheckPress(bool touch, bool overUI)
+        private static IEnumerator CheckPress(bool touch, bool overUI, bool overReadout = false)
         {
             var root = new GameObject("Pointer test");
             InputDevice device = touch ? InputSystem.AddDevice<Touchscreen>() : InputSystem.AddDevice<Mouse>();
@@ -206,6 +208,13 @@ namespace NntMoba.PlayMode.Tests
                 yield return null;
 
                 Vector2 position = camera.WorldToScreenPoint(new Vector3(1, 0, -1));
+                if (overReadout)
+                {
+                    position = new Vector2(Screen.width - 150, Screen.height - 29);
+                    // Put open ground under the label to isolate UI blocking from wall rejection.
+                    camera.transform.position -= Ground(camera, position);
+                    Assert.That(ArenaInput.TryProject(camera.ScreenPointToRay(position), out _), Is.True);
+                }
                 if (touch)
                 {
                     InputSystem.QueueStateEvent(device, new TouchState
@@ -225,8 +234,9 @@ namespace NntMoba.PlayMode.Tests
                 }
 
                 InputSystem.Update();
-                Assert.That(input.TryReadDestination(out var point), Is.EqualTo(!overUI));
-                if (!overUI)
+                bool shouldMove = !overUI && !overReadout;
+                Assert.That(input.TryReadDestination(out var point), Is.EqualTo(shouldMove));
+                if (shouldMove)
                 {
                     Assert.That(point.X, Is.EqualTo(1f).Within(0.001f));
                     Assert.That(point.Z, Is.EqualTo(-1f).Within(0.001f));

@@ -98,7 +98,7 @@ namespace NntMoba.Client
                 if (!mouse.middleButton.wasPressedThisFrame)
                     controls.DragPixels = mouse.delta.ReadValue();
             }
-            else if (Application.isFocused && pixel != Vector2.zero)
+            else if (Application.isFocused)
             {
                 const float edge = ArenaFraming.EdgePixels;
                 controls.PanDirection = new Vector2(
@@ -126,6 +126,9 @@ namespace NntMoba.Client
 
         private bool IsOverUI(Vector2 position)
         {
+            if (TryGetComponent<ArenaCamera>(out var camera) && camera.OverReadout(position))
+                return true;
+
             var events = EventSystem.current;
             if (events == null)
                 return false;

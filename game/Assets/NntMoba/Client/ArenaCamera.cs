@@ -15,6 +15,10 @@ namespace NntMoba.Client
         private bool locked = true;
         private bool overview;
         private GUIStyle readout;
+        private static Rect ReadoutRect => new Rect(Screen.width - 286, 14, 272, 30);
+
+        internal bool OverReadout(Vector2 pixel) =>
+            isActiveAndEnabled && ReadoutRect.Contains(new Vector2(pixel.x, Screen.height - pixel.y));
 
         private Vector2 TargetPoint => target != null ? new Vector2(target.position.x, target.position.z) : focus;
 
@@ -100,7 +104,7 @@ namespace NntMoba.Client
                 fontSize = 14,
                 normal = { textColor = Color.white }
             };
-            var rect = new Rect(Screen.width - 286, 14, 272, 30);
+            var rect = ReadoutRect;
             GUI.DrawTexture(rect, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0,
                 new Color(0.04f, 0.06f, 0.1f, 0.86f), 0, 5);
             string mode = overview ? "Panorama" : locked ? "Travada" : "Livre";

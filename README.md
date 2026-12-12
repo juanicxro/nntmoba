@@ -135,11 +135,12 @@ em `-mobaConnect` no cliente. Use a mesma porta nos dois processos.
 ### Conferir os dois jogadores
 
 Abra duas instâncias do cliente com o mesmo endereço e arquivos de log
-diferentes. O primeiro jogador ocupa a base azul e o segundo, a vermelha.
-Cada tela deve mostrar os mesmos dois marcadores. Um terceiro cliente é
-recusado enquanto a arena estiver cheia. Feche o primeiro cliente, espere
-o servidor registrar a saída e abra-o novamente. Apenas o marcador turquesa
-deve desaparecer e voltar. O marcador coral permanece na arena.
+diferentes. A câmera do primeiro jogador acompanha o marcador da base azul
+e a do segundo acompanha o da base vermelha. Pressione **F2** em cada janela
+para conferir os dois marcadores juntos. Um terceiro cliente é recusado
+enquanto a arena estiver cheia. Feche o primeiro cliente, espere o servidor
+registrar a saída e abra-o novamente. Pressione **F2** na janela reaberta.
+Apenas o marcador turquesa deve desaparecer e voltar. O marcador coral permanece na arena.
 
 Clique em pontos diferentes nos dois clientes. Cada cliente envia apenas X e Z.
 O servidor determina o jogador pela conexão, verifica os limites e avança
