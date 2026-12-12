@@ -1,3 +1,4 @@
+using NntMoba.Simulation;
 using UnityEngine;
 
 namespace NntMoba.Client
@@ -26,7 +27,7 @@ namespace NntMoba.Client
             Carve(mesh, Gold, new Vector3(0, .505f, -.22f), new Vector3(0, .639f, -.22f), .084f, .4f);
             Carve(mesh, Hide, new Vector3(-.21f, .6f, -.14f), new Vector3(.22f, .95f, -.24f), .052f);
 
-            // A fan of pleats keeps the team colour visible from the overhead camera.
+            // A fan of pleats keeps the team colour visible at the gameplay angle.
             for (int i = -2; i <= 2; i++)
             {
                 var hem = new Vector3(.225f * i - .09f, .36f + .08f * Mathf.Abs(i), .57f - .063f * i * i);
@@ -77,7 +78,7 @@ namespace NntMoba.Client
 
         private static void Head(ArenaMesh mesh)
         {
-            // The face tilts up so the brow and beard remain distinct at 57 degrees.
+            // The face tilts up so the brow and beard remain distinct at the gameplay angle.
             var tilt = Quaternion.Euler(29, 0, 0);
             Vector3 Face(float x, float y, float z) =>
                 new Vector3(0, 1.2f, -.097f) + tilt * new Vector3(x, y, z);
@@ -112,6 +113,18 @@ namespace NntMoba.Client
                 .019f, 1, .88f, 7);
         }
 
+        // Preserve the original XZ silhouette. Give legs and torso more of the
+        // height than the head, which already takes up a third of the source mesh.
+        private static Vector3 Proportion(Vector3 point)
+        {
+            const float collar = 1.04f, crown = 1.4904f;
+            float fraction = point.y <= collar
+                ? .79f * point.y / collar
+                : .79f + .21f * (point.y - collar) / (crown - collar);
+            point.y = fraction * (ArenaGreybox.PlayerHeight / Arena.Scale);
+            return point;
+        }
+
         // Bevelled octagonal sections. The same winding is used for every limb and plate.
         private static void Carve(ArenaMesh mesh, Color colour, Vector3 start, Vector3 end, float radius,
             float depth = 1, float taper = 1, float glow = 0)
@@ -131,19 +144,19 @@ namespace NntMoba.Client
             for (int i = 1; i <= 8; i++)
             {
                 var b = Rim(i % 8);
-                var loA = start + .75f * a;
-                var loB = start + .75f * b;
-                var midA = start + axis * .19f + a;
-                var midB = start + axis * .19f + b;
-                var hiA = end - axis * .19f + a * taper;
-                var hiB = end - axis * .19f + b * taper;
-                var capA = end + a * (.68f * taper);
-                var capB = end + b * (.68f * taper);
-                mesh.Tri(start, loA, loB, colour, glow);
+                var loA = Proportion(start + .75f * a);
+                var loB = Proportion(start + .75f * b);
+                var midA = Proportion(start + axis * .19f + a);
+                var midB = Proportion(start + axis * .19f + b);
+                var hiA = Proportion(end - axis * .19f + a * taper);
+                var hiB = Proportion(end - axis * .19f + b * taper);
+                var capA = Proportion(end + a * (.68f * taper));
+                var capB = Proportion(end + b * (.68f * taper));
+                mesh.Tri(Proportion(start), loA, loB, colour, glow);
                 mesh.Quad(loA, midA, midB, loB, colour, glow);
                 mesh.Quad(midA, hiA, hiB, midB, colour, glow);
                 mesh.Quad(hiA, capA, capB, hiB, colour, glow);
-                mesh.Tri(end, capB, capA, colour, glow);
+                mesh.Tri(Proportion(end), capB, capA, colour, glow);
                 a = b;
             }
         }

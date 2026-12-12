@@ -7,8 +7,9 @@ valida o destino e envia as posições aos dois clientes.
 ## Estado do projeto
 
 O projeto em `game/` usa Unity 6.3 LTS com URP. A cena inicial contém uma
-arena horizontal de 144 × 88 unidades. A câmera ortográfica acompanha o
-personagem a 57° e mostra cerca de 22,5% da largura da arena.
+arena horizontal de 144 × 88 unidades. A câmera acompanha o personagem em
+perspectiva, com inclinação de 50° e campo de visão vertical de 40°.
+O corpo ocupa cerca de 11,5% da altura da tela no zoom padrão.
 Para testar o jogo, siga o [roteiro para Windows com o servidor Linux](#validar-windows-com-o-servidor-linux).
 O cliente Linux também foi testado em partida com Windows. macOS, iOS e
 Android estão no [backlog](PLANO.md#backlog-de-plataformas).
@@ -36,11 +37,13 @@ Em uma cópia limpa, o último comando não exibe arquivos.
 3. Abra `Assets/Scenes/SampleScene.unity` e entre em Play Mode. Na janela Game,
    alterne entre 1920 × 1080 e 2400 × 1080. Confira o aventureiro na base azul.
    Pressione **F2** para conferir os quatro cantos do piso,
-   as bases azul e vermelha, as duas rotas de pedra e o centro roxo.
+   as bases azul e vermelha, as duas rotas claras e o centro roxo.
    Verifique se não há erros no Console.
 4. Clique com o botão esquerdo no piso. Saia da base azul, passe pela rota
    superior e clique no centro roxo. O marcador deve contornar as paredes.
-   Um clique em um obstáculo ou fora do mapa deve manter o destino anterior.
+   Se o raio atingir um colisor ou terminar fora do mapa, o destino anterior
+   é mantido. O topo visual de torres e paredes ultrapassa o colisor original.
+   Um clique nessa parte pode selecionar o chão caminhável atrás da estrutura.
 5. Saia do Play Mode, feche o editor e execute `git status --short` na raiz.
    O resultado esperado é uma cópia limpa.
 
@@ -56,18 +59,20 @@ Support (Mono)** e **Linux Dedicated Server Build Support** no editor.
 | Espaço | Volta ao personagem imediatamente. Segure para acompanhá-lo mesmo em modo livre. |
 | Bordas da janela | Na câmera livre, posicione o mouse a até 16 pixels da borda para deslocar a visão. |
 | Botão do meio | Na câmera livre, segure e arraste o chão. |
-| Roda do mouse | Aproxima ou afasta a câmera entre os valores 16 e 36. |
-| `[` e `]` | Diminuem ou aumentam a inclinação em 2° entre 55°, 57° e 59°. |
-| F2 | Mostra a arena inteira a 60°. Pressione novamente para recuperar a visão anterior. |
+| Roda do mouse | Aproxima ou afasta a câmera entre os valores 34 e 56. |
+| `[` e `]` | Diminuem ou aumentam a inclinação em 2° entre 48°, 50° e 52°. |
+| F2 | Mostra a arena inteira em projeção ortográfica a 60°. Pressione novamente para recuperar a visão anterior. |
 
-O canto superior direito mostra o modo, o zoom e a inclinação. Perto das
-bordas, a câmera mantém a tela dentro da arena e o personagem pode sair do
-centro. O Espaço também sai do panorama. Os ajustes de teste duram até fechar o jogo.
+O canto superior direito mostra o modo, o zoom e a inclinação real da câmera.
+O foco permanece dentro da arena. Perto das bordas, a faixa escura além
+da mureta é apenas um fundo visual e rejeita cliques. Uma silhueta da cor do
+time destaca a parte do personagem local coberta por uma torre ou parede.
+O Espaço também sai do panorama. Os ajustes de teste duram até fechar o jogo.
 
 Para mudar os padrões, edite [ArenaFraming.cs](game/Assets/NntMoba/Client/ArenaFraming.cs).
-`Zoom` representa a distância virtual. Valores menores aproximam a visão.
-`Fov` é o campo vertical equivalente em 16:9. A projeção ortográfica
-preserva a largura visível ao redimensionar a janela. Ajuste `Pitch`,
+`Zoom` é a distância até o centro do personagem ao longo do eixo da câmera, em unidades do
+mapa antes de aplicar `Arena.Scale`. O padrão é 46. Valores menores aproximam
+a visão. `Fov` controla o campo vertical em graus. Ajuste `Pitch`,
 `FollowSmoothness` (segundos) e `PanSpeed` (unidades por segundo) no mesmo arquivo.
 
 ## Ajustar o mapa
@@ -98,15 +103,15 @@ são apenas referências espaciais.
 
 ## Ajustar o visual da arena
 
-A cena monta as malhas de pedra, plantas, monumentos e personagem ao entrar
-em Play Mode. A camada visual usa as mesmas coordenadas do mapa. Somente
-`ArenaGreybox.Build()` cria os colisores dos blocos. As plantas, os cristais
-dos recursos e o círculo de seleção deixam os cliques chegarem ao chão.
+Em `ArenaGreybox.cs`, `PlayerHeight` vale 2,25 vezes o diâmetro de colisão.
+`TowerHeight` e `WallHeight` usam respectivamente 3,05 e 1,32 vezes a altura
+do personagem. Essas medidas afetam as malhas. As posições e os volumes de
+colisão continuam vindo de `Arena.Blocks`, inclusive a altura usada pelos raios.
 
 | Elemento | Onde ajustar |
 |---|---|
-| Caminhos de pedra, terra e grama | `ArenaTerrain.hlsl` calcula a distância aos segmentos das rotas. O limite atual é de 32 segmentos nas duas rotas somadas. |
-| Ruínas, musgo e vegetação | `ArenaRuins.cs` e `ArenaFoliage.cs` geram as formas a partir de sementes fixas. |
+| Terra e grama | `ArenaTerrain.hlsl` suaviza a borda pela distância aos segmentos das rotas. O limite atual é de 32 segmentos nas duas rotas somadas. |
+| Paredes | `ArenaRuins.cs` define o chanfro e os tons da base, face e topo. |
 | Estruturas e objetivos | `ArenaMonuments.cs` modela as peças. `ArenaGlow.shader` limita o brilho volumétrico à parte visível de cada cristal. |
 | Aventureiro e seleção | `ArenaTraveller.cs` modela o personagem. `LocalMarker.cs` posiciona o anel sem alterar o ponto de referência da simulação. |
 | Luz e atmosfera | `SampleScene.unity` define o sol, a luz ambiente e a névoa. Em `Assets/Settings/`, `PC_RPAsset` controla o alcance das sombras, `PC_Renderer` controla o SSAO e `SampleSceneProfile` controla o Bloom. |

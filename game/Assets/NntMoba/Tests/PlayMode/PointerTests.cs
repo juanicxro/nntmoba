@@ -105,7 +105,12 @@ namespace NntMoba.PlayMode.Tests
                 var camera = Camera.main;
                 var center = camera.pixelRect.center;
                 var initial = Ground(camera, center);
-                float size = camera.orthographicSize;
+                Assert.That(camera.orthographic, Is.False);
+                float bodyCenter = marker.GetComponent<MeshRenderer>().bounds.extents.y;
+                float Zoom() => (camera.transform.position.y - bodyCenter) /
+                    (-camera.transform.forward.y * Arena.Scale);
+                Assert.That(Zoom(), Is.EqualTo(ArenaFraming.Zoom).Within(.001f));
+                AssertGroundClicks(camera);
                 Assert.That(initial.x, Is.LessThan(-Arena.HalfWidth / 2));
                 Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(ArenaFraming.Pitch).Within(0.01f));
                 AssertInsideArena(camera);
@@ -114,8 +119,9 @@ namespace NntMoba.PlayMode.Tests
                 InputSystem.QueueStateEvent(mouse, new MouseState { position = center, scroll = Vector2.up * 120 });
                 yield return Tap(keyboard, bracket.keyCode);
                 Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(ArenaFraming.Pitch - 2).Within(0.01f));
-                Assert.That(camera.orthographicSize, Is.LessThan(size));
-                float adjusted = camera.orthographicSize;
+                float adjusted = Zoom();
+                Assert.That(adjusted, Is.EqualTo(ArenaFraming.Zoom - 1).Within(.001f));
+                AssertGroundClicks(camera);
 
                 // Click through the inclined camera, then follow the actual moving marker.
                 var goal = new Vector3(-Arena.SpawnOffset + 2, 0, 3);
@@ -123,7 +129,7 @@ namespace NntMoba.PlayMode.Tests
                 InputSystem.QueueStateEvent(mouse, new MouseState { position = pixel }.WithButton(MouseButton.Left));
                 InputSystem.Update();
                 yield return WaitForMarker(marker, goal.x, goal.z);
-                Assert.That(Ground(camera, center).z, Is.GreaterThan(1));
+                Assert.That(Ground(camera, center).z, Is.GreaterThan(initial.z + 1));
                 InputSystem.QueueStateEvent(mouse, new MouseState { position = center });
                 yield return Tap(keyboard, Key.Y);
 
@@ -141,24 +147,47 @@ namespace NntMoba.PlayMode.Tests
                 AssertInsideArena(camera);
 
                 yield return Tap(keyboard, Key.F2);
+                Assert.That(camera.orthographic, Is.True);
                 Assert.That(camera.orthographicSize * camera.aspect, Is.GreaterThan(Arena.HalfWidth));
                 yield return Tap(keyboard, Key.F2);
-                Assert.That(camera.orthographicSize, Is.EqualTo(adjusted).Within(0.001f));
+                Assert.That(camera.orthographic, Is.False);
+                Assert.That(Zoom(), Is.EqualTo(adjusted).Within(.001f));
                 Assert.That(Vector3.Distance(Ground(camera, center), free), Is.LessThan(0.002f));
                 yield return Tap(keyboard, Key.Space);
-                Assert.That(Ground(camera, center).z, Is.EqualTo(goal.z).Within(0.001f));
+                var torso = goal + Vector3.up * bodyCenter;
+                Assert.That(camera.WorldToViewportPoint(torso).y, Is.EqualTo(.5f).Within(.001f));
                 Assert.That(Ground(camera, center).x, Is.LessThan(free.x));
                 AssertInsideArena(camera);
                 yield return Tap(keyboard, Key.Y);
                 var higher = keyboard.FindKeyOnCurrentKeyboardLayout("]") ?? keyboard.rightBracketKey;
                 yield return Tap(keyboard, higher.keyCode);
                 Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(ArenaFraming.Pitch).Within(0.01f));
+                yield return Tap(keyboard, higher.keyCode);
+                Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(ArenaFraming.MaxPitch).Within(.01f));
+                AssertGroundClicks(camera);
             }
             finally
             {
                 InputSystem.RemoveDevice(mouse);
                 InputSystem.RemoveDevice(keyboard);
             }
+        }
+
+        private static void AssertGroundClicks(Camera camera)
+        {
+            // Sample both sides of the spawn, at different distances from the eye.
+            foreach (float dx in new[] { -1f, 2f, 5f })
+            foreach (float z in new[] { -7f, 0f, 8f })
+            {
+                var world = new Vector3(-Arena.SpawnOffset + dx * Arena.Scale, 0, z * Arena.Scale);
+                var pixel = camera.WorldToScreenPoint(world);
+                Assert.That(camera.pixelRect.Contains(pixel), Is.True);
+                Assert.That(ArenaInput.TryProject(camera.ScreenPointToRay(pixel), out var hit), Is.True);
+                Assert.That(Vector3.Distance(ArenaProjection.ToWorld(hit, 0), world), Is.LessThan(.001f));
+            }
+            var outside = new Vector3(-Arena.HalfWidth - Arena.BorderWidth, 0, 0);
+            var offMap = camera.WorldToScreenPoint(outside);
+            Assert.That(ArenaInput.TryProject(camera.ScreenPointToRay(offMap), out _), Is.False);
         }
 
         private static IEnumerator Tap(Keyboard keyboard, Key key)
@@ -178,12 +207,9 @@ namespace NntMoba.PlayMode.Tests
 
         private static void AssertInsideArena(Camera camera)
         {
-            foreach (var uv in new[] { Vector2.zero, Vector2.up, Vector2.right, Vector2.one })
-            {
-                var p = Ground(camera, camera.ViewportToScreenPoint(uv));
-                Assert.That(Mathf.Abs(p.x), Is.LessThanOrEqualTo(Arena.HalfWidth + 0.001f));
-                Assert.That(Mathf.Abs(p.z), Is.LessThanOrEqualTo(Arena.HalfDepth + 0.001f));
-            }
+            var p = Ground(camera, camera.pixelRect.center);
+            Assert.That(Mathf.Abs(p.x), Is.LessThan(Arena.HalfWidth));
+            Assert.That(Mathf.Abs(p.z), Is.LessThan(Arena.HalfDepth));
         }
 
         [UnityTest] public IEnumerator MouseReachesFloor() => CheckPress(false, false);

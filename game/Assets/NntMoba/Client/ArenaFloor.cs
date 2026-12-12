@@ -24,6 +24,7 @@ namespace NntMoba.Client
             arena = new ArenaGreybox(root, renderer.sharedMaterial, glow, GetComponent<MeshFilter>().sharedMesh);
             var properties = new MaterialPropertyBlock();
             properties.SetFloat("_Ground", 1);
+            properties.SetVector("_MapExtents", new Vector4(Arena.HalfWidth, Arena.HalfDepth, 0, 0));
             properties.SetFloat("_LaneRadius", Arena.LaneWidth * 0.5f);
             properties.SetFloat("_WorldScale", Arena.Scale);
             properties.SetInt("_SegmentCount", arena.LaneSegments.Length);
