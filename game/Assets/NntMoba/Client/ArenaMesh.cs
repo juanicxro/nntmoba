@@ -43,7 +43,9 @@ namespace NntMoba.Client
             colors.Add(color);
         }
 
-        public Mesh Bake(string name, float yOffset = 0)
+        public Vector3[] PoseVertices() => vertices.ToArray();
+
+        public Mesh Bake(string name, float yOffset = 0, bool readable = false)
         {
             if (yOffset != 0)
                 for (int i = 0; i < vertices.Count; i++)
@@ -56,7 +58,7 @@ namespace NntMoba.Client
             mesh.SetNormals(normals);
             mesh.SetColors(colors);
             mesh.SetTriangles(triangles, 0);
-            mesh.UploadMeshData(true);
+            mesh.UploadMeshData(!readable);
             vertices.Clear();
             normals.Clear();
             colors.Clear();
