@@ -6,6 +6,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -13,6 +14,42 @@ namespace NntMoba.PlayMode.Tests
 {
     public sealed class ArenaSceneTests : SceneInputTests
     {
+        [UnityTest]
+        public IEnumerator SceneryPreservesEverySolidAndCastsShadows()
+        {
+            yield return SceneManager.LoadSceneAsync(ScenePath, LoadSceneMode.Additive);
+            var floor = Object.FindFirstObjectByType<ArenaFloor>();
+            var marker = Object.FindFirstObjectByType<LocalMarker>();
+            var sun = Object.FindObjectsByType<Light>(FindObjectsSortMode.None)
+                .Single(l => l.gameObject.scene == floor.gameObject.scene && l.type == LightType.Directional);
+            Assert.That(sun.shadows, Is.EqualTo(LightShadows.Soft));
+            Assert.That(sun.transform.forward.x, Is.Positive);
+            Assert.That(sun.transform.forward.z, Is.Negative);
+            Assert.That(floor.GetComponent<MeshRenderer>().receiveShadows, Is.True);
+            Assert.That(marker.GetComponent<MeshRenderer>().shadowCastingMode, Is.EqualTo(ShadowCastingMode.On));
+            Assert.That(marker.GetComponent<MeshRenderer>().bounds.size.y, Is.InRange(1.4f, 1.51f));
+
+            Physics.SyncTransforms();
+            var colliders = floor.GetComponentsInChildren<Collider>(true);
+            Assert.That(colliders.Length, Is.EqualTo(Arena.Blocks.Count));
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                var block = Arena.Blocks[i];
+                var solid = colliders[i];
+                Assert.That(solid, Is.TypeOf<BoxCollider>());
+                Assert.That(solid.isTrigger, Is.False);
+                Assert.That(solid.gameObject.layer, Is.EqualTo(LayerMask.NameToLayer(ArenaFloor.ObstacleLayer)));
+                Vector3 center = new Vector3(block.X, block.Height * .5f, block.Z);
+                Vector3 size = new Vector3(block.Width, block.Height, block.Depth);
+                Assert.That(Vector3.Distance(solid.bounds.center, center), Is.LessThan(.001f));
+                Assert.That(Vector3.Distance(solid.bounds.size, size), Is.LessThan(.001f));
+                var renderer = solid.GetComponent<MeshRenderer>();
+                Assert.That(renderer.shadowCastingMode, Is.EqualTo(ShadowCastingMode.On));
+                Assert.That(renderer.receiveShadows, Is.True);
+                Assert.That(renderer.bounds.size.y, Is.GreaterThan(.85f * block.Height));
+            }
+        }
+
         [UnityTest]
         public IEnumerator MainSceneSupportsWallQueriesAndTraversal()
         {

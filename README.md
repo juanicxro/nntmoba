@@ -1,7 +1,7 @@
 # nntmoba
 
 **O foco atual é o cliente Windows.** O protótipo conecta dois jogadores a um
-servidor dedicado Linux. Clique no piso para mover seu marcador. O servidor
+servidor dedicado Linux. Clique no piso para mover seu personagem. O servidor
 valida o destino e envia as posições aos dois clientes.
 
 ## Estado do projeto
@@ -34,9 +34,9 @@ Em uma cópia limpa, o último comando não exibe arquivos.
    [ProjectVersion.txt](game/ProjectSettings/ProjectVersion.txt).
 2. No Unity Hub, abra a pasta `game/` e aguarde a importação dos pacotes.
 3. Abra `Assets/Scenes/SampleScene.unity` e entre em Play Mode. Na janela Game,
-   alterne entre 1920 × 1080 e 2400 × 1080. Confira o marcador na base azul.
+   alterne entre 1920 × 1080 e 2400 × 1080. Confira o aventureiro na base azul.
    Pressione **F2** para conferir os quatro cantos do piso,
-   as bases azul e vermelha, as duas rotas de areia e o centro roxo.
+   as bases azul e vermelha, as duas rotas de pedra e o centro roxo.
    Verifique se não há erros no Console.
 4. Clique com o botão esquerdo no piso. Saia da base azul, passe pela rota
    superior e clique no centro roxo. O marcador deve contornar as paredes.
@@ -79,7 +79,7 @@ iniciar. Para testar em rede, compile cliente e servidor com o mesmo mapa.
 | Ajuste | Onde editar |
 |---|---|
 | Escala e dimensões | `Scale` multiplica o desenho em XZ. `Width` e `Depth` definem os limites. |
-| Bases e torres | `SpawnX`, `CoreX`, `InnerX`, `OuterX` e `TowerZ`. As torres internas têm um ponto da cor do time no topo. |
+| Bases e torres | `SpawnX`, `CoreX`, `InnerX`, `OuterX` e `TowerZ`. As torres internas têm seis aletas de metal e as externas têm três. |
 | Rotas | `LaneWidth`, `LaneZ`, `BendX` e os nós em `Lane()`. O piso usa os mesmos pontos que as futuras ondas poderão percorrer em ambos os sentidos. |
 | Objetivos | `ResourceX`, `ResourceZ` e `ResourceRadius` definem as quatro zonas âmbar. `Neutral` e `NeutralRadius` definem a reserva central. |
 | Corredores | Em `BuildBlocks()`, cada chamada a `Wall(x0, z0, x1, z1)` descreve um retângulo no quadrante superior direito e gera os espelhos nos demais. |
@@ -95,6 +95,26 @@ simulação usa os mesmos retângulos, com folga para o raio do marcador.
 Após qualquer mudança, rode `ArenaLayoutTests` e `ArenaSceneTests` para
 validar tempos, simetria, passagens e colisores. Torres, núcleos e objetivos
 são apenas referências espaciais.
+
+## Ajustar o visual da arena
+
+A cena monta as malhas de pedra, plantas, monumentos e personagem ao entrar
+em Play Mode. A camada visual usa as mesmas coordenadas do mapa. Somente
+`ArenaGreybox.Build()` cria os colisores dos blocos. As plantas, os cristais
+dos recursos e o círculo de seleção deixam os cliques chegarem ao chão.
+
+| Elemento | Onde ajustar |
+|---|---|
+| Caminhos de pedra, terra e grama | `ArenaTerrain.hlsl` calcula a distância aos segmentos das rotas. O limite atual é de 32 segmentos nas duas rotas somadas. |
+| Ruínas, musgo e vegetação | `ArenaRuins.cs` e `ArenaFoliage.cs` geram as formas a partir de sementes fixas. |
+| Estruturas e objetivos | `ArenaMonuments.cs` modela as peças. `ArenaGlow.shader` limita o brilho volumétrico à parte visível de cada cristal. |
+| Aventureiro e seleção | `ArenaTraveller.cs` modela o personagem. `LocalMarker.cs` posiciona o anel sem alterar o ponto de referência da simulação. |
+| Luz e atmosfera | `SampleScene.unity` define o sol, a luz ambiente e a névoa. Em `Assets/Settings/`, `PC_RPAsset` controla o alcance das sombras, `PC_Renderer` controla o SSAO e `SampleSceneProfile` controla o Bloom. |
+
+Para verificar no Windows, caminhe da base até uma torre e observe a sombra
+acompanhar os pés para baixo e à direita. Use **Y** para conferir os cantos
+das ruínas e as quatro plataformas douradas. Com **F2**, confira se as
+sombras continuam visíveis no extremo oposto da arena.
 
 ## Assemblies e testes
 

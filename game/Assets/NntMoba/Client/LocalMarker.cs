@@ -8,11 +8,31 @@ namespace NntMoba.Client
         [SerializeField] private ArenaInput input = null;
         private readonly MarkerState marker = new MarkerState(new ArenaPoint(-Arena.SpawnOffset, 0));
 
+#if !UNITY_SERVER || UNITY_EDITOR
+        private Mesh traveller;
+
         private void Awake()
         {
-            float diameter = 2 * Arena.MarkerRadius;
-            transform.localScale = new Vector3(diameter, 0.7f, diameter);
+            var mesh = new ArenaMesh();
+            ArenaTraveller.Build(mesh);
+            const int sides = 80;
+            for (int i = 0; i < sides; ++i)
+            {
+                Vector3 Point(int index, float radius)
+                {
+                    float angle = index * (2 * Mathf.PI / sides);
+                    return new Vector3(Mathf.Sin(angle) * radius, .15f, Mathf.Cos(angle) * radius);
+                }
+                mesh.Quad(Point(i, 1.01f), Point(i, 1.066f), Point(i+1, 1.066f), Point(i+1, 1.01f), Color.white, -2);
+            }
+            // Keep the original simulation and snapshot pivot 0.35 units above the floor.
+            transform.localScale = Vector3.one * Arena.Scale;
+            traveller = mesh.Bake("Traveller", -0.35f / Arena.Scale);
+            GetComponent<MeshFilter>().sharedMesh = traveller;
         }
+
+        private void OnDestroy() => Destroy(traveller);
+#endif
 
         private void Update()
         {
