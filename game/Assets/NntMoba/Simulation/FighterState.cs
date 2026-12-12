@@ -21,11 +21,11 @@ namespace NntMoba.Simulation
         public IReadOnlyList<CombatTarget> Targets { get; }
         public ArenaPoint Position => Body.Position;
         public ArenaPoint Facing { get; private set; } = new ArenaPoint(0, -1);
-        public float Health { get; private set; } = MaxHealth;
-        public float Lombra { get; private set; }
+        public float Health => (float)health;
+        public float Lombra => (float)lombra;
         public bool Heated => Lombra >= Hot;
         public bool InCombat => combatTime > 0;
-        public float RegenLeft { get; private set; }
+        public float RegenLeft => (float)regenTime;
         public float ShieldLeft { get; private set; }
         public float Shield { get; private set; }
         public float SpeedLeft { get; private set; }
@@ -47,7 +47,8 @@ namespace NntMoba.Simulation
 
         private readonly float[] cooldowns = new float[4];
         private readonly Func<double> roll;
-        private float combatTime, regenRate, charging, nextShot, dashLeft;
+        private double health = MaxHealth, lombra, combatTime, regenTime, regenRate, charging;
+        private float nextShot, dashLeft;
         private float attackWait, comboLeft, followDelay;
         private CombatTarget followTarget;
         private bool pressure, dashHeated;
@@ -123,32 +124,29 @@ namespace NntMoba.Simulation
         private void StepResource(float dt)
         {
             if (charging > 0)
-            {
-                Gain(DragGain * Math.Min(dt, charging) / DragDuration);
-                charging = Tick(charging, dt);
-            }
-            if (RegenLeft > 0)
-            {
-                Heal(regenRate * Math.Min(RegenLeft, dt));
-                RegenLeft = Tick(RegenLeft, dt);
-            }
+                Gain(DragGain * Consume(ref charging, dt) / DragDuration);
+            if (regenTime > 0)
+                Heal(regenRate * Consume(ref regenTime, dt));
             ShieldLeft = Tick(ShieldLeft, dt);
             if (ShieldLeft <= 0) Shield = 0;
-            float draining = dt - combatTime;
-            combatTime = Tick(combatTime, dt);
-            if (draining <= 0 || Lombra <= 0) return;
-            float amount = Math.Min(Lombra, DrainRate * draining);
-            Lombra -= amount;
-            Heal(amount * (HealPerPoint + MissingHealthHealPerPoint * (MaxHealth - Health)));
+            double draining = dt - Consume(ref combatTime, dt);
+            if (draining < .000001 || lombra <= 0) return;
+            double amount = Math.Min(lombra, DrainRate * draining);
+            lombra -= amount;
+            Heal(amount * (HealPerPoint + MissingHealthHealPerPoint * (MaxHealth - health)));
         }
 
-        private void Gain(float points)
+        // Integrate the full last fraction of an effect. Dropping a short tick
+        // here could leave a 20 + 30 charge just below the enhanced threshold.
+        private static double Consume(ref double left, double seconds)
         {
-            Lombra = Math.Min(MaxLombra, Lombra + points);
-            if (Math.Abs(Lombra - Hot) < .001f) Lombra = Hot;
+            double slice = left <= seconds + .000001 ? left : seconds;
+            left -= slice;
+            return slice;
         }
 
-        private void Heal(float points) => Health = Math.Min(MaxHealth, Health + points);
+        private void Gain(double points) => lombra = Math.Min(MaxLombra, lombra + points);
+        private void Heal(double points) => health = Math.Min(MaxHealth, health + points);
 
         private bool Hit(CombatTarget target, float damage, HitKind kind = HitKind.Normal)
         {
@@ -174,7 +172,7 @@ namespace NntMoba.Simulation
             Shield -= absorbed;
             // Practice cannot leave the local player permanently dead.
             float applied = Math.Min(Health - 1, damage - absorbed);
-            Health -= applied;
+            health -= applied;
             Impact?.Invoke(null, protectedHit ? HitKind.Protected : HitKind.Normal, applied);
             return applied;
         }
@@ -247,7 +245,7 @@ namespace NntMoba.Simulation
             if (Heated && target.CanKnee)
             {
                 Perform(FighterMove.Knee, true);
-                Lombra -= KneeCost;
+                lombra -= KneeCost;
                 Hit(target, KneeDamage);
                 target.Knee();
             }
@@ -256,7 +254,7 @@ namespace NntMoba.Simulation
                 Perform(FighterMove.LowKick, false);
                 if (Hit(target, LowDamage))
                     Gain(LowGain * target.Efficiency);
-                target.ApplySlow(LowSlow);
+                target.ApplySlow(elbow: false);
             }
         }
 
@@ -273,7 +271,7 @@ namespace NntMoba.Simulation
         public void CycleLombra()
         {
             charging = 0;
-            Lombra = Lombra < Hot ? Hot : Lombra < MaxLombra ? MaxLombra : 0;
+            lombra = Lombra < Hot ? Hot : Lombra < MaxLombra ? MaxLombra : 0;
             combatTime = OutOfCombat;
         }
 

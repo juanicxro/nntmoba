@@ -24,7 +24,7 @@ namespace NntMoba.Simulation
 
             Stop();
             Facing = Direction(Position, cursor, Facing);
-            if (hot) Lombra -= EnhancedCost;
+            if (hot) lombra -= EnhancedCost;
             switch (skill)
             {
                 case Skill.Q:
@@ -76,9 +76,9 @@ namespace NntMoba.Simulation
             if (hot)
             {
                 charging = 0;
-                regenRate = RegenPerPoint * Lombra / RegenDuration;
-                RegenLeft = RegenDuration;
-                Lombra = 0;
+                regenRate = RegenPerPoint * lombra / RegenDuration;
+                regenTime = RegenDuration;
+                lombra = 0;
             }
             else
                 charging = DragDuration;
@@ -94,7 +94,7 @@ namespace NntMoba.Simulation
                 bool crit = roll() < CritChance;
                 float damage = hot ? HotElbowDamage : ElbowDamage;
                 Hit(target, crit ? damage * CritMultiplier : damage, crit ? HitKind.Critical : HitKind.Normal);
-                if (hot) target.ApplySlow(ElbowSlow);
+                if (hot) target.ApplySlow(elbow: true);
                 efficiency = Math.Max(efficiency, target.Efficiency);
             }
             // One action earns one grant, even when the triangle covers a group.

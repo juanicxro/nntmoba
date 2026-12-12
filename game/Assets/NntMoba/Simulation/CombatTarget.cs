@@ -15,7 +15,7 @@ namespace NntMoba.Simulation
         public float StunRemaining { get; private set; }
         public float MiniRemaining { get; private set; }
         public float MiniImmunity { get; private set; }
-        public float Slow => slowPeak * slowTime / SlowDuration;
+        public float Slow => Math.Max(LowSlow * lowTime, ElbowSlow * elbowTime) / SlowDuration;
         public float Recovery { get; private set; }
         public bool RecoveryLocked { get; set; }
         public bool Clinched { get; internal set; }
@@ -26,7 +26,7 @@ namespace NntMoba.Simulation
         public bool CanKnee => CanClinch || Kind == TargetKind.LargeMonster;
         public float Efficiency => Kind == TargetKind.Minion ? MinionEfficiency : 1;
 
-        private float slowPeak, slowTime;
+        private float lowTime, elbowTime;
         internal ArenaPoint PushAxis;
         internal float PushLeft, PushSpeed, ImpactStun;
 
@@ -65,11 +65,11 @@ namespace NntMoba.Simulation
             MiniImmunity = MiniLock;
         }
 
-        internal void ApplySlow(float peak)
+        internal void ApplySlow(bool elbow)
         {
-            if (!Targetable || peak < Slow) return;
-            slowPeak = peak;
-            slowTime = SlowDuration;
+            if (!Targetable) return;
+            if (elbow) elbowTime = SlowDuration;
+            else lowTime = SlowDuration;
         }
 
         internal void Push(ArenaPoint axis, float distance, float speed, float stun)
@@ -86,7 +86,8 @@ namespace NntMoba.Simulation
             StunRemaining = Tick(StunRemaining, seconds);
             MiniRemaining = Tick(MiniRemaining, seconds);
             MiniImmunity = Tick(MiniImmunity, seconds);
-            slowTime = Tick(slowTime, seconds);
+            lowTime = Tick(lowTime, seconds);
+            elbowTime = Tick(elbowTime, seconds);
             if (Kind != TargetKind.Dummy || Clinched || RecoveryLocked || Recovery <= 0)
                 return;
             Recovery = Tick(Recovery, seconds);
@@ -94,7 +95,7 @@ namespace NntMoba.Simulation
             {
                 Health = MaxHealth;
                 Position = Home;
-                PushLeft = StunRemaining = MiniRemaining = MiniImmunity = slowTime = 0;
+                PushLeft = StunRemaining = MiniRemaining = MiniImmunity = lowTime = elbowTime = 0;
             }
         }
 

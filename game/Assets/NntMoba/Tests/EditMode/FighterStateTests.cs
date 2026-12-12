@@ -169,6 +169,44 @@ namespace NntMoba.Simulation.Tests
         }
 
         [Test]
+        public void LowKickOutlivesAStrongerElbowSlow()
+        {
+            fighter.CycleLombra();
+            fighter.Cast(Skill.E, Aim);
+            fighter.Step(.05f);
+            fighter.Attack(target);
+            fighter.Step(AttackInterval);
+            fighter.Stop();
+            Assert.That(target.Slow, Is.EqualTo(.198f).Within(.001));
+            fighter.Step(.25f);
+            Assert.That(target.Slow, Is.EqualTo(.075f).Within(.001));
+        }
+
+        [TestCase(.01666f)]
+        [TestCase(.00694f)]
+        [TestCase(.03333f)]
+        public void FractionalFramesPreserveTheExactEnhancedThreshold(float frame)
+        {
+            fighter.Attack(target);
+            fighter.Step(AttackInterval);
+            fighter.Stop();
+            fighter.Cast(Skill.W, default);
+            for (float t = 0; t < DragDuration; t += frame) fighter.Step(frame);
+            Assert.That(fighter.Lombra, Is.EqualTo(50));
+            Assert.That(fighter.Heated, Is.True);
+        }
+
+        [Test]
+        public void DrainDoesNotCrossThresholdOnLastCombatFrameAt120Hz()
+        {
+            fighter.CycleLombra();
+            for (int i = 0; i < 420; i++) fighter.Step(1f / 120);
+            Assert.That(fighter.Heated, Is.True);
+            fighter.Step(1f / 120);
+            Assert.That(fighter.Heated, Is.False);
+        }
+
+        [Test]
         public void DebugToolsCycleChargeResetCooldownsAndReleaseRecoveryLock()
         {
             fighter.CycleLombra();
