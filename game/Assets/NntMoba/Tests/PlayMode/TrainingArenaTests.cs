@@ -11,17 +11,21 @@ using static NntMoba.Simulation.MuayThaiFighterConfig;
 
 namespace NntMoba.PlayMode.Tests
 {
-    public class TrainingArenaTests : SceneInputTests
+    public partial class TrainingArenaTests : SceneInputTests
     {
         private Mouse mouse;
         private Keyboard keyboard;
         private Camera view;
         private FighterState fighter;
         private float originalDelta;
+        private string savedControls;
 
         private IEnumerator EnterTraining()
         {
             originalDelta = Time.captureDeltaTime;
+            savedControls = PlayerPrefs.HasKey(ControlSettings.PreferenceKey)
+                ? PlayerPrefs.GetString(ControlSettings.PreferenceKey) : null;
+            PlayerPrefs.DeleteKey(ControlSettings.PreferenceKey);
             Time.captureDeltaTime = 1f / 60;
             yield return SceneManager.LoadSceneAsync(ScenePath, LoadSceneMode.Additive);
             yield return null;
@@ -37,6 +41,9 @@ namespace NntMoba.PlayMode.Tests
         public void ReleaseDevices()
         {
             Time.captureDeltaTime = originalDelta;
+            if (savedControls == null) PlayerPrefs.DeleteKey(ControlSettings.PreferenceKey);
+            else PlayerPrefs.SetString(ControlSettings.PreferenceKey, savedControls);
+            PlayerPrefs.Save();
             if (keyboard != null) InputSystem.RemoveDevice(keyboard);
             if (mouse != null) InputSystem.RemoveDevice(mouse);
         }
@@ -54,10 +61,10 @@ namespace NntMoba.PlayMode.Tests
             yield return null;
         }
 
-        private IEnumerator Click(Vector2 pixel)
+        private IEnumerator Click(Vector2 pixel, MouseButton button = MouseButton.Right)
         {
             var m = new MouseState { position = pixel };
-            InputSystem.QueueStateEvent(mouse, m.WithButton(MouseButton.Left));
+            InputSystem.QueueStateEvent(mouse, m.WithButton(button));
             yield return null;
             InputSystem.QueueStateEvent(mouse, new MouseState { position = pixel });
             yield return null;

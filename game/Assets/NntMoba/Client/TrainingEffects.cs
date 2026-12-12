@@ -28,9 +28,15 @@ namespace NntMoba.Client
         private Vector3 origin, axis;
         private Color tint;
         private float remaining;
+        private Vector3 orderPoint;
+        private CombatTarget orderFocus;
+        private bool attackOrder;
+        private float orderLeft;
+        private const float OrderDuration = .42f;
         private static readonly Color Gold = new Color(1.8f, .78f, .08f);
         private static readonly Color Cyan = new Color(.04f, 1, 1.3f);
         private static readonly Color Scarlet = new Color(1.45f, .11f, .045f);
+        private static readonly Vector3[] Directions = { Vector3.right, Vector3.left, Vector3.forward, Vector3.back };
         private const float S = Arena.Scale;
         public Vector3? ThrowTip { get; private set; }
 
@@ -65,7 +71,18 @@ namespace NntMoba.Client
             ripples.Add(new Ripple { Origin = Floor(position), Kind = kind, Life = 1 });
         }
 
-        public void Draw(float dt, CombatTarget hover, ArenaPoint? cursor)
+        public void Order(ArenaPoint point, bool attack, CombatTarget focus)
+        {
+            // A held movement order tracks the pointer without pulsing at
+            // the path refresh rate.
+            bool continuing = orderLeft > 0 && !attackOrder && !attack;
+            orderLeft = continuing ? Mathf.Max(orderLeft, .24f) : OrderDuration;
+            orderFocus = focus;
+            orderPoint = Floor(point);
+            attackOrder = attack;
+        }
+
+        public void Draw(float dt, CombatTarget hover, ArenaPoint? cursor, Command? preview)
         {
             ThrowTip = null;
             points.Clear();
@@ -111,19 +128,37 @@ namespace NntMoba.Client
                 Ring(middle, 2 * S, .055f, Alpha(shell, .45f));
             }
 
+            if (orderLeft > 0)
+            {
+                DrawOrder();
+                orderLeft -= dt;
+            }
             if (fighter.Clinched)
             {
                 var from = Floor(fighter.ClinchTarget.Position);
-                var aim = cursor.HasValue ? Floor(cursor.Value) - from : Vector3.zero;
-                if (aim.sqrMagnitude < .000001f) aim = ArenaProjection.ToWorld(fighter.Facing, 0);
                 Ring((center + from) * .5f, 2.7f * S, .09f, Gold);
-                ThrowTip = Arrow(from, aim.normalized, ThrowRange, Gold);
+                if (preview == Command.Q && cursor.HasValue)
+                    ThrowTip = Arrow(from, AimAxis(from, cursor.Value), ThrowRange, Gold);
+            }
+            else if (preview == Command.AttackMove)
+            {
+                Ring(center, BasicRange - .07f * S, .14f, Alpha(new Color(.08f, .018f, .012f), .65f));
+                Ring(center, BasicRange - .045f * S, .09f, Scarlet);
+                if (cursor.HasValue) Reticle(Floor(cursor.Value));
+            }
+            else if (preview.HasValue && cursor.HasValue)
+            {
+                var direction = AimAxis(center, cursor.Value);
+                var color = fighter.Heated ? Gold : Cyan;
+                if (preview == Command.Q) Area(center, direction, TeepRange, TeepHalfWidth, false, color);
+                if (preview == Command.E) Area(center, direction, ElbowRange, ElbowHalfWidth, true, color);
+                if (preview == Command.R) Arrow(center, direction, DashRange, color);
             }
             else if (remaining > 0)
             {
                 var color = Alpha(tint, Mathf.Clamp01(remaining * 6));
-                if (cast == FighterMove.Teep) Area(TeepRange, TeepHalfWidth, false, color);
-                if (cast == FighterMove.Elbow) Area(ElbowRange, ElbowHalfWidth, true, color);
+                if (cast == FighterMove.Teep) Area(origin, axis, TeepRange, TeepHalfWidth, false, color);
+                if (cast == FighterMove.Elbow) Area(origin, axis, ElbowRange, ElbowHalfWidth, true, color);
                 if (cast == FighterMove.Dash) Arrow(origin, axis, DashRange, color);
                 if (cast == FighterMove.Throw) Arrow(origin, axis, ThrowRange, color);
             }
@@ -166,7 +201,40 @@ namespace NntMoba.Client
             mesh.SetTriangles(indices, 0);
         }
 
-        private void Area(float length, float width, bool triangle, Color color)
+        private Vector3 AimAxis(Vector3 from, ArenaPoint cursor)
+        {
+            var aim = Floor(cursor) - from;
+            return aim.sqrMagnitude < .000001f ? ArenaProjection.ToWorld(fighter.Facing, 0) : aim.normalized;
+        }
+
+        private void DrawOrder()
+        {
+            var p = orderFocus == null ? orderPoint : Floor(orderFocus.Position);
+            float fade = Mathf.Clamp01(orderLeft * 6);
+            var color = Alpha(attackOrder ? Scarlet : Cyan, fade);
+            float size = orderFocus == null ? .6f : 1.4f;
+            float r = (size + Mathf.Pow(orderLeft / OrderDuration, 4) * .95f) * S;
+            Ring(p, r, .105f, color);
+            if (orderFocus == null) Diamond(p, .16f, color);
+            foreach (var n in Directions)
+            {
+                Vector3 tip = p + n * (r + .18f * S);
+                Vector3 tail = tip + n * (.45f * S);
+                Vector3 side = Vector3.Cross(n, Vector3.up) * (.42f * S);
+                Line(tip, tail + side, .16f, color);
+                Line(tip, tail - side, .16f, color);
+            }
+        }
+
+        private void Reticle(Vector3 p)
+        {
+            Ring(p, .67f * S, .11f, Scarlet);
+            Diamond(p, .13f, Scarlet);
+            foreach (var n in Directions)
+                Line(p + n * (.46f * S), p + n * (1.09f * S), .13f, Scarlet);
+        }
+
+        private void Area(Vector3 origin, Vector3 axis, float length, float width, bool triangle, Color color)
         {
             var end = origin + axis * length;
             var side = Vector3.Cross(Vector3.up, axis) * width;

@@ -14,6 +14,7 @@ namespace NntMoba.Client
         private readonly Camera camera;
         private readonly FighterHud hud;
         private readonly FighterView view;
+        private readonly FighterControls controls;
 
         public TrainingArena(LocalMarker player, MarkerState body, ArenaInput input, Mesh traveller)
         {
@@ -22,43 +23,35 @@ namespace NntMoba.Client
             State = new FighterState(body, TrainingTargets());
             hud = new FighterHud(State, camera);
             view = new FighterView(player, traveller, State);
-            input.OverTrainingHud = hud.Contains;
+            controls = new FighterControls(input, State, hud, view, Pick);
+            input.OverTrainingHud = p => hud.Contains(p, controls.Aim.HasValue);
         }
 
         public void Step(float dt)
         {
-            // Advance the elapsed interval before consuming this frame's
-            // commands. A fresh cast gets its full duration on the first render.
+            controls.BeforeStep();
             State.Step(dt);
-            bool aiming = input.TryAim(out var cursor, out var pixel);
-            var hover = aiming ? Pick(pixel) : null;
-            if (input.TryReadPress(out var ray))
-            {
-                // Use the press, not the mouse's possibly newer position.
-                var picked = Pick(camera.WorldToScreenPoint(ray.origin));
-                if (picked != null) State.Attack(picked);
-                else if (ArenaInput.TryProject(ray, out var destination)) State.Move(destination);
-            }
 
             var keys = Keyboard.current;
-            if (keys != null && input.isActiveAndEnabled)
+            if (keys != null && input.isActiveAndEnabled && !input.MenuOpen)
             {
                 if (keys.f1Key.wasPressedThisFrame) hud.Help = !hud.Help;
                 if (keys.f3Key.wasPressedThisFrame) State.ReceiveDamage(MaxHealth * TestDamageRatio);
                 if (keys.f4Key.wasPressedThisFrame) State.CycleLombra();
                 if (keys.f5Key.wasPressedThisFrame) State.ResetCooldowns();
                 if (keys.f6Key.wasPressedThisFrame) State.ToggleShooter();
-                if (keys.sKey.wasPressedThisFrame) State.Stop();
-
-                // Dispatch at most one choice per frame. A second pressed key
-                // cannot slip through to the normal kit on clinch exit.
-                if (keys.qKey.wasPressedThisFrame && aiming) State.Cast(Skill.Q, cursor);
-                else if (keys.wKey.wasPressedThisFrame) State.Cast(Skill.W, cursor);
-                else if (keys.eKey.wasPressedThisFrame && (aiming || State.Clinched)) State.Cast(Skill.E, cursor);
-                else if (keys.rKey.wasPressedThisFrame && aiming) State.Cast(Skill.R, cursor);
             }
 
-            view.Step(dt, hover, aiming ? cursor : (ArenaPoint?)null);
+            controls.AfterStep(dt);
+            ArenaPoint? cursor = null;
+            var ray = input.CursorRay;
+            if (ray.HasValue && ArenaInput.TryGround(ray.Value, out var world, out _))
+                cursor = ArenaProjection.FromWorld(world);
+            var hover = cursor.HasValue ? Pick(input.Cursor) : null;
+            var preview = controls.Aim;
+            if (State.Clinched && !input.MenuOpen && hud.Settings[Skill.Q] == CastMode.QuickCast)
+                preview = Command.Q;
+            view.Step(dt, hover, cursor, preview);
             hud.Step(dt);
         }
 
@@ -87,11 +80,12 @@ namespace NntMoba.Client
             return result;
         }
 
-        public void Draw() => hud.Draw(view.ThrowTip);
+        public void Draw() => hud.Draw(view.ThrowTip, controls.Aim, input.MenuOpen, input.Cursor);
 
         public void Dispose()
         {
             if (input != null) input.OverTrainingHud = null;
+            controls.Dispose();
             hud.Dispose();
             view.Dispose();
         }

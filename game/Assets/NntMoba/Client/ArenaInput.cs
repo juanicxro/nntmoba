@@ -7,72 +7,138 @@ using UnityEngine.UI;
 
 namespace NntMoba.Client
 {
+    // Only the binding layer knows about physical mouse buttons and keys.
+    internal enum Command
+    {
+        Q = (int)Skill.Q, W = (int)Skill.W, E = (int)Skill.E, R = (int)Skill.R,
+        AttackMove, Order, Confirm, Stop, Menu
+    }
+
+    internal readonly struct CommandEvent
+    {
+        public readonly Command Button;
+        public readonly bool Released;
+        public readonly Vector2 Pixel;
+        public readonly Ray? Ray;
+
+        public CommandEvent(Command button, bool released, Vector2 pixel, Ray? ray)
+        {
+            Button = button;
+            Released = released;
+            Pixel = pixel;
+            Ray = ray;
+        }
+    }
+
     [RequireComponent(typeof(Camera))]
     public sealed class ArenaInput : MonoBehaviour
     {
         private readonly List<RaycastResult> hits = new List<RaycastResult>();
         private Camera view;
-        private InputAction press;
+        private InputActionMap commands;
         private Ray? pendingPress;
         internal System.Func<Vector2, bool> OverTrainingHud { get; set; }
+        internal event System.Action<CommandEvent> CommandReceived;
+        internal event System.Action InputReset;
+        internal bool MenuOpen { get; set; }
 
         private void Awake()
         {
             view = GetComponent<Camera>();
-            press = new InputAction("Destination", InputActionType.Button);
-            press.AddBinding("<Mouse>/leftButton");
-            press.AddBinding("<Touchscreen>/primaryTouch/press");
-            press.performed += CapturePress;
+            commands = new InputActionMap("Arena");
+            Bind(Command.Order, "<Mouse>/rightButton").AddBinding("<Touchscreen>/primaryTouch/press");
+            Bind(Command.Confirm, "<Mouse>/leftButton");
+            Bind(Command.AttackMove, "<Keyboard>/a");
+            Bind(Command.Stop, "<Keyboard>/s");
+            Bind(Command.Menu, "<Keyboard>/escape");
+            Bind(Command.Q, "<Keyboard>/q", true);
+            Bind(Command.W, "<Keyboard>/w");
+            Bind(Command.E, "<Keyboard>/e", true);
+            Bind(Command.R, "<Keyboard>/r", true);
         }
 
-        private void OnEnable() => press.Enable();
+        private InputAction Bind(Command button, string path, bool trackRelease = false)
+        {
+            var action = commands.AddAction(button.ToString(), InputActionType.Button, path);
+            action.performed += context => Capture(button, context, false);
+            if (trackRelease) action.canceled += context => Capture(button, context, true);
+            return action;
+        }
+
+        private void OnEnable()
+        {
+            commands.Enable();
+            InputSystem.onDeviceChange += DeviceChanged;
+        }
 
         private void OnDisable()
         {
-            press.Disable();
-            pendingPress = null;
+            InputSystem.onDeviceChange -= DeviceChanged;
+            commands.Disable();
+            ClearInput();
         }
 
-        private void OnDestroy() => press.Dispose();
+        private void OnDestroy() => commands.Dispose();
 
-        private void CapturePress(InputAction.CallbackContext context)
+        private void OnApplicationFocus(bool focused)
         {
-            Vector2 position = context.control.device is Touchscreen screen
+            if (!focused) ClearInput();
+        }
+
+        private void DeviceChanged(InputDevice device, InputDeviceChange change)
+        {
+            if ((device is Keyboard || device is Mouse) &&
+                (change == InputDeviceChange.Disconnected || change == InputDeviceChange.Removed ||
+                 change == InputDeviceChange.SoftReset || change == InputDeviceChange.HardReset))
+                ClearInput();
+        }
+
+        private void ClearInput()
+        {
+            pendingPress = null;
+            InputReset?.Invoke();
+        }
+
+        private void Capture(Command button, InputAction.CallbackContext context, bool released)
+        {
+            if (CommandReceived == null && (button != Command.Order || released)) return;
+            var device = context.control?.device;
+            // Disable and device removal can synthesize cancellations. Never
+            // read a disconnected pointer or treat its cancellation as a cast.
+            if (device == null || !device.added)
+            {
+                ClearInput();
+                return;
+            }
+            var mouse = device as Mouse ?? Mouse.current;
+            Vector2 pixel = device is Touchscreen screen
                 ? screen.primaryTouch.startPosition.ReadValue()
-                : ((Mouse)context.control.device).position.ReadValue();
-            // Use the camera that displayed the clicked frame, before LateUpdate pans or zooms.
-            pendingPress = IsOverUI(position) ? null : view.ScreenPointToRay(position);
+                : mouse != null && mouse.added ? mouse.position.ReadValue() : Vector2.negativeInfinity;
+            // Freeze the ray before another pointer event or the next LateUpdate.
+            // Even a click over UI can cancel a hold, but it cannot cast or walk.
+            var ray = WorldRay(pixel);
+            if (CommandReceived != null) CommandReceived(new CommandEvent(button, released, pixel, ray));
+            else pendingPress = ray;
         }
 
         public bool TryReadDestination(out ArenaPoint destination)
         {
             destination = default;
-            return TryReadPress(out var ray) && TryProject(ray, out destination);
-        }
-
-        internal bool TryReadPress(out Ray ray)
-        {
-            ray = default;
-            if (!isActiveAndEnabled || !pendingPress.HasValue)
-                return false;
-
-            ray = pendingPress.Value;
+            var ray = pendingPress;
             pendingPress = null;
-            return true;
+            return isActiveAndEnabled && ray.HasValue && TryProject(ray.Value, out destination);
         }
 
-        // A cast may point at a wall, even when walking to that pixel is invalid.
-        internal bool TryAim(out ArenaPoint point, out Vector2 pixel)
+        private Ray? WorldRay(Vector2 pixel)
         {
-            point = default;
-            pixel = default;
-            if (!isActiveAndEnabled || Mouse.current == null) return false;
-            pixel = Mouse.current.position.ReadValue();
-            if (!view.pixelRect.Contains(pixel) || IsOverUI(pixel) ||
-                !TryGround(view.ScreenPointToRay(pixel), out var world, out _)) return false;
-            point = ArenaProjection.FromWorld(world);
-            return true;
+            if (!isActiveAndEnabled || MenuOpen || !view.pixelRect.Contains(pixel) || IsOverUI(pixel))
+                return null;
+            return view.ScreenPointToRay(pixel);
         }
+
+        internal Vector2 Cursor => Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.negativeInfinity;
+        internal Ray? CursorRay => WorldRay(Cursor);
+        internal bool HoldingOrder => Mouse.current != null && Mouse.current.rightButton.isPressed;
 
         internal struct CameraControls
         {
@@ -84,6 +150,7 @@ namespace NntMoba.Client
         internal CameraControls ReadCamera()
         {
             var controls = new CameraControls();
+            if (MenuOpen) return controls;
             var keyboard = Keyboard.current;
             if (keyboard != null)
             {
