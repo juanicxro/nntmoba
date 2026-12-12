@@ -1,15 +1,16 @@
 # nntmoba
 
-MOBA em desenvolvimento para Windows, Linux, macOS, Android e iOS. O protótipo
-conecta dois jogadores a um servidor dedicado Linux. Clique no piso para mover
-seu marcador. O servidor valida o destino e envia as posições aos dois clientes.
+**O foco atual é o cliente Windows.** O protótipo conecta dois jogadores a um
+servidor dedicado Linux. Clique no piso para mover seu marcador. O servidor
+valida o destino e envia as posições aos dois clientes.
 
 ## Estado do projeto
 
 O projeto em `game/` usa Unity 6.3 LTS com URP. A cena inicial contém uma
 arena de 16 × 8 unidades com duas entradas e uma câmera ortográfica a 60°.
-Windows e Linux já foram testados na mesma partida. Consulte os
-[resultados e testes pendentes](PLANO.md#estado-da-validação) antes de escolher a plataforma.
+Para testar o jogo, siga o [roteiro para Windows com o servidor Linux](#validar-windows-com-o-servidor-linux).
+O cliente Linux também foi testado em partida com Windows. macOS, iOS e
+Android estão no [backlog](PLANO.md#backlog-de-plataformas).
 
 ## Preparar uma cópia local
 
