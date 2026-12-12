@@ -104,6 +104,10 @@ a Unity CLI. Se preferir, passe o caminho de `Unity.exe` em `-Editor`.
 ./scripts/build.ps1 -Target LinuxServer
 ```
 
+O Unity pode regravar as configurações do player e dos perfis URP durante o build.
+Confira o diff depois de compilar para separar mudanças de configuração do projeto
+de valores que o editor gera para cada plataforma.
+
 Cada execução informa o caminho do log em `game/Logs/`. Copie a pasta
 `game/Builds/LinuxServer/` inteira para Linux x86_64. Dentro dela, execute:
 
