@@ -4,6 +4,7 @@ Shader "NntMoba/ArenaFloor"
     {
         _BaseColor ("Player tint", Color) = (1, 1, 1, 1)
         _Ground ("Use terrain", Float) = 0
+        _ShowSilhouette ("Tracked player", Float) = 0
         _LaneRadius ("Lane half width", Float) = 5
         _WorldScale ("World scale", Float) = 1
     }
@@ -14,7 +15,9 @@ Shader "NntMoba/ArenaFloor"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         CBUFFER_START(UnityPerMaterial)
             half4 _BaseColor;
+            float4 _MapExtents;
             float _Ground;
+            float _ShowSilhouette;
             float _LaneRadius;
             float _WorldScale;
         CBUFFER_END
@@ -37,6 +40,9 @@ Shader "NntMoba/ArenaFloor"
         Pixel SurfaceVertex(Vertex v)
         {
             Pixel o;
+            // Extend only the rendered floor in perspective, leaving gameplay bounds intact.
+            if (_Ground > .5 && unity_OrthoParams.w < .5)
+                v.positionOS.xz *= 3;
             o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
             o.positionCS = TransformWorldToHClip(o.positionWS);
             o.normalWS = TransformObjectToWorldNormal(v.normalOS);
@@ -46,6 +52,27 @@ Shader "NntMoba/ArenaFloor"
 
         half4 SurfaceNormals(Pixel i) : SV_Target { return half4(normalize(i.normalWS), 0); }
         ENDHLSL
+
+        // The player draws after scenery. Paint only hidden fragments first,
+        // then let the normal lit pass cover every visible surface.
+        Pass
+        {
+            Name "Occluded"
+            Tags { "LightMode"="SRPDefaultUnlit" }
+            ZTest Greater
+            ZWrite Off
+            HLSLPROGRAM
+            #pragma vertex Silhouette
+            #pragma fragment Tint
+            float4 Silhouette(Vertex v) : SV_POSITION
+            {
+                if (_ShowSilhouette < .5)
+                    return float4(0, 0, 0, 1);
+                return TransformObjectToHClip(v.positionOS.xyz);
+            }
+            half4 Tint() : SV_Target { return half4(_BaseColor.rgb * .8, 1); }
+            ENDHLSL
+        }
 
         Pass
         {
@@ -71,25 +98,13 @@ Shader "NntMoba/ArenaFloor"
                 half emission = max(i.pigment.a, 0);
                 if (_Ground > .5)
                 {
-                    float height;
-                    albedo = ForestFloor(i.positionWS.xz, height);
-                    float3 displaced = i.positionWS + float3(0, height * _WorldScale, 0);
-                    float3 relief = normalize(cross(ddy(displaced), ddx(displaced)));
-                    n = relief * sign(relief.y);
+                    albedo = ForestFloor(i.positionWS.xz);
                     emission = 0;
                 }
-                else
+                else if (i.pigment.a < 0)
                 {
-                    // Broad washes, sharp lichen flecks and grain also cover the vertical faces.
-                    float2 st = (i.positionWS.xz + i.positionWS.y * float2(.52,.85));
-                    half wash = Pigment(st * 1.24);
-                    half fleck = Pigment(st.yx * 10.3);
-                    half vein = Pigment(st * float2(2.1,5.3) + fleck*.46);
-                    albedo *= .63 + .26 * wash + .16 * fleck + .19*vein + .11*smoothstep(.61,.68,vein);
-                    if (i.pigment.a < 0)
-                        albedo *= _BaseColor.rgb;
-                    if (i.pigment.a < -1.5)
-                        emission = 1.8;
+                    albedo *= _BaseColor.rgb;
+                    emission = i.pigment.a < -1.5 ? 1.4 : .35;
                 }
 
                 InputData inputData = (InputData)0;
@@ -97,7 +112,7 @@ Shader "NntMoba/ArenaFloor"
                 inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(i.positionCS);
                 AmbientOcclusionFactor ao = GetScreenSpaceAmbientOcclusion(inputData.normalizedScreenSpaceUV);
                 Light sun = GetMainLight(TransformWorldToShadowCoord(i.positionWS));
-                half3 sky = max(half3(.10,.14,.19), SampleSH(n));
+                half3 sky = max(half3(.20,.24,.30), SampleSH(n));
                 half3 light = sky * ao.indirectAmbientOcclusion;
                 half diffuse = saturate(dot(n,sun.direction));
                 light += sun.color * (diffuse * sun.shadowAttenuation * ao.directAmbientOcclusion);
@@ -110,11 +125,7 @@ Shader "NntMoba/ArenaFloor"
                     LIGHT_LOOP_END
                 #endif
 
-                // Broad bands of sunlight break up the forest floor without hiding the lane.
-                half sunPatch = Pigment(i.positionWS.xz*.14 + float2(0,42));
-                light *= .79 + .31 * smoothstep(.18,.74,sunPatch);
                 half3 rgb = albedo * (light + emission);
-                // Use eye-space depth for a gentle gradient with the orthographic camera.
                 half fog = ComputeFogFactorZ0ToFar(-TransformWorldToView(i.positionWS).z);
                 return half4(MixFog(rgb, fog), 1);
             }

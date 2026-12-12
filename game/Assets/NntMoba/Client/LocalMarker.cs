@@ -21,9 +21,9 @@ namespace NntMoba.Client
                 Vector3 Point(int index, float radius)
                 {
                     float angle = index * (2 * Mathf.PI / sides);
-                    return new Vector3(Mathf.Sin(angle) * radius, .15f, Mathf.Cos(angle) * radius);
+                    return new Vector3(Mathf.Sin(angle) * radius, .115f, Mathf.Cos(angle) * radius);
                 }
-                mesh.Quad(Point(i, 1.01f), Point(i, 1.066f), Point(i+1, 1.066f), Point(i+1, 1.01f), Color.white, -2);
+                mesh.Quad(Point(i, 1.01f), Point(i, 1.058f), Point(i+1, 1.058f), Point(i+1, 1.01f), Color.white, -2);
             }
             // Keep the original simulation and snapshot pivot 0.35 units above the floor.
             transform.localScale = Vector3.one * Arena.Scale;
@@ -33,6 +33,15 @@ namespace NntMoba.Client
 
         private void OnDestroy() => Destroy(traveller);
 #endif
+
+        internal void ShowSilhouette(bool visible)
+        {
+            var renderer = GetComponent<MeshRenderer>();
+            var properties = new MaterialPropertyBlock();
+            renderer.GetPropertyBlock(properties);
+            properties.SetFloat("_ShowSilhouette", visible ? 1 : 0);
+            renderer.SetPropertyBlock(properties);
+        }
 
         private void Update()
         {

@@ -58,7 +58,7 @@ namespace NntMoba.Client
         {
             public bool ToggleOverview, ToggleFollow, Center;
             public float ZoomStep, PitchStep;
-            public Vector2 DragPixels, PanDirection;
+            public Vector2 Pointer, DragPixels, PanDirection;
         }
 
         internal CameraControls ReadCamera()
@@ -89,6 +89,7 @@ namespace NntMoba.Client
             if (!rect.Contains(pixel))
                 return controls;
 
+            controls.Pointer = pixel;
             float wheel = mouse.scroll.ReadValue().y;
             if (wheel != 0)
                 controls.ZoomStep = -Mathf.Sign(wheel);
@@ -108,14 +109,19 @@ namespace NntMoba.Client
             return controls;
         }
 
+        internal static bool TryGround(Ray ray, out Vector3 point, out float distance)
+        {
+            bool hit = new Plane(Vector3.up, 0).Raycast(ray, out distance);
+            point = ray.GetPoint(distance);
+            return hit;
+        }
+
         public static bool TryProject(Ray ray, out ArenaPoint destination)
         {
             destination = default;
-            var ground = new Plane(Vector3.up, Vector3.zero);
-            if (!ground.Raycast(ray, out float distance))
+            if (!TryGround(ray, out var point, out var distance))
                 return false;
 
-            Vector3 point = ray.GetPoint(distance);
             if (!Arena.IsWalkable(point.x, point.z) ||
                 Physics.Raycast(ray, distance, ArenaFloor.ObstacleMask, QueryTriggerInteraction.Ignore))
                 return false;

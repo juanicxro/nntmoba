@@ -31,34 +31,31 @@ namespace NntMoba.Client.Tests
         public void InvalidAspectIsRejected(float aspect)
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => ArenaFraming.OverviewSize(aspect));
-            Assert.Throws<ArgumentOutOfRangeException>(() => ArenaFraming.PlaySize(aspect, 25, 57));
+            Assert.Throws<ArgumentOutOfRangeException>(() => ArenaFraming.ClampFocus(Vector2.zero,
+                aspect, ArenaFraming.Zoom, ArenaFraming.Pitch));
         }
 
         [TestCase(16f / 9)]
         [TestCase(20f / 9)]
         [TestCase(4f / 3)]
-        public void DefaultViewShowsAboutAQuarterOfTheArena(float aspect)
-        {
-            float size = ArenaFraming.PlaySize(aspect, ArenaFraming.Zoom, ArenaFraming.Pitch);
-            Assert.That(size * aspect / Arena.HalfWidth, Is.InRange(0.2f, 0.25f));
-            Assert.That(ArenaFraming.Pitch, Is.InRange(55f, 60f));
-        }
-
-        [TestCase(16f / 9)]
-        [TestCase(20f / 9)]
-        [TestCase(4f / 3)]
-        [TestCase(0.5f)]
-        public void EvenAtZoomAndPitchLimitsTheFootprintStaysOnTheFloor(float aspect)
+        [TestCase(.5f)]
+        public void CameraStopsInsideTheArenaWhileKeepingThePlayerInView(float aspect)
         {
             foreach (float zoom in new[] { ArenaFraming.MinZoom, ArenaFraming.MaxZoom })
             foreach (float pitch in new[] { ArenaFraming.MinPitch, ArenaFraming.MaxPitch })
             foreach (float side in new[] { -1f, 1f })
             {
-                float size = ArenaFraming.PlaySize(aspect, zoom, pitch);
-                var corner = ArenaFraming.ClampFocus(Vector2.one * side * 1000, aspect, size, pitch);
-                float depth = size / Mathf.Sin(pitch * Mathf.Deg2Rad);
-                Assert.That(side * corner.x + size * aspect, Is.EqualTo(Arena.HalfWidth).Within(0.001f));
-                Assert.That(side * corner.y + depth, Is.EqualTo(Arena.HalfDepth).Within(0.001f));
+                var corner = ArenaFraming.ClampFocus(Vector2.one * side * 1000, aspect, zoom, pitch);
+                Assert.That(side * corner.x, Is.InRange(Arena.SpawnOffset, Arena.HalfWidth - Arena.MarkerRadius));
+                Assert.That(side * corner.y, Is.InRange(Arena.HalfDepth - Arena.LaneWidth, Arena.HalfDepth - Arena.MarkerRadius));
+                var rotation = Quaternion.Euler(pitch, 0, 0);
+                var eye = new Vector3(corner.x, 0, corner.y) - rotation * Vector3.forward * (zoom * Arena.Scale);
+                var projection = Matrix4x4.Perspective(ArenaFraming.Fov, aspect, .3f, 200);
+                var extreme = new Vector3(side * Arena.HalfWidth, 0, side * Arena.HalfDepth);
+                var local = Quaternion.Inverse(rotation) * (extreme - eye);
+                var ndc = projection.MultiplyPoint(new Vector3(local.x, local.y, -local.z));
+                Assert.That(Mathf.Abs(ndc.x), Is.LessThan(1));
+                Assert.That(Mathf.Abs(ndc.y), Is.LessThan(1));
             }
         }
     }

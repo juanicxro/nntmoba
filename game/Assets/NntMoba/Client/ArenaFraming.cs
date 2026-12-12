@@ -6,36 +6,33 @@ namespace NntMoba.Client
 {
     public static class ArenaFraming
     {
-        // Virtual distance and vertical FOV at 16:9 give a constant ground width
-        // on any desktop aspect ratio, while keeping the orthographic projection.
-        public const float Zoom = 25f, MinZoom = 16f, MaxZoom = 36f;
+        // Distance along the view axis to the center of the body, in unscaled arena units.
+        public const float Zoom = 46f, MinZoom = 34f, MaxZoom = 56f;
         public const float Fov = 40f;
-        public const float Pitch = 57f, MinPitch = 55f, MaxPitch = 59f, PitchStep = 2f;
+        public const float Pitch = 50f, MinPitch = 48f, MaxPitch = 52f, PitchStep = 2f;
         public const float FollowSmoothness = 0.12f; // seconds
         public const float PanSpeed = 24f * Arena.Scale; // ground units per second
         public const float EdgePixels = 16f;
         public const float OverviewPitch = 60f;
         private const float Padding = Arena.BorderWidth + 2.5f * Arena.Scale;
-        private static readonly float HalfWidthPerZoom = Arena.Scale * (16f / 9f) * Mathf.Tan(Fov * Mathf.Deg2Rad / 2);
 
-        public static float PlaySize(float aspect, float zoom, float pitch)
+        public static Vector2 ClampFocus(Vector2 focus, float aspect, float zoom, float pitch)
         {
             CheckAspect(aspect);
-            float halfWidth = Mathf.Min(Arena.HalfWidth, zoom * HalfWidthPerZoom);
-            return Mathf.Min(halfWidth / aspect, Arena.HalfDepth * Mathf.Sin(pitch * Mathf.Deg2Rad));
-        }
-
-        public static Vector2 ClampFocus(Vector2 focus, float aspect, float size, float pitch)
-        {
-            float limitX = Mathf.Max(0, Arena.HalfWidth - size * aspect);
-            float limitZ = Mathf.Max(0, Arena.HalfDepth - size / Mathf.Sin(pitch * Mathf.Deg2Rad));
-            return new Vector2(Mathf.Clamp(focus.x, -limitX, limitX), Mathf.Clamp(focus.y, -limitZ, limitZ));
+            // Keep the outer lanes and both spawns near the center. Clamping the far
+            // corners of a perspective frustum would push the player off screen.
+            float halfHeight = zoom * Arena.Scale * Mathf.Tan(Fov * Mathf.Deg2Rad / 2);
+            float insetX = Mathf.Min(Arena.HalfWidth - Arena.SpawnOffset, halfHeight * aspect * .45f);
+            float insetZ = Mathf.Min(Arena.LaneWidth, halfHeight * .45f / Mathf.Sin(pitch * Mathf.Deg2Rad));
+            float x = Arena.HalfWidth - insetX, z = Arena.HalfDepth - insetZ;
+            return new Vector2(Mathf.Clamp(focus.x, -x, x), Mathf.Clamp(focus.y, -z, z));
         }
 
         public static float OverviewSize(float aspect)
         {
             CheckAspect(aspect);
-            float vertical = Arena.HalfDepth * Mathf.Sin(OverviewPitch * Mathf.Deg2Rad) + Padding;
+            float pitch = OverviewPitch * Mathf.Deg2Rad;
+            float vertical = Arena.HalfDepth * Mathf.Sin(pitch) + ArenaGreybox.TowerHeight * Mathf.Cos(pitch);
             return Mathf.Max(vertical, (Arena.HalfWidth + Padding) / aspect);
         }
 

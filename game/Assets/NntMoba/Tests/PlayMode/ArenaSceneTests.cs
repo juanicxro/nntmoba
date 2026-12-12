@@ -27,7 +27,9 @@ namespace NntMoba.PlayMode.Tests
             Assert.That(sun.transform.forward.z, Is.Negative);
             Assert.That(floor.GetComponent<MeshRenderer>().receiveShadows, Is.True);
             Assert.That(marker.GetComponent<MeshRenderer>().shadowCastingMode, Is.EqualTo(ShadowCastingMode.On));
-            Assert.That(marker.GetComponent<MeshRenderer>().bounds.size.y, Is.InRange(1.4f, 1.51f));
+            var body = marker.GetComponent<MeshRenderer>().bounds;
+            Assert.That(body.min.y, Is.EqualTo(0).Within(.001f));
+            Assert.That(body.size.y / (2 * Arena.MarkerRadius), Is.InRange(2.2f, 2.5f));
 
             Physics.SyncTransforms();
             var colliders = floor.GetComponentsInChildren<Collider>(true);
@@ -46,7 +48,11 @@ namespace NntMoba.PlayMode.Tests
                 var renderer = solid.GetComponent<MeshRenderer>();
                 Assert.That(renderer.shadowCastingMode, Is.EqualTo(ShadowCastingMode.On));
                 Assert.That(renderer.receiveShadows, Is.True);
-                Assert.That(renderer.bounds.size.y, Is.GreaterThan(.85f * block.Height));
+                Assert.That(renderer.bounds.min.y, Is.EqualTo(0).Within(.001f));
+                if (block.Kind == BlockKind.Wall)
+                    Assert.That(renderer.bounds.size.y / body.size.y, Is.InRange(1.3f, 1.7f));
+                if (block.Kind == BlockKind.InnerTower || block.Kind == BlockKind.OuterTower)
+                    Assert.That(renderer.bounds.size.y / body.size.y, Is.InRange(3f, 3.5f));
             }
         }
 
@@ -59,7 +65,14 @@ namespace NntMoba.PlayMode.Tests
             {
                 var floor = Object.FindFirstObjectByType<ArenaFloor>();
                 var camera = Camera.main;
-                Assert.That(camera.orthographicSize * camera.aspect / Arena.HalfWidth, Is.InRange(0.2f, 0.25f));
+                Assert.That(camera.orthographic, Is.False);
+                Assert.That(camera.fieldOfView, Is.InRange(38f, 44f));
+                Assert.That(camera.transform.eulerAngles.x, Is.InRange(48f, 52f));
+                var body = Object.FindFirstObjectByType<LocalMarker>().GetComponent<MeshRenderer>().bounds;
+                var foot = body.center - Vector3.up * body.extents.y;
+                var crown = body.center + Vector3.up * body.extents.y;
+                float projected = camera.WorldToViewportPoint(crown).y - camera.WorldToViewportPoint(foot).y;
+                Assert.That(projected, Is.InRange(.10f, .13f));
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F2));
                 yield return null;
                 yield return null;

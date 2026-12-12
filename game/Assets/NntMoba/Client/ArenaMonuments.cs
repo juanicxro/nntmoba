@@ -38,7 +38,7 @@ namespace NntMoba.Client
         {
             bool core = block.Kind == BlockKind.Core;
             bool inner = block.Kind == BlockKind.InnerTower;
-            float r = block.Width * 0.5f, h = block.Height;
+            float r = block.Width * 0.5f, h = core ? block.Height : ArenaGreybox.TowerHeight;
             var enamel = Color.Lerp(Basalt, team, 0.63f);
 
             // An octagonal stepped foot, a carved shaft and a flared metal cup.
@@ -58,8 +58,8 @@ namespace NntMoba.Client
             Course(0.74f, 0.17f, Gilt);
             Course(0.66f, 0.22f, Bronze);
             Course(0.66f, 0.25f, team, 1.5f);
-            Course(0.62f, 0.27f, Mortar);
-            Course(0.54f, core ? 0.34f : 0.46f, enamel);
+            Course(core ? 0.62f : 0.54f, 0.27f, Mortar);
+            Course(core ? 0.54f : 0.44f, core ? 0.34f : 0.46f, enamel);
             Course(0.58f, core ? 0.37f : 0.5f, Brass);
             Course(0.67f, core ? 0.42f : 0.56f, Basalt);
             Course(0.67f, core ? 0.45f : 0.59f, Bronze);
@@ -106,7 +106,7 @@ namespace NntMoba.Client
             Section(0.53f, 0.92f, 0.24f, 0.075f, Basalt, Slate);
             Section(0.53f, 0.92f, 0.24f, 0.16f, Basalt, Slate);
             Section(0.48f, 0.79f, 0.17f, 0.23f, Slate, Limestone);
-            Section(0.49f, 0.73f, 0.15f, 0.37f, Basalt, Slate);
+            Section(core ? 0.49f : 0.4f, core ? 0.73f : 0.61f, 0.15f, 0.37f, Basalt, Slate);
             Section(0.56f, 0.84f, 0.22f, 0.49f, Slate, Limestone);
             Section(0.56f, 0.87f, 0.23f, 0.53f, Bronze, Brass);
             Section(0.59f, 0.85f, 0.21f, 0.56f, Brass, Gilt);

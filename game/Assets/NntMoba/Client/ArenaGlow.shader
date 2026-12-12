@@ -36,14 +36,18 @@ Shader "NntMoba/CrystalVolume"
             half4 Frag(Pixel i) : SV_Target
             {
                 float2 uv = GetNormalizedScreenSpaceUV(i.clip);
-                float depth = LinearDepthToEyeDepth(SampleSceneDepth(uv));
+                float rawDepth = SampleSceneDepth(uv);
+                float depth = unity_OrthoParams.w > .5
+                    ? LinearDepthToEyeDepth(rawDepth) : LinearEyeDepth(rawDepth, _ZBufferParams);
                 float3 ray = -GetWorldSpaceNormalizeViewDir(i.position);
                 float3 p = (i.position - TransformObjectToWorld(float3(0,0,0))) / _Radius;
                 // Integrate the luminous mist only along the visible portion of the sphere.
                 float mid = -dot(p,ray);
                 float halfChord = sqrt(saturate(1 - dot(p,p) + mid*mid));
                 float start = mid - halfChord;
-                float stop = min(mid + halfChord, (depth + TransformWorldToView(i.position).z) / _Radius);
+                // Eye depth measures distance along the camera axis, not along the pixel ray.
+                float axis = max(.001, -TransformWorldToViewDir(ray).z);
+                float stop = min(mid + halfChord, (depth + TransformWorldToView(i.position).z) / (_Radius * axis));
                 float stepSize = max(0, stop-start) / 8;
                 float density = 0;
                 [unroll] for (int j=0; j<8; j++)

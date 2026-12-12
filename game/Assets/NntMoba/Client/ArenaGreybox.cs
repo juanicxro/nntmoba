@@ -8,6 +8,11 @@ namespace NntMoba.Client
 {
     internal sealed class ArenaGreybox : IDisposable
     {
+        // Visual dimensions only. ArenaBlock remains the source of every physics shape.
+        public const float PlayerHeight = 2.25f * (2 * Arena.MarkerRadius);
+        public const float TowerHeight = 3.05f * PlayerHeight;
+        public const float WallHeight = 1.32f * PlayerHeight;
+
         private static readonly Color Blue = new Color32(44, 155, 255, 255);
         private static readonly Color Red = new Color32(255, 60, 65, 255);
         private static readonly Color Amber = new Color32(255, 174, 32, 255);
@@ -29,7 +34,7 @@ namespace NntMoba.Client
             if (material == null)
                 return;
 
-            // Both the terrain shader and vegetation use the paths from the simulation.
+            // The terrain shader uses the paths from the simulation.
             var segments = new List<Vector4>();
             foreach (var lane in new[] { Arena.UpperLane, Arena.LowerLane })
                 for (int i = 1; i < lane.Count; i++)
@@ -49,7 +54,6 @@ namespace NntMoba.Client
             if (layer < 0)
                 throw new InvalidOperationException("Missing MapObstacle layer.");
 
-            int seed = 1801;
             foreach (var block in Arena.Blocks)
             {
                 var solid = Group(block.Kind.ToString(), block.X, block.Z);
@@ -61,23 +65,13 @@ namespace NntMoba.Client
                     continue;
 
                 if (block.Kind == BlockKind.Wall || block.Kind == BlockKind.Boundary)
-                    ArenaRuins.Build(geometry, block, ++seed);
+                    ArenaRuins.Build(geometry, block);
                 else
                 {
                     var team = block.X < 0 ? Blue : Red;
                     ArenaMonuments.Structure(geometry, block, team);
                     bool core = block.Kind == BlockKind.Core;
-                    if (!core)
-                    {
-                        var random = new System.Random(++seed);
-                        for (int i = 0; i < 9; i++)
-                        {
-                            float a = 2.4f * i;
-                            var foot = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * block.Width * .52f;
-                            ArenaFoliage.Rosette(geometry, random, foot, (.42f + .6f * (float)random.NextDouble()) * Arena.Scale);
-                        }
-                    }
-                    Illuminate(solid, team, block.Height * (core ? 0.71f : 0.81f), core ? 2.65f : 1.95f);
+                    Illuminate(solid, team, core ? block.Height * .71f : TowerHeight * .81f, core ? 2.65f : 1.95f);
                 }
                 Attach(solid);
             }
@@ -89,7 +83,6 @@ namespace NntMoba.Client
             foreach (var point in Arena.Resources)
                 Zone("Resource", point, Arena.ResourceRadius, Amber, true, true);
             Zone("Neutral", Arena.Neutral, Arena.NeutralRadius, Violet, true);
-            PlantVerges();
         }
 
         private void Zone(string name, ArenaPoint point, float radius, Color color, bool objective, bool resource = false)
@@ -122,71 +115,6 @@ namespace NntMoba.Client
             properties.SetColor("_BaseColor", color);
             properties.SetFloat("_Radius", radius);
             renderer.SetPropertyBlock(properties);
-        }
-
-        private void PlantVerges()
-        {
-            var random = new System.Random(711);
-            foreach (var segment in LaneSegments)
-            {
-                var from = new Vector3(segment.x, 0, segment.y);
-                var delta = new Vector3(segment.z, 0, segment.w);
-                var side = Vector3.Cross(Vector3.up, delta.normalized);
-                for (float t = 0; t < delta.magnitude; t += Arena.Scale * (0.6f + (float)random.NextDouble()))
-                {
-                    float offset = Arena.LaneWidth * 0.5f + Arena.Scale * ((float)random.NextDouble() * 1.8f - 0.35f);
-                    var p = from + delta.normalized * t + side * (random.Next(2) == 0 ? offset : -offset);
-                    if (!Arena.IsWalkable(p.x, p.z) || new Vector2(Mathf.Abs(p.x) - Arena.SpawnOffset, p.z).magnitude < Arena.BaseRadius)
-                        continue;
-                    ArenaRuins.Undergrowth(geometry, p, random.Next(), Arena.Scale * (0.45f + 0.75f * (float)random.NextDouble()));
-                }
-            }
-            // Low, scattered plants in the spaces between the landmarks. Leave paths and
-            // capture platforms open so the selection ring and the paving remain readable.
-            for (int i = 0; i < 1350; i++)
-            {
-                float x = (2 * (float)random.NextDouble() - 1) * Arena.HalfWidth;
-                float z = (2 * (float)random.NextDouble() - 1) * Arena.HalfDepth;
-                var p = new Vector2(x, z);
-                if (!Arena.IsWalkable(x, z) || !InJungle(p))
-                    continue;
-                float size = (.32f + .52f * (float)random.NextDouble()) * Arena.Scale;
-                var center = new Vector3(x, 0, z);
-                if (i % 4 == 0)
-                    ArenaFoliage.Rosette(geometry, random, center, size);
-                Color tips = Color.Lerp(new Color32(91, 136, 54, 255), new Color32(172, 182, 72, 255),
-                    (float)random.NextDouble());
-                for (int blade = 0; blade < 15; blade++)
-                {
-                    float angle = 2.4f * blade;
-                    var axis = new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle));
-                    var basePoint = center + axis * (size * (float)random.NextDouble());
-                    var width = Vector3.Cross(Vector3.up, axis) * (.044f * size);
-                    var tip = basePoint + (Vector3.up * .23f + axis * .18f) * (size * (float)random.NextDouble());
-                    geometry.Tri(basePoint - width, basePoint + width, tip, tips);
-                    geometry.Tri(basePoint + width, basePoint - width, tip, tips);
-                }
-            }
-            Attach(Group("Wayside plants", 0, 0));
-        }
-
-        private bool InJungle(Vector2 p)
-        {
-            if (p.magnitude < Arena.NeutralRadius + Arena.Scale ||
-                new Vector2(Mathf.Abs(p.x) - Arena.SpawnOffset, p.y).magnitude < Arena.BaseRadius + Arena.Scale)
-                return false;
-            foreach (var resource in Arena.Resources)
-                if (Vector2.Distance(p, new Vector2(resource.X, resource.Z)) < Arena.ResourceRadius + Arena.Scale)
-                    return false;
-            foreach (var segment in LaneSegments)
-            {
-                var delta = new Vector2(segment.z, segment.w);
-                var offset = p - new Vector2(segment.x, segment.y);
-                var projection = Vector2.Dot(offset, delta) / Mathf.Max(.001f, delta.sqrMagnitude);
-                if ((offset - delta * Mathf.Clamp01(projection)).magnitude < Arena.LaneWidth * .46f)
-                    return false;
-            }
-            return true;
         }
 
         private Transform Group(string name, float x, float z)

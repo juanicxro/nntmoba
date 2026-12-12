@@ -26,17 +26,28 @@ namespace NntMoba.Client
         {
             view = GetComponent<Camera>();
             input = GetComponent<ArenaInput>();
-            view.orthographic = true;
+            view.fieldOfView = ArenaFraming.Fov;
             view.farClipPlane = 4 * Arena.HalfDepth;
             focus = TargetPoint;
+            SetSilhouette(true);
             Frame(default, 0);
+        }
+
+        private void OnDisable() => SetSilhouette(false);
+
+        private void SetSilhouette(bool visible)
+        {
+            if (target != null && target.TryGetComponent<LocalMarker>(out var marker))
+                marker.ShowSilhouette(visible);
         }
 
         public void Follow(Transform player)
         {
             if (target == player)
                 return;
+            SetSilhouette(false);
             target = player;
+            SetSilhouette(true);
             if (locked)
                 focus = TargetPoint;
         }
@@ -56,7 +67,8 @@ namespace NntMoba.Client
                 overview = false;
             if (overview)
             {
-                Place(Vector2.zero, ArenaFraming.OverviewPitch, ArenaFraming.OverviewSize(view.aspect));
+                view.orthographicSize = ArenaFraming.OverviewSize(view.aspect);
+                Place(Vector2.zero, ArenaFraming.OverviewPitch, 2 * Arena.HalfDepth);
                 return;
             }
 
@@ -66,30 +78,36 @@ namespace NntMoba.Client
             pitch = Mathf.Clamp(pitch + controls.PitchStep * ArenaFraming.PitchStep,
                 ArenaFraming.MinPitch, ArenaFraming.MaxPitch);
 
-            float size = ArenaFraming.PlaySize(view.aspect, zoom, pitch);
             if (locked || controls.Center)
             {
-                var goal = ArenaFraming.ClampFocus(TargetPoint, view.aspect, size, pitch);
+                var goal = ArenaFraming.ClampFocus(TargetPoint, view.aspect, zoom, pitch);
                 focus = snap ? goal : Vector2.Lerp(focus, goal, 1 - Mathf.Exp(-dt / ArenaFraming.FollowSmoothness));
             }
             else if (!controls.ToggleOverview && !controls.ToggleFollow)
             {
-                // Drag the ground with the mouse. The inclined view foreshortens the Z axis.
-                Vector2 drag = controls.DragPixels * (2 * size / view.pixelHeight);
-                drag.y /= Mathf.Sin(pitch * Mathf.Deg2Rad);
-                focus += controls.PanDirection * (ArenaFraming.PanSpeed * dt) - drag;
+                if (controls.DragPixels != Vector2.zero)
+                {
+                    // A screen pixel spans more ground at the far edge of the frustum.
+                    var previous = view.ScreenPointToRay(controls.Pointer - controls.DragPixels);
+                    var current = view.ScreenPointToRay(controls.Pointer);
+                    if (ArenaInput.TryGround(previous, out var a, out _) &&
+                        ArenaInput.TryGround(current, out var b, out _))
+                        focus += new Vector2(a.x - b.x, a.z - b.z);
+                }
+                focus += controls.PanDirection * (ArenaFraming.PanSpeed * dt);
             }
 
-            focus = ArenaFraming.ClampFocus(focus, view.aspect, size, pitch);
-            Place(focus, pitch, size);
+            focus = ArenaFraming.ClampFocus(focus, view.aspect, zoom, pitch);
+            Place(focus, pitch, zoom * Arena.Scale);
         }
 
-        private void Place(Vector2 center, float angle, float size)
+        private void Place(Vector2 center, float angle, float distance)
         {
-            view.orthographicSize = size;
+            view.orthographic = overview;
             var rotation = Quaternion.Euler(angle, 0, 0);
-            var offset = rotation * Vector3.back * (2 * Arena.HalfDepth);
-            transform.SetPositionAndRotation(new Vector3(center.x, 0, center.y) + offset, rotation);
+            var offset = rotation * Vector3.back * distance;
+            float height = overview ? 0 : ArenaGreybox.PlayerHeight * .5f;
+            transform.SetPositionAndRotation(new Vector3(center.x, height, center.y) + offset, rotation);
         }
 
 #if !UNITY_SERVER
@@ -108,7 +126,7 @@ namespace NntMoba.Client
             GUI.DrawTexture(rect, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0,
                 new Color(0.04f, 0.06f, 0.1f, 0.86f), 0, 5);
             string mode = overview ? "Panorama" : locked ? "Travada" : "Livre";
-            float angle = overview ? ArenaFraming.OverviewPitch : pitch;
+            float angle = Mathf.Asin(-transform.forward.y) * Mathf.Rad2Deg;
             string value = overview ? "total" : zoom.ToString("0");
             GUI.Label(rect, $"{mode}     |     Zoom {value}     |     Pitch {angle:0}°", readout);
         }
