@@ -14,7 +14,7 @@ namespace NntMoba.Client.Tests
             Assert.That(point.Z, Is.EqualTo(2).Within(0.0001f));
         }
 
-        [TestCase(9, -1)]
+        [TestCase(Simulation.Arena.HalfWidth + 1, -1)]
         [TestCase(0, 1)]
         [TestCase(0, 0)]
         public void MissingTheFloorDoesNotIssueACommand(float x, float directionY)

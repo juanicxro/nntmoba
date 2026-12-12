@@ -1,3 +1,4 @@
+using NntMoba.Simulation;
 using UnityEngine;
 
 namespace NntMoba.Client
@@ -13,7 +14,9 @@ namespace NntMoba.Client
             view = GetComponent<Camera>();
             view.orthographic = true;
             transform.rotation = Quaternion.Euler(ArenaFraming.Pitch, 0, 0);
-            transform.position = -transform.forward * 20f;
+            float distance = 2 * Arena.HalfDepth;
+            transform.position = -transform.forward * distance;
+            view.farClipPlane = 2 * distance;
             lastAspect = 0;
             LateUpdate();
         }

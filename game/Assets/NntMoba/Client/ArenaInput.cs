@@ -61,7 +61,8 @@ namespace NntMoba.Client
                 return false;
 
             Vector3 point = ray.GetPoint(distance);
-            if (!Arena.Contains(point.x, point.z))
+            if (!Arena.IsWalkable(point.x, point.z) ||
+                Physics.Raycast(ray, distance, ArenaFloor.ObstacleMask, QueryTriggerInteraction.Ignore))
                 return false;
 
             destination = ArenaProjection.FromWorld(point);

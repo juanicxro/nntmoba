@@ -38,14 +38,15 @@ namespace NntMoba.Networking.Tests
         {
             var match = new Match();
             match.TryJoin(1);
-            match.TryMove(1, 0, 0);
+            float target = -Arena.SpawnOffset + 4;
+            match.TryMove(1, target, 0);
             match.Step(0.5f);
             var moving = MarkerSnapshot.From(match.Left);
-            Assert.That(moving.X, Is.EqualTo(-4f));
+            Assert.That(moving.X, Is.EqualTo(-Arena.SpawnOffset + 2f));
             Assert.That(moving.AtDestination, Is.False);
             match.Step(1f);
             var stopped = MarkerSnapshot.From(match.Left);
-            Assert.That(stopped.X, Is.Zero);
+            Assert.That(stopped.X, Is.EqualTo(target));
             Assert.That(stopped.AtDestination, Is.True);
         }
 

@@ -21,7 +21,8 @@ namespace NntMoba.Simulation.Tests
             var otherSpawn = match.Right.Marker.Position;
             Assert.That(match.TryMove(12, otherSpawn.X, otherSpawn.Z), Is.True);
             Assert.That(match.Step(0.25f), Is.True);
-            Assert.That(match.Left.Marker.Position.X, Is.EqualTo(-5f));
+            Assert.That(match.Left.Marker.Position.X, Is.GreaterThan(-Arena.SpawnOffset));
+            Assert.That(match.Left.Marker.Position.Z, Is.Not.Zero, "The route must go around the jungle wall.");
             Assert.That(match.Right.Marker.Position, Is.EqualTo(otherSpawn));
             Assert.That(match.Right.Marker.Destination, Is.EqualTo(otherSpawn));
         }
@@ -43,14 +44,14 @@ namespace NntMoba.Simulation.Tests
         public void EveryStepAdvancesBothPlayersUntilTheyStop()
         {
             Assert.That(match.Step(0.5f), Is.False);
-            match.TryMove(12, -1, 0);
-            match.TryMove(45, 3, 0);
+            match.TryMove(12, -Arena.SpawnOffset + 5, 0);
+            match.TryMove(45, Arena.SpawnOffset - 3, 0);
             match.Step(0.5f);
-            Assert.That(match.Left.Marker.Position.X, Is.EqualTo(-4));
-            Assert.That(match.Right.Marker.Position.X, Is.EqualTo(4));
+            Assert.That(match.Left.Marker.Position.X, Is.EqualTo(-Arena.SpawnOffset + 2));
+            Assert.That(match.Right.Marker.Position.X, Is.EqualTo(Arena.SpawnOffset - 2));
             Assert.That(match.Step(1), Is.True);
-            Assert.That(match.Left.Marker.Position.X, Is.EqualTo(-1));
-            Assert.That(match.Right.Marker.Position.X, Is.EqualTo(3));
+            Assert.That(match.Left.Marker.Position.X, Is.EqualTo(-Arena.SpawnOffset + 5));
+            Assert.That(match.Right.Marker.Position.X, Is.EqualTo(Arena.SpawnOffset - 3));
             Assert.That(match.Step(1), Is.False);
         }
 

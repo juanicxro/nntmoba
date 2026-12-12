@@ -8,6 +8,12 @@ namespace NntMoba.Client
         [SerializeField] private ArenaInput input = null;
         private readonly MarkerState marker = new MarkerState(new ArenaPoint(-Arena.SpawnOffset, 0));
 
+        private void Awake()
+        {
+            float diameter = 2 * Arena.MarkerRadius;
+            transform.localScale = new Vector3(diameter, 0.7f, diameter);
+        }
+
         private void Update()
         {
             if (input.TryReadDestination(out var point))
