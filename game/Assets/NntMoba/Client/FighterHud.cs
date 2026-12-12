@@ -50,7 +50,7 @@ namespace NntMoba.Client
             "S   ·   Parar movimento e ataques básicos",
             "Q   ·   Teep     W   ·   Trago     E   ·   Cotovelada",
             "R   ·   Avançar e escolher Q, W ou E em 1,5 s",
-            "F3   ·   Receber 40% da vida máxima",
+            "F3   ·   Sofrer dano de 40% da vida máxima",
             "F4   ·   Alternar a Lombra entre 0, 50 e 100",
             "F5   ·   Liberar as quatro habilidades",
             "F6   ·   Ligar ou desligar o atirador mais próximo"
