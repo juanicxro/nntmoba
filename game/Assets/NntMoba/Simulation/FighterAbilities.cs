@@ -22,7 +22,8 @@ namespace NntMoba.Simulation
                 return true;
             }
 
-            Stop();
+            // A cast may weave between the two hits of a committed basic.
+            Halt(cancelBasic: false);
             Facing = Direction(Position, cursor, Facing);
             if (hot) lombra -= EnhancedCost;
             switch (skill)

@@ -32,6 +32,7 @@ namespace NntMoba.Simulation
         public float StunLeft { get; private set; }
         public float Speed => MoveSpeed * (1 + SpeedBoost * SpeedLeft / SpeedDuration);
         public CombatTarget AttackTarget { get; private set; }
+        public bool IsAttackMoving { get; private set; }
         public CombatTarget ClinchTarget { get; private set; }
         public float ClinchLeft { get; private set; }
         public bool Clinched => ClinchTarget != null;
@@ -63,23 +64,71 @@ namespace NntMoba.Simulation
         public bool Move(ArenaPoint goal)
         {
             if (Locked || !Body.TrySetDestination(goal.X, goal.Z)) return false;
-            AttackTarget = null;
+            CancelOrders(cancelBasic: true);
             return true;
         }
 
-        public void Stop()
+        private void CancelOrders(bool cancelBasic)
         {
             AttackTarget = null;
+            IsAttackMoving = false;
+            // Cancel a pending straight when kiting. The clinch knees are a
+            // single ability and aren't part of the basic attack order.
+            if (cancelBasic && !pressure) followTarget = null;
+        }
+
+        public void Stop() => Halt(cancelBasic: true);
+
+        private void Halt(bool cancelBasic)
+        {
+            CancelOrders(cancelBasic);
             Body.StopAt(Position);
         }
 
         public bool Attack(CombatTarget target)
         {
             if (Locked || target == null || !target.Targetable) return false;
+            if (AttackTarget == target) return true;
             Stop();
             AttackTarget = target;
             if (InReach(target) && attackWait <= 0 && followTarget == null) Strike(target);
             return true;
+        }
+
+        public bool AttackMove(ArenaPoint goal)
+        {
+            if (Locked || !Arena.IsWalkable(goal.X, goal.Z)) return false;
+            var target = FindInRange(goal);
+            if (target != null) return Attack(target);
+            if (!Move(goal)) return false;
+            IsAttackMoving = !Body.AtDestination;
+            return true;
+        }
+
+        private CombatTarget FindInRange(ArenaPoint cursor)
+        {
+            // Use one basic range around the order point as the cursor's
+            // neighbourhood. Distant clicks favour the nearest threat instead.
+            CombatTarget nearCursor = null, nearFighter = null;
+            float bestCursor = BasicRange, bestFighter = float.PositiveInfinity;
+            for (int i = 0; i < Targets.Count; i++)
+            {
+                var candidate = Targets[i];
+                if (!candidate.Targetable || !InReach(candidate)) continue;
+                float toCursor = Distance(cursor, candidate.Position);
+                if (toCursor <= bestCursor)
+                {
+                    bestCursor = toCursor;
+                    nearCursor = candidate;
+                }
+                float toFighter = Distance(Position, candidate.Position);
+                if (toFighter < bestFighter)
+                {
+                    bestFighter = toFighter;
+                    nearFighter = candidate;
+                }
+            }
+            return nearCursor ?? nearFighter;
         }
 
         public void Step(float seconds)
@@ -223,6 +272,14 @@ namespace NntMoba.Simulation
             var before = Position;
             Body.Step(dt * Speed / MarkerState.MovementSpeed);
             Facing = Direction(before, Position, Facing);
+            if (IsAttackMoving)
+            {
+                // Scan at simulation frequency, including the final step, so a
+                // long frame cannot carry us past the first enemy on the path.
+                var acquired = FindInRange(Body.Destination);
+                if (acquired != null) Attack(acquired);
+                else if (Body.AtDestination) IsAttackMoving = false;
+            }
         }
 
         private bool InReach(CombatTarget target) =>
