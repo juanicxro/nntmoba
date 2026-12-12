@@ -48,6 +48,12 @@ namespace NntMoba.PlayMode.Tests
                     .Concat(Arena.Resources).Append(Arena.Neutral);
                 foreach (var point in tour)
                 {
+                    // A walkable destination can still be hidden behind a tower at the camera pitch.
+                    var pixel = camera.WorldToScreenPoint(ArenaProjection.ToWorld(point, 0));
+                    Assert.That(ArenaInput.TryProject(camera.ScreenPointToRay(pixel), out var picked), Is.True,
+                        $"Obstructed click at {point.X}, {point.Z}");
+                    Assert.That(picked.X, Is.EqualTo(point.X).Within(0.001f));
+                    Assert.That(picked.Z, Is.EqualTo(point.Z).Within(0.001f));
                     Assert.That(marker.TrySetDestination(point.X, point.Z), Is.True);
                     for (int tick = 0; !marker.AtDestination && tick < 1800 * Arena.Scale; tick++)
                     {

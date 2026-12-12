@@ -38,7 +38,8 @@ namespace NntMoba.Simulation
         private const float Width = 144, Depth = 88;
         private const float SpawnX = 62, CoreX = 67;
         private const float LaneZ = 34, BendX = 46;
-        private const float InnerX = 44, OuterX = 26, TowerZ = LaneZ + 3.8f;
+        // Keep the lane center and marker clear of the tower silhouette at 60 degrees.
+        private const float InnerX = 44, OuterX = 26, TowerZ = LaneZ + 6.25f;
         private const float ResourceX = 24, ResourceZ = 14;
         private const float Rim = 1.5f;
 
