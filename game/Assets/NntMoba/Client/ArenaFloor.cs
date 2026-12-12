@@ -8,23 +8,31 @@ namespace NntMoba.Client
         public const string ObstacleLayer = "MapObstacle";
         public static int ObstacleMask => 1 << LayerMask.NameToLayer(ObstacleLayer);
 
-        [SerializeField] private Mesh cylinder = null;
+        [SerializeField] private Material glow;
+        private ArenaGreybox arena;
 
         private void Awake()
         {
             transform.localScale = new Vector3(2 * Arena.HalfWidth, 0.4f, 2 * Arena.HalfDepth);
-            // Keep world units under the scaled floor so rotated lane segments stay rectangular.
+            // Keep world units under the scaled floor, including the original collider footprints.
             var root = new GameObject("Greybox").transform;
             root.SetParent(transform, true);
 #if UNITY_SERVER && !UNITY_EDITOR
-            new ArenaGreybox(root, null, null, null).Build();
+            arena = new ArenaGreybox(root, null, null, null);
 #else
             var renderer = GetComponent<MeshRenderer>();
+            arena = new ArenaGreybox(root, renderer.sharedMaterial, glow, GetComponent<MeshFilter>().sharedMesh);
             var properties = new MaterialPropertyBlock();
-            properties.SetFloat("_GridSize", 4 * Arena.Scale);
+            properties.SetFloat("_Ground", 1);
+            properties.SetFloat("_LaneRadius", Arena.LaneWidth * 0.5f);
+            properties.SetFloat("_WorldScale", Arena.Scale);
+            properties.SetInt("_SegmentCount", arena.LaneSegments.Length);
+            properties.SetVectorArray("_Segments", arena.LaneSegments);
             renderer.SetPropertyBlock(properties);
-            new ArenaGreybox(root, renderer.sharedMaterial, GetComponent<MeshFilter>().sharedMesh, cylinder).Build();
 #endif
+            arena.Build();
         }
+
+        private void OnDestroy() => arena?.Dispose();
     }
 }
