@@ -12,8 +12,17 @@ using UnityEngine.UI;
 
 namespace NntMoba.PlayMode.Tests
 {
-    public class PointerTests
+    public abstract class SceneInputTests
     {
+        protected const string ScenePath = "Assets/Scenes/SampleScene.unity";
+
+        [UnityTearDown]
+        public IEnumerator UnloadArena()
+        {
+            if (SceneManager.GetSceneByPath(ScenePath).isLoaded)
+                yield return SceneManager.UnloadSceneAsync(ScenePath);
+        }
+
 #if UNITY_EDITOR
         private InputSettings original;
         private InputSettings settings;
@@ -36,12 +45,14 @@ namespace NntMoba.PlayMode.Tests
             Object.DestroyImmediate(settings);
         }
 #endif
+    }
 
+    public class PointerTests : SceneInputTests
+    {
         [UnityTest]
         public IEnumerator SceneMarkerFollowsMouseThenTouch()
         {
-            const string scene = "Assets/Scenes/SampleScene.unity";
-            yield return SceneManager.LoadSceneAsync(scene, LoadSceneMode.Additive);
+            yield return SceneManager.LoadSceneAsync(ScenePath, LoadSceneMode.Additive);
             var mouse = InputSystem.AddDevice<Mouse>();
             var touch = InputSystem.AddDevice<Touchscreen>();
             try
@@ -61,13 +72,14 @@ namespace NntMoba.PlayMode.Tests
                     phase = UnityEngine.InputSystem.TouchPhase.Began,
                     position = camera.WorldToScreenPoint(new Vector3(start + 2, 0, 0))
                 });
+                // Project the simulated press before the next LateUpdate moves the camera.
+                InputSystem.Update();
                 yield return WaitForMarker(marker, start + 2, 0);
             }
             finally
             {
                 InputSystem.RemoveDevice(mouse);
                 InputSystem.RemoveDevice(touch);
-                SceneManager.UnloadSceneAsync(scene);
             }
         }
 
@@ -77,29 +89,132 @@ namespace NntMoba.PlayMode.Tests
             float deadline = Time.realtimeSinceStartup + 5;
             while (Vector3.Distance(marker.transform.position, target) > 0.001f && Time.realtimeSinceStartup < deadline)
                 yield return null;
-            Assert.That(Vector3.Distance(marker.transform.position, target), Is.LessThanOrEqualTo(0.001f));
+            Assert.That(Vector3.Distance(marker.transform.position, target), Is.LessThanOrEqualTo(0.001f),
+                $"Expected {target:F4}, reached {marker.transform.position:F4}");
+        }
+
+        [UnityTest]
+        public IEnumerator CameraTracksThePlayerAndKeepsClicksAlignedAcrossModes()
+        {
+            yield return SceneManager.LoadSceneAsync(ScenePath, LoadSceneMode.Additive);
+            var mouse = InputSystem.AddDevice<Mouse>();
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            try
+            {
+                var marker = Object.FindFirstObjectByType<LocalMarker>();
+                var camera = Camera.main;
+                var center = camera.pixelRect.center;
+                var initial = Ground(camera, center);
+                float size = camera.orthographicSize;
+                Assert.That(initial.x, Is.LessThan(-Arena.HalfWidth / 2));
+                Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(ArenaFraming.Pitch).Within(0.01f));
+                AssertInsideArena(camera);
+
+                var bracket = keyboard.FindKeyOnCurrentKeyboardLayout("[") ?? keyboard.leftBracketKey;
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = center, scroll = Vector2.up * 120 });
+                yield return Tap(keyboard, bracket.keyCode);
+                Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(ArenaFraming.Pitch - 2).Within(0.01f));
+                Assert.That(camera.orthographicSize, Is.LessThan(size));
+                float adjusted = camera.orthographicSize;
+
+                // Click through the inclined camera, then follow the actual moving marker.
+                var goal = new Vector3(-Arena.SpawnOffset + 2, 0, 3);
+                var pixel = (Vector2)camera.WorldToScreenPoint(goal);
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = pixel }.WithButton(MouseButton.Left));
+                InputSystem.Update();
+                yield return WaitForMarker(marker, goal.x, goal.z);
+                Assert.That(Ground(camera, center).z, Is.GreaterThan(1));
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = center });
+                yield return Tap(keyboard, Key.Y);
+
+                var before = Ground(camera, center);
+                var delta = new Vector2(-80, 25);
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = center }.WithButton(MouseButton.Middle));
+                yield return null;
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = center + delta, delta = delta }.WithButton(MouseButton.Middle));
+                yield return null;
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = center });
+                yield return null;
+                var free = Ground(camera, center);
+                Assert.That(Vector3.Distance(Ground(camera, center + delta), before), Is.LessThan(0.002f));
+                Assert.That(free.x, Is.GreaterThan(before.x));
+                AssertInsideArena(camera);
+
+                yield return Tap(keyboard, Key.F2);
+                Assert.That(camera.orthographicSize * camera.aspect, Is.GreaterThan(Arena.HalfWidth));
+                yield return Tap(keyboard, Key.F2);
+                Assert.That(camera.orthographicSize, Is.EqualTo(adjusted).Within(0.001f));
+                Assert.That(Vector3.Distance(Ground(camera, center), free), Is.LessThan(0.002f));
+                yield return Tap(keyboard, Key.Space);
+                Assert.That(Ground(camera, center).z, Is.EqualTo(goal.z).Within(0.001f));
+                Assert.That(Ground(camera, center).x, Is.LessThan(free.x));
+                AssertInsideArena(camera);
+                yield return Tap(keyboard, Key.Y);
+                var higher = keyboard.FindKeyOnCurrentKeyboardLayout("]") ?? keyboard.rightBracketKey;
+                yield return Tap(keyboard, higher.keyCode);
+                Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(ArenaFraming.Pitch).Within(0.01f));
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(mouse);
+                InputSystem.RemoveDevice(keyboard);
+            }
+        }
+
+        private static IEnumerator Tap(Keyboard keyboard, Key key)
+        {
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
+            yield return null;
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            yield return null;
+        }
+
+        private static Vector3 Ground(Camera camera, Vector2 pixel)
+        {
+            var ray = camera.ScreenPointToRay(pixel);
+            Assert.That(new Plane(Vector3.up, 0).Raycast(ray, out float distance), Is.True);
+            return ray.GetPoint(distance);
+        }
+
+        private static void AssertInsideArena(Camera camera)
+        {
+            foreach (var uv in new[] { Vector2.zero, Vector2.up, Vector2.right, Vector2.one })
+            {
+                var p = Ground(camera, camera.ViewportToScreenPoint(uv));
+                Assert.That(Mathf.Abs(p.x), Is.LessThanOrEqualTo(Arena.HalfWidth + 0.001f));
+                Assert.That(Mathf.Abs(p.z), Is.LessThanOrEqualTo(Arena.HalfDepth + 0.001f));
+            }
         }
 
         [UnityTest] public IEnumerator MouseReachesFloor() => CheckPress(false, false);
         [UnityTest] public IEnumerator TouchReachesFloor() => CheckPress(true, false);
         [UnityTest] public IEnumerator OverlayBlocksMouse() => CheckPress(false, true);
         [UnityTest] public IEnumerator OverlayBlocksTouch() => CheckPress(true, true);
+        [UnityTest] public IEnumerator CameraReadoutBlocksMouse() => CheckPress(false, false, true);
+        [UnityTest] public IEnumerator CameraReadoutBlocksTouch() => CheckPress(true, false, true);
 
-        private static IEnumerator CheckPress(bool touch, bool overUI)
+        private static IEnumerator CheckPress(bool touch, bool overUI, bool overReadout = false)
         {
             var root = new GameObject("Pointer test");
             InputDevice device = touch ? InputSystem.AddDevice<Touchscreen>() : InputSystem.AddDevice<Mouse>();
             try
             {
                 var camera = root.AddComponent<Camera>();
-                root.AddComponent<ArenaCamera>();
                 var input = root.AddComponent<ArenaInput>();
+                root.AddComponent<ArenaCamera>();
                 if (overUI)
                     AddOverlay(root);
                 // GraphicRaycaster ignores graphics until the canvas has been rendered.
                 yield return null;
 
                 Vector2 position = camera.WorldToScreenPoint(new Vector3(1, 0, -1));
+                if (overReadout)
+                {
+                    position = new Vector2(Screen.width - 150, Screen.height - 29);
+                    // Put open ground under the label to isolate UI blocking from wall rejection.
+                    camera.transform.position -= Ground(camera, position);
+                    Assert.That(ArenaInput.TryProject(camera.ScreenPointToRay(position), out _), Is.True);
+                }
                 if (touch)
                 {
                     InputSystem.QueueStateEvent(device, new TouchState
@@ -119,8 +234,9 @@ namespace NntMoba.PlayMode.Tests
                 }
 
                 InputSystem.Update();
-                Assert.That(input.TryReadDestination(out var point), Is.EqualTo(!overUI));
-                if (!overUI)
+                bool shouldMove = !overUI && !overReadout;
+                Assert.That(input.TryReadDestination(out var point), Is.EqualTo(shouldMove));
+                if (shouldMove)
                 {
                     Assert.That(point.X, Is.EqualTo(1f).Within(0.001f));
                     Assert.That(point.Z, Is.EqualTo(-1f).Within(0.001f));

@@ -4,23 +4,28 @@ using NntMoba.Client;
 using NntMoba.Simulation;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
 namespace NntMoba.PlayMode.Tests
 {
-    public sealed class ArenaSceneTests
+    public sealed class ArenaSceneTests : SceneInputTests
     {
-        private const string ScenePath = "Assets/Scenes/SampleScene.unity";
-
         [UnityTest]
         public IEnumerator MainSceneSupportsWallQueriesAndTraversal()
         {
             yield return SceneManager.LoadSceneAsync(ScenePath, LoadSceneMode.Additive);
+            var keyboard = InputSystem.AddDevice<Keyboard>();
             try
             {
                 var floor = Object.FindFirstObjectByType<ArenaFloor>();
                 var camera = Camera.main;
+                Assert.That(camera.orthographicSize * camera.aspect / Arena.HalfWidth, Is.InRange(0.2f, 0.25f));
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F2));
+                yield return null;
+                yield return null;
                 var solids = floor.GetComponentsInChildren<BoxCollider>();
                 Assert.That(solids.Length, Is.EqualTo(Arena.Blocks.Count));
                 Assert.That(floor.transform.Find("Greybox").Cast<Transform>().Count(t => t.name == "Resource"), Is.EqualTo(4));
@@ -69,7 +74,7 @@ namespace NntMoba.PlayMode.Tests
             }
             finally
             {
-                SceneManager.UnloadSceneAsync(ScenePath);
+                InputSystem.RemoveDevice(keyboard);
             }
         }
     }

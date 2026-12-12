@@ -13,7 +13,7 @@ namespace NntMoba.Client
         private readonly List<RaycastResult> hits = new List<RaycastResult>();
         private Camera view;
         private InputAction press;
-        private Vector2? pendingPress;
+        private Ray? pendingPress;
 
         private void Awake()
         {
@@ -39,7 +39,8 @@ namespace NntMoba.Client
             Vector2 position = context.control.device is Touchscreen screen
                 ? screen.primaryTouch.startPosition.ReadValue()
                 : ((Mouse)context.control.device).position.ReadValue();
-            pendingPress = IsOverUI(position) ? null : position;
+            // Use the camera that displayed the clicked frame, before LateUpdate pans or zooms.
+            pendingPress = IsOverUI(position) ? null : view.ScreenPointToRay(position);
         }
 
         public bool TryReadDestination(out ArenaPoint destination)
@@ -48,9 +49,63 @@ namespace NntMoba.Client
             if (!isActiveAndEnabled || !pendingPress.HasValue)
                 return false;
 
-            Vector2 position = pendingPress.Value;
+            Ray ray = pendingPress.Value;
             pendingPress = null;
-            return TryProject(view.ScreenPointToRay(position), out destination);
+            return TryProject(ray, out destination);
+        }
+
+        internal struct CameraControls
+        {
+            public bool ToggleOverview, ToggleFollow, Center;
+            public float ZoomStep, PitchStep;
+            public Vector2 DragPixels, PanDirection;
+        }
+
+        internal CameraControls ReadCamera()
+        {
+            var controls = new CameraControls();
+            var keyboard = Keyboard.current;
+            if (keyboard != null)
+            {
+                controls.ToggleOverview = keyboard.f2Key.wasPressedThisFrame;
+                controls.ToggleFollow = keyboard.yKey.wasPressedThisFrame;
+                controls.Center = keyboard.spaceKey.isPressed || keyboard.spaceKey.wasPressedThisFrame;
+                if (keyboard.wasUpdatedThisFrame)
+                {
+                    // The bracket keys occupy different physical positions on US and ABNT2 keyboards.
+                    var lower = keyboard.FindKeyOnCurrentKeyboardLayout("[") ?? keyboard.leftBracketKey;
+                    var higher = keyboard.FindKeyOnCurrentKeyboardLayout("]") ?? keyboard.rightBracketKey;
+                    if (lower.wasPressedThisFrame) controls.PitchStep--;
+                    if (higher.wasPressedThisFrame) controls.PitchStep++;
+                }
+            }
+
+            var mouse = Mouse.current;
+            if (mouse == null)
+                return controls;
+
+            var pixel = mouse.position.ReadValue();
+            var rect = view.pixelRect;
+            if (!rect.Contains(pixel))
+                return controls;
+
+            float wheel = mouse.scroll.ReadValue().y;
+            if (wheel != 0)
+                controls.ZoomStep = -Mathf.Sign(wheel);
+
+            if (mouse.middleButton.isPressed)
+            {
+                if (!mouse.middleButton.wasPressedThisFrame)
+                    controls.DragPixels = mouse.delta.ReadValue();
+            }
+            else if (Application.isFocused)
+            {
+                const float edge = ArenaFraming.EdgePixels;
+                controls.PanDirection = new Vector2(
+                    pixel.x < rect.xMin + edge ? -1 : pixel.x >= rect.xMax - edge ? 1 : 0,
+                    pixel.y < rect.yMin + edge ? -1 : pixel.y >= rect.yMax - edge ? 1 : 0).normalized;
+            }
+            return controls;
         }
 
         public static bool TryProject(Ray ray, out ArenaPoint destination)
@@ -71,6 +126,9 @@ namespace NntMoba.Client
 
         private bool IsOverUI(Vector2 position)
         {
+            if (TryGetComponent<ArenaCamera>(out var camera) && camera.OverReadout(position))
+                return true;
+
             var events = EventSystem.current;
             if (events == null)
                 return false;
