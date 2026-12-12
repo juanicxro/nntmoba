@@ -4,6 +4,8 @@ Shader "NntMoba/ArenaFloor"
     {
         _BaseColor ("Player tint", Color) = (1, 1, 1, 1)
         _Ground ("Use terrain", Float) = 0
+        _BankHeight ("Bank height", Float) = 0
+        _Contact ("Ground contact", 2D) = "black" {}
         _ShowSilhouette ("Tracked player", Float) = 0
         _LaneRadius ("Lane half width", Float) = 5
         _WorldScale ("World scale", Float) = 1
@@ -13,10 +15,12 @@ Shader "NntMoba/ArenaFloor"
         Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" }
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+        #include "ArenaProjection.hlsl"
         CBUFFER_START(UnityPerMaterial)
             half4 _BaseColor;
             float4 _MapExtents;
             float _Ground;
+            float _BankHeight;
             float _ShowSilhouette;
             float _LaneRadius;
             float _WorldScale;
@@ -44,7 +48,7 @@ Shader "NntMoba/ArenaFloor"
             if (_Ground > .5 && unity_OrthoParams.w < .5)
                 v.positionOS.xz *= 3;
             o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
-            o.positionCS = TransformWorldToHClip(o.positionWS);
+            o.positionCS = TransformWorldToHClip(UprightPosition(o.positionWS));
             o.normalWS = TransformObjectToWorldNormal(v.normalOS);
             o.pigment = v.pigment;
             return o;
@@ -68,7 +72,7 @@ Shader "NntMoba/ArenaFloor"
             {
                 if (_ShowSilhouette < .5)
                     return float4(0, 0, 0, 1);
-                return TransformObjectToHClip(v.positionOS.xyz);
+                return TransformWorldToHClip(UprightPosition(TransformObjectToWorld(v.positionOS.xyz)));
             }
             half4 Tint() : SV_Target { return half4(_BaseColor.rgb * .8, 1); }
             ENDHLSL
@@ -91,6 +95,8 @@ Shader "NntMoba/ArenaFloor"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "ArenaTerrain.hlsl"
 
+            float4 _ArenaPlayerContact;
+
             half4 Shade(Pixel i) : SV_Target
             {
                 half3 n = normalize(i.normalWS);
@@ -101,10 +107,14 @@ Shader "NntMoba/ArenaFloor"
                     albedo = ForestFloor(i.positionWS.xz);
                     emission = 0;
                 }
+                else if (_BankHeight > 0)
+                {
+                    albedo = BankColor(i.positionWS, albedo);
+                }
                 else if (i.pigment.a < 0)
                 {
                     albedo *= _BaseColor.rgb;
-                    emission = i.pigment.a < -1.5 ? 1.4 : .35;
+                    emission = i.pigment.a < -1.5 ? 1.35 : .54;
                 }
 
                 InputData inputData = (InputData)0;
@@ -112,7 +122,7 @@ Shader "NntMoba/ArenaFloor"
                 inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(i.positionCS);
                 AmbientOcclusionFactor ao = GetScreenSpaceAmbientOcclusion(inputData.normalizedScreenSpaceUV);
                 Light sun = GetMainLight(TransformWorldToShadowCoord(i.positionWS));
-                half3 sky = max(half3(.20,.24,.30), SampleSH(n));
+                half3 sky = max(half3(.29,.33,.39), SampleSH(n));
                 half3 light = sky * ao.indirectAmbientOcclusion;
                 half diffuse = saturate(dot(n,sun.direction));
                 light += sun.color * (diffuse * sun.shadowAttenuation * ao.directAmbientOcclusion);
@@ -126,6 +136,11 @@ Shader "NntMoba/ArenaFloor"
                 #endif
 
                 half3 rgb = albedo * (light + emission);
+                // Soft contact inside the local selection ring, also on raised inlays.
+                float2 gap = (i.positionWS.xz - _ArenaPlayerContact.xy) * _ArenaPlayerContact.z;
+                half contact = saturate(1 - dot(gap, gap)) * _ArenaPlayerContact.w;
+                if (i.positionWS.y < .15 && i.pigment.a >= 0)
+                    rgb *= 1 - .48 * contact * contact;
                 half fog = ComputeFogFactorZ0ToFar(-TransformWorldToView(i.positionWS).z);
                 return half4(MixFog(rgb, fog), 1);
             }

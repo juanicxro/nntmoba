@@ -118,7 +118,7 @@ namespace NntMoba.PlayMode.Tests
                 var bracket = keyboard.FindKeyOnCurrentKeyboardLayout("[") ?? keyboard.leftBracketKey;
                 InputSystem.QueueStateEvent(mouse, new MouseState { position = center, scroll = Vector2.up * 120 });
                 yield return Tap(keyboard, bracket.keyCode);
-                Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(ArenaFraming.Pitch - 2).Within(0.01f));
+                Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(ArenaFraming.MinPitch).Within(0.01f));
                 float adjusted = Zoom();
                 Assert.That(adjusted, Is.EqualTo(ArenaFraming.Zoom - 1).Within(.001f));
                 AssertGroundClicks(camera);
@@ -148,9 +148,11 @@ namespace NntMoba.PlayMode.Tests
 
                 yield return Tap(keyboard, Key.F2);
                 Assert.That(camera.orthographic, Is.True);
+                Assert.That(Mathf.Abs(Mathf.DeltaAngle(camera.transform.eulerAngles.y, 0)), Is.LessThan(.01f));
                 Assert.That(camera.orthographicSize * camera.aspect, Is.GreaterThan(Arena.HalfWidth));
                 yield return Tap(keyboard, Key.F2);
                 Assert.That(camera.orthographic, Is.False);
+                Assert.That(camera.transform.eulerAngles.y, Is.EqualTo(ArenaFraming.Yaw).Within(.01f));
                 Assert.That(Zoom(), Is.EqualTo(adjusted).Within(.001f));
                 Assert.That(Vector3.Distance(Ground(camera, center), free), Is.LessThan(0.002f));
                 yield return Tap(keyboard, Key.Space);
@@ -162,9 +164,12 @@ namespace NntMoba.PlayMode.Tests
                 var higher = keyboard.FindKeyOnCurrentKeyboardLayout("]") ?? keyboard.rightBracketKey;
                 yield return Tap(keyboard, higher.keyCode);
                 Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(ArenaFraming.Pitch).Within(0.01f));
-                yield return Tap(keyboard, higher.keyCode);
-                Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(ArenaFraming.MaxPitch).Within(.01f));
-                AssertGroundClicks(camera);
+                for (float expected = ArenaFraming.Pitch + 1; expected <= ArenaFraming.MaxPitch; expected++)
+                {
+                    yield return Tap(keyboard, higher.keyCode);
+                    Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(expected).Within(.01f));
+                    AssertGroundClicks(camera);
+                }
             }
             finally
             {

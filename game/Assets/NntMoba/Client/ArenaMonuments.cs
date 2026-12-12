@@ -39,10 +39,12 @@ namespace NntMoba.Client
             bool core = block.Kind == BlockKind.Core;
             bool inner = block.Kind == BlockKind.InnerTower;
             float r = block.Width * 0.5f, h = core ? block.Height : ArenaGreybox.TowerHeight;
-            var enamel = Color.Lerp(Basalt, team, 0.63f);
+            var enamel = Color.Lerp(Basalt, team, 0.51f);
 
             // An octagonal stepped foot, a carved shaft and a flared metal cup.
-            float radius = r, height = 0;
+            // The octagon is measured across its flats to match the square footprint.
+            float foot = core ? 1 : 1 / Mathf.Cos(Mathf.PI / 8);
+            float radius = r * foot, height = 0;
             void Course(float nextRadius, float nextHeight, Color color, float glow = 0)
             {
                 Band(mesh, 8, radius, height, nextRadius * r, nextHeight * h, color, glow);
@@ -50,32 +52,54 @@ namespace NntMoba.Client
                 height = nextHeight * h;
             }
 
-            Course(1, 0.065f, Basalt);
-            Course(0.93f, 0.092f, Limestone);
-            Course(0.84f, 0.092f, Slate);
-            Course(0.84f, 0.15f, Basalt);
+            Course(foot, 0.065f, Basalt);
+            Course(0.96f, 0.102f, Limestone);
+            Course(0.89f, 0.102f, Slate);
+            Course(0.89f, 0.15f, Basalt);
             Course(0.78f, 0.17f, Brass);
             Course(0.74f, 0.17f, Gilt);
             Course(0.66f, 0.22f, Bronze);
-            Course(0.66f, 0.25f, team, 1.5f);
-            Course(core ? 0.62f : 0.54f, 0.27f, Mortar);
-            Course(core ? 0.54f : 0.44f, core ? 0.34f : 0.46f, enamel);
-            Course(0.58f, core ? 0.37f : 0.5f, Brass);
-            Course(0.67f, core ? 0.42f : 0.56f, Basalt);
-            Course(0.67f, core ? 0.45f : 0.59f, Bronze);
-            Course(0.6f, core ? 0.47f : 0.61f, Gilt);
+            Course(0.66f, 0.25f, team, .95f);
+            Course(core ? 0.62f : 0.7f, 0.27f, Mortar);
+            Course(core ? 0.54f : 0.61f, core ? 0.34f : 0.45f, enamel);
+            Course(core ? 0.58f : 0.72f, core ? 0.37f : 0.5f, Brass);
+            Course(core ? 0.67f : 0.83f, core ? 0.42f : 0.58f, Basalt);
+            Course(core ? 0.67f : 0.86f, core ? 0.45f : 0.63f, Bronze);
+            Course(core ? 0.6f : 0.78f, core ? 0.47f : 0.68f, Gilt);
             Course(0.52f, height / h, Slate);
             Course(0.44f, height / h - 0.04f, Mortar);
             Course(0, height / h, team, 2.6f);
 
             int fins = core ? 4 : inner ? 6 : 3;
             for (int i = 0; i < fins; i++)
-                Buttress(mesh, (i + (core ? 0.5f : 0)) * Turn / fins, r, h, core, team);
+                Buttress(mesh, (i + (core || inner ? 0.5f : 0)) * Turn / fins, r, h, core, team);
+
+            if (!core)
+            {
+                // Recessed, faceted crest on the front of the stone shaft.
+                var crest = new Vector3(0, .38f * h, -.76f * r);
+                void Shield(float scale, float relief, Color left, Color right, float glow)
+                {
+                    var p = crest + Vector3.back * (relief * r);
+                    var a = p + Vector3.up * (scale * .105f * h);
+                    var b = p + Vector3.right * (scale * .29f * r);
+                    var c = p - Vector3.up * (scale * .128f * h);
+                    var d = p - Vector3.right * (scale * .29f * r);
+                    var peak = p + Vector3.back * (.07f * scale * r);
+                    mesh.Tri(a, b, peak, right, glow);
+                    mesh.Tri(b, c, peak, right, glow);
+                    mesh.Tri(c, d, peak, left, glow);
+                    mesh.Tri(d, a, peak, left, glow);
+                }
+                Shield(1, 0, Gilt, Brass, 0);
+                Shield(.72f, .025f, Basalt, Mortar, 0);
+                Shield(.44f, .05f, team, enamel, 1.1f);
+            }
 
             // Only the guardian carries an inclined astrolabe around its crystal.
             if (core)
                 Orbit(mesh, r, h);
-            Crystal(mesh, core ? 0.42f * r : 0.36f * r, height, (core ? 0.71f : 0.81f) * h, h, team);
+            Crystal(mesh, core ? 0.42f * r : 0.44f * r, height, (core ? 0.71f : 0.84f) * h, h, team);
         }
 
         private static void Buttress(ArenaMesh mesh, float angle, float r, float h, bool core, Color team)
@@ -106,15 +130,20 @@ namespace NntMoba.Client
             Section(0.53f, 0.92f, 0.24f, 0.075f, Basalt, Slate);
             Section(0.53f, 0.92f, 0.24f, 0.16f, Basalt, Slate);
             Section(0.48f, 0.79f, 0.17f, 0.23f, Slate, Limestone);
-            Section(core ? 0.49f : 0.4f, core ? 0.73f : 0.61f, 0.15f, 0.37f, Basalt, Slate);
+            Section(0.49f, core ? 0.73f : 0.79f, 0.17f, 0.37f, Basalt, Slate);
             Section(0.56f, 0.84f, 0.22f, 0.49f, Slate, Limestone);
             Section(0.56f, 0.87f, 0.23f, 0.53f, Bronze, Brass);
             Section(0.59f, 0.85f, 0.21f, 0.56f, Brass, Gilt);
-            Section(0.64f, 0.82f, 0.16f, 0.62f, Bronze, Basalt);
+            Section(0.64f, 0.9f, 0.22f, 0.62f, Bronze, Basalt);
+            if (!core)
+            {
+                Section(0.53f, 0.88f, 0.26f, 0.69f, Slate, Limestone);
+                Section(0.52f, 0.79f, 0.24f, 0.73f, Bronze, Brass);
+            }
 
-            float end = core ? 0.79f : 0.87f;
+            float end = core ? 0.79f : 0.81f;
             var tip = Point(core ? 0.91f : 0.62f, 0, end);
-            var ridge = Point(0.85f, 0, 0.69f);
+            var ridge = Point(0.85f, 0, core ? 0.69f : 0.76f);
             mesh.Tri(previous[0], previous[1], ridge, Brass);
             mesh.Tri(previous[0], ridge, tip, Gilt);
             mesh.Tri(ridge, previous[1], tip, Brass);
@@ -152,7 +181,7 @@ namespace NntMoba.Client
                 var p = Polar(a, radius, middle);
                 var q = Polar(b, radius, middle);
                 var bevel = Polar((a + b) / 2, radius * 0.71f, Mathf.Lerp(middle, tip, 0.43f));
-                var apex = new Vector3(-radius * 0.12f, tip, radius * 0.08f);
+                var apex = Vector3.up * tip;
                 mesh.Tri(Vector3.up * foot, q, p, i % 2 == 0 ? color : dark, 1.1f);
                 mesh.Tri(p, q, bevel, i % 3 == 1 ? pale : color, 2.1f);
                 mesh.Tri(p, bevel, apex, i % 2 == 0 ? color : pale, 2.6f);
@@ -163,7 +192,8 @@ namespace NntMoba.Client
         public static void Zone(ArenaMesh mesh, float radius, Color color, bool objective, bool resource = false)
         {
             float r = radius;
-            Color tint = resource ? Basalt : Color.Lerp(Basalt, color, 0.23f);
+            Color tint = resource ? Color.Lerp(Basalt, Slate, .19f) : Color.Lerp(Basalt, color, .15f);
+            var inlay = Color.Lerp(Slate, color, .65f);
             Band(mesh, 96, r, 0, r * 0.99f, 0.034f * S, Basalt);
             Band(mesh, 96, r * 0.99f, 0.034f * S, 0, 0.034f * S, Mortar);
             Pavers(mesh, 12, 0.195f * r, 0.486f * r, 0, tint);
@@ -173,7 +203,7 @@ namespace NntMoba.Client
             void Inlay(float outer, float inner, Color tone, float glow = 0) =>
                 Band(mesh, 96, outer * r, 0.065f * S, inner * r, 0.065f * S, tone, glow);
 
-            Inlay(0.967f, 0.94f, color, 1.35f);
+            Inlay(0.967f, 0.946f, inlay, .54f);
             Inlay(0.85f, 0.84f, Brass);
             Inlay(0.808f, 0.792f, Bronze);
             Inlay(0.205f, 0.175f, Gilt);
@@ -183,7 +213,7 @@ namespace NntMoba.Client
             {
                 Inlay(0.454f, 0.38f, Mortar);
                 Inlay(0.449f, 0.435f, Brass);
-                Inlay(0.418f, 0.404f, color, 0.85f);
+                Inlay(0.418f, 0.404f, color, 0.42f);
             }
             else
                 Inlay(0.505f, 0.485f, Brass);
@@ -194,13 +224,13 @@ namespace NntMoba.Client
                 if (resource)
                 {
                     if (i % 2 == 0)
-                        Conduit(mesh, r, angle, color);
+                        Conduit(mesh, r, angle, inlay);
                     else
-                        Glyph(mesh, r, angle, Gilt, false, 0.61f, 2.2f);
+                        Glyph(mesh, r, angle, Brass, false, 0.61f, 1.7f);
                 }
                 else
                     CompassPoint(mesh, r, angle, i % 2 == 0 ? 0.775f : 0.618f, color);
-                Glyph(mesh, r, angle, color, i % 2 == 0);
+                Glyph(mesh, r, angle, inlay, i % 2 == 0);
                 if (!resource)
                     Glyph(mesh, r, angle + Turn / 16, Gilt, false);
             }
@@ -309,8 +339,8 @@ namespace NntMoba.Client
             }
             void Cut(float x, float y, float u, float v)
             {
-                Stroke(x, y, u, v, 0.013f, 0.079f, Mortar, 0);
-                Stroke(x, y, u, v, 0.006f, 0.088f, color, 1.2f);
+                Stroke(x, y, u, v, 0.012f, 0.079f, Basalt, 0);
+                Stroke(x, y, u, v, 0.006f, 0.088f, color, .25f);
             }
             Cut(-0.042f, 0, 0, 0.036f);
             Cut(0, 0.036f, 0.042f, 0);

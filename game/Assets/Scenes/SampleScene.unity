@@ -18,7 +18,7 @@ RenderSettings:
   m_FogColor: {r: 0.29, g: 0.405, b: 0.505, a: 1}
   m_FogMode: 1
   m_FogDensity: 0.01
-  m_LinearFogStart: 76
+  m_LinearFogStart: 98
   m_LinearFogEnd: 270
   m_AmbientSkyColor: {r: 0.56, g: 0.66, b: 0.81, a: 1}
   m_AmbientEquatorColor: {r: 0.375, g: 0.46, b: 0.59, a: 1}
@@ -179,9 +179,9 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.3
-  far clip plane: 1000
-  field of view: 40
+  near clip plane: 15
+  far clip plane: 176
+  field of view: 27
   orthographic: 0
   orthographic size: 42.10512
   m_Depth: -1
@@ -207,13 +207,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.42261827, y: 0, z: 0, w: 0.9063078}
-  m_LocalPosition: {x: -62, y: 37.938045, z: -29.56823}
+  m_LocalRotation: {x: 0.46832795, y: 0.06159131, z: -0.03274868, w: 0.88079678}
+  m_LocalPosition: {x: -67.759021, y: 63.348780, z: -40.977565}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 50, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 56, y: 8, z: 0}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -296,7 +296,7 @@ Light:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 0.76
+    m_Strength: 0.63
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -346,13 +346,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 410087039}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.16775738, y: 0.83037742, z: -0.40500213, w: 0.34395359}
+  m_LocalRotation: {x: 0.21399386, y: 0.76593084, z: -0.51662688, w: 0.31725894}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 52, y: 135, z: 0}
+  m_LocalEulerAnglesHint: {x: 68, y: 135, z: 0}
 --- !u!114 &410087042
 MonoBehaviour:
   m_ObjectHideFlags: 0

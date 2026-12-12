@@ -7,11 +7,11 @@ namespace NntMoba.Client
     {
         private static readonly Color Coat = new Color32(38, 39, 62, 255);
         private static readonly Color Leather = new Color32(96, 49, 35, 255);
-        private static readonly Color Hide = new Color32(163, 86, 43, 255);
-        private static readonly Color Gold = new Color32(247, 182, 74, 255);
+        private static readonly Color Hide = new Color32(182, 91, 38, 255);
+        private static readonly Color Gold = new Color32(255, 197, 85, 255);
         private static readonly Color Bronze = new Color32(146, 81, 33, 255);
-        private static readonly Color Skin = new Color32(195, 113, 74, 255);
-        private static readonly Color Silver = new Color32(207, 219, 224, 255);
+        private static readonly Color Skin = new Color32(221, 139, 87, 255);
+        private static readonly Color Silver = new Color32(232, 240, 248, 255);
         private static readonly Color Ash = new Color32(102, 113, 141, 255);
         private const float TeamTint = -1f;
 
@@ -30,7 +30,7 @@ namespace NntMoba.Client
             // A fan of pleats keeps the team colour visible at the gameplay angle.
             for (int i = -2; i <= 2; i++)
             {
-                var hem = new Vector3(.225f * i - .09f, .36f + .08f * Mathf.Abs(i), .57f - .063f * i * i);
+                var hem = new Vector3(.25f * i - .16f, .39f + .067f * Mathf.Abs(i), .82f - .078f * i * i);
                 var neck = new Vector3(.114f * i, .976f, .083f);
                 Carve(mesh, Gold, hem, Vector3.Lerp(hem, neck, .1f), .151f, .39f);
                 Carve(mesh, Color.white * (1f - Mathf.Abs(i) * .1f),
@@ -48,7 +48,7 @@ namespace NntMoba.Client
 
         private static void Limbs(ArenaMesh mesh, int side)
         {
-            var boot = new Vector3(.211f * side, 0, .112f * side);
+            var boot = new Vector3(.245f * side, 0, .136f * side);
             var knee = new Vector3(.185f * side, .316f, boot.z - .072f);
             var hip = new Vector3(.117f * side, .54f, 0);
             Carve(mesh, Coat, knee, hip, .122f, 1, 1.18f);
@@ -58,20 +58,20 @@ namespace NntMoba.Client
             Carve(mesh, Coat, sole, sole + Vector3.up * .064f, .124f, 1.72f);
             Carve(mesh, Hide, sole + Vector3.up * .042f, sole + Vector3.up * .152f, .123f, 1.71f, .79f);
 
-            var shoulder = new Vector3(.326f * side, .939f, 0);
-            var elbow = new Vector3(.474f * side, .695f, -.037f * side);
-            var fist = new Vector3(.414f * side, .618f + .071f * side, -.323f - .115f * side);
+            var shoulder = new Vector3(.365f * side, .92f, 0);
+            var elbow = new Vector3(.52f * side, .69f, -.037f * side);
+            var fist = new Vector3(.49f * side, .63f + .083f * side, -.337f - .123f * side);
             Carve(mesh, Coat, elbow, shoulder, .123f, 1, 1.22f);
             Carve(mesh, Hide, elbow, fist, .115f, 1, .77f);
             Carve(mesh, Bronze, Vector3.Lerp(elbow, fist, .14f), Vector3.Lerp(elbow, fist, .83f), .131f, 1, .85f);
             Carve(mesh, Gold, Vector3.Lerp(elbow, fist, .66f), Vector3.Lerp(elbow, fist, .83f), .124f);
-            Carve(mesh, Leather, fist - Vector3.up * .092f, fist + Vector3.up * .084f, .103f, 1.12f);
+            Carve(mesh, Leather, fist - Vector3.up * .092f, fist + Vector3.up * .1f, .131f, 1.12f);
 
             // One broad brass pauldron and a lighter padded sleeve on the opposite side.
             var rise = new Vector3(-.033f * side, .093f, 0);
-            Carve(mesh, Gold, shoulder - rise, shoulder, .196f, 1.18f);
+            Carve(mesh, Gold, shoulder - rise, shoulder, .211f, 1.18f);
             Carve(mesh, side < 0 ? Bronze : Color.white, shoulder - rise * .23f, shoulder + rise * 1.55f,
-                .195f, 1.15f, .72f, side < 0 ? 0 : TeamTint);
+                .214f, 1.15f, .72f, side < 0 ? 0 : TeamTint);
             Carve(mesh, Gold, shoulder + rise * 1.38f, shoulder + rise * 1.72f, .107f, 1.25f, .8f);
             Carve(mesh, Coat, shoulder + rise * 1.68f, shoulder + rise * 1.96f, .052f, 1.42f);
         }
@@ -113,16 +113,18 @@ namespace NntMoba.Client
                 .019f, 1, .88f, 7);
         }
 
-        // Preserve the original XZ silhouette. Give legs and torso more of the
-        // height than the head, which already takes up a third of the source mesh.
+        // The source model is authored in small local units. Map its collar and
+        // crown separately so the width of the stance is independent of height.
         private static Vector3 Proportion(Vector3 point)
         {
-            const float collar = 1.04f, crown = 1.4904f;
+            // Source-space extrema of the beard and hair after the face tilt.
+            const float collar = .993f, crown = 1.4904f;
+            const float head = 1f / 5.2f;
             float fraction = point.y <= collar
-                ? .79f * point.y / collar
-                : .79f + .21f * (point.y - collar) / (crown - collar);
-            point.y = fraction * (ArenaGreybox.PlayerHeight / Arena.Scale);
-            return point;
+                ? (1 - head) * point.y / collar
+                : 1 - head + head * (point.y - collar) / (crown - collar);
+            float width = 1.75f * Mathf.Lerp(1, 1.22f, Mathf.InverseLerp(collar, 1.16f, point.y));
+            return new Vector3(point.x * width, fraction * (ArenaGreybox.PlayerHeight / Arena.Scale), point.z * width);
         }
 
         // Bevelled octagonal sections. The same winding is used for every limb and plate.

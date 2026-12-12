@@ -7,9 +7,10 @@ namespace NntMoba.Client
     public static class ArenaFraming
     {
         // Distance along the view axis to the center of the body, in unscaled arena units.
-        public const float Zoom = 46f, MinZoom = 34f, MaxZoom = 56f;
-        public const float Fov = 40f;
-        public const float Pitch = 50f, MinPitch = 48f, MaxPitch = 52f, PitchStep = 2f;
+        public const float Zoom = 74f, MinZoom = 60f, MaxZoom = 88f;
+        public const float Fov = 27f;
+        public const float Yaw = 8f;
+        public const float Pitch = 56f, MinPitch = 55f, MaxPitch = 58f, PitchStep = 1f;
         public const float FollowSmoothness = 0.12f; // seconds
         public const float PanSpeed = 24f * Arena.Scale; // ground units per second
         public const float EdgePixels = 16f;
@@ -23,7 +24,8 @@ namespace NntMoba.Client
             // corners of a perspective frustum would push the player off screen.
             float halfHeight = zoom * Arena.Scale * Mathf.Tan(Fov * Mathf.Deg2Rad / 2);
             float insetX = Mathf.Min(Arena.HalfWidth - Arena.SpawnOffset, halfHeight * aspect * .45f);
-            float insetZ = Mathf.Min(Arena.LaneWidth, halfHeight * .45f / Mathf.Sin(pitch * Mathf.Deg2Rad));
+            // Bias the view into the arena near the lanes, without hiding the near edge.
+            float insetZ = Mathf.Min(1.35f * Arena.LaneWidth, halfHeight * .62f / Mathf.Sin(pitch * Mathf.Deg2Rad));
             float x = Arena.HalfWidth - insetX, z = Arena.HalfDepth - insetZ;
             return new Vector2(Mathf.Clamp(focus.x, -x, x), Mathf.Clamp(focus.y, -z, z));
         }

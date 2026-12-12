@@ -23,7 +23,7 @@ namespace NntMoba.Client
                     float angle = index * (2 * Mathf.PI / sides);
                     return new Vector3(Mathf.Sin(angle) * radius, .115f, Mathf.Cos(angle) * radius);
                 }
-                mesh.Quad(Point(i, 1.01f), Point(i, 1.058f), Point(i+1, 1.058f), Point(i+1, 1.01f), Color.white, -2);
+                mesh.Quad(Point(i, 1.13f), Point(i, 1.19f), Point(i+1, 1.19f), Point(i+1, 1.13f), Color.white, -2);
             }
             // Keep the original simulation and snapshot pivot 0.35 units above the floor.
             transform.localScale = Vector3.one * Arena.Scale;
