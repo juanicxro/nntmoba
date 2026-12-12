@@ -1,5 +1,6 @@
 using System.Collections;
 using NntMoba.Client;
+using NntMoba.Simulation;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -48,18 +49,19 @@ namespace NntMoba.PlayMode.Tests
                 var marker = Object.FindFirstObjectByType<LocalMarker>();
                 Assert.That(marker, Is.Not.Null);
                 var camera = Camera.main;
-                Vector2 click = camera.WorldToScreenPoint(new Vector3(-5, 0, 1));
+                float start = -Arena.SpawnOffset;
+                Vector2 click = camera.WorldToScreenPoint(new Vector3(start + 1, 0, 1));
                 InputSystem.QueueStateEvent(mouse, new MouseState { position = click }.WithButton(MouseButton.Left));
-                yield return WaitForMarker(marker, -5, 1);
+                yield return WaitForMarker(marker, start + 1, 1);
                 InputSystem.QueueStateEvent(mouse, new MouseState { position = click });
                 yield return null;
                 InputSystem.QueueStateEvent(touch, new TouchState
                 {
                     touchId = 1,
                     phase = UnityEngine.InputSystem.TouchPhase.Began,
-                    position = camera.WorldToScreenPoint(new Vector3(-4, 0, 0))
+                    position = camera.WorldToScreenPoint(new Vector3(start + 2, 0, 0))
                 });
-                yield return WaitForMarker(marker, -4, 0);
+                yield return WaitForMarker(marker, start + 2, 0);
             }
             finally
             {

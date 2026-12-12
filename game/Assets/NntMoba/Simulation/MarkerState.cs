@@ -1,10 +1,12 @@
 using System;
+using System.Collections.Generic;
 
 namespace NntMoba.Simulation
 {
     public sealed class MarkerState
     {
         public const float MovementSpeed = 4f;
+        private readonly Stack<ArenaPoint> turns = new Stack<ArenaPoint>();
 
         public ArenaPoint Position { get; private set; }
         public ArenaPoint Destination { get; private set; }
@@ -12,7 +14,7 @@ namespace NntMoba.Simulation
 
         public MarkerState(ArenaPoint spawn)
         {
-            if (!Arena.Contains(spawn.X, spawn.Z))
+            if (!Arena.IsWalkable(spawn.X, spawn.Z))
                 throw new ArgumentOutOfRangeException(nameof(spawn));
 
             Position = spawn;
@@ -21,10 +23,13 @@ namespace NntMoba.Simulation
 
         public bool TrySetDestination(float x, float z)
         {
-            if (!Arena.Contains(x, z))
+            if (!Arena.IsWalkable(x, z))
                 return false;
 
-            Destination = new ArenaPoint(x, z);
+            var goal = new ArenaPoint(x, z);
+            if (!ArenaPath.TryPlan(Position, goal, turns))
+                return false;
+            Destination = goal;
             return true;
         }
 
@@ -33,20 +38,27 @@ namespace NntMoba.Simulation
             if (!(seconds >= 0f) || float.IsInfinity(seconds))
                 throw new ArgumentOutOfRangeException(nameof(seconds));
 
-            double dx = Destination.X - (double)Position.X;
-            double dz = Destination.Z - (double)Position.Z;
-            double distance = Math.Sqrt(dx * dx + dz * dz);
             double travel = MovementSpeed * (double)seconds;
-            if (travel >= distance)
+            while (travel > 0 && !AtDestination)
             {
-                Position = Destination;
-                return;
-            }
+                var next = turns.Count == 0 ? Destination : turns.Peek();
+                double dx = next.X - (double)Position.X;
+                double dz = next.Z - (double)Position.Z;
+                double distance = Math.Sqrt(dx * dx + dz * dz);
+                if (travel < distance)
+                {
+                    double fraction = travel / distance;
+                    Position = new ArenaPoint(
+                        (float)(Position.X + dx * fraction),
+                        (float)(Position.Z + dz * fraction));
+                    return;
+                }
 
-            double fraction = travel / distance;
-            Position = new ArenaPoint(
-                (float)(Position.X + dx * fraction),
-                (float)(Position.Z + dz * fraction));
+                Position = next;
+                travel -= distance;
+                if (turns.Count > 0)
+                    turns.Pop();
+            }
         }
     }
 }

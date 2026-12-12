@@ -1,0 +1,76 @@
+using System.Collections;
+using System.Linq;
+using NntMoba.Client;
+using NntMoba.Simulation;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace NntMoba.PlayMode.Tests
+{
+    public sealed class ArenaSceneTests
+    {
+        private const string ScenePath = "Assets/Scenes/SampleScene.unity";
+
+        [UnityTest]
+        public IEnumerator MainSceneSupportsWallQueriesAndTraversal()
+        {
+            yield return SceneManager.LoadSceneAsync(ScenePath, LoadSceneMode.Additive);
+            try
+            {
+                var floor = Object.FindFirstObjectByType<ArenaFloor>();
+                var camera = Camera.main;
+                var solids = floor.GetComponentsInChildren<BoxCollider>();
+                Assert.That(solids.Length, Is.EqualTo(Arena.Blocks.Count));
+                Assert.That(floor.transform.Find("Greybox").Cast<Transform>().Count(t => t.name == "Resource"), Is.EqualTo(4));
+                Physics.SyncTransforms();
+                foreach (var block in Arena.Blocks)
+                {
+                    var ray = new Ray(new Vector3(block.X, 100 * Arena.Scale, block.Z), Vector3.down);
+                    Assert.That(Physics.Raycast(ray, out var hit, Mathf.Infinity,
+                        ArenaFloor.ObstacleMask, QueryTriggerInteraction.Ignore), Is.True);
+                    var bounds = hit.collider.bounds;
+                    Assert.That(bounds.size.x, Is.EqualTo(block.Width).Within(0.001f));
+                    Assert.That(bounds.size.z, Is.EqualTo(block.Depth).Within(0.001f));
+                    Assert.That(ArenaInput.TryProject(ray, out _), Is.False);
+                    foreach (var corner in new[] { bounds.min, bounds.max })
+                    {
+                        var screen = camera.WorldToViewportPoint(corner);
+                        Assert.That(screen.x, Is.InRange(0f, 1f));
+                        Assert.That(screen.y, Is.InRange(0f, 1f));
+                        Assert.That(screen.z, Is.InRange(camera.nearClipPlane, camera.farClipPlane));
+                    }
+                }
+
+                var marker = new MarkerState(Arena.UpperLane[0]);
+                var tour = Arena.UpperLane.Concat(Arena.LowerLane.Reverse())
+                    .Concat(Arena.Resources).Append(Arena.Neutral);
+                foreach (var point in tour)
+                {
+                    // A walkable destination can still be hidden behind a tower at the camera pitch.
+                    var pixel = camera.WorldToScreenPoint(ArenaProjection.ToWorld(point, 0));
+                    Assert.That(ArenaInput.TryProject(camera.ScreenPointToRay(pixel), out var picked), Is.True,
+                        $"Obstructed click at {point.X}, {point.Z}");
+                    Assert.That(picked.X, Is.EqualTo(point.X).Within(0.001f));
+                    Assert.That(picked.Z, Is.EqualTo(point.Z).Within(0.001f));
+                    Assert.That(marker.TrySetDestination(point.X, point.Z), Is.True);
+                    for (int tick = 0; !marker.AtDestination && tick < 1800 * Arena.Scale; tick++)
+                    {
+                        var from = ArenaProjection.ToWorld(marker.Position, 0.35f);
+                        marker.Step(1f / 30);
+                        var delta = ArenaProjection.ToWorld(marker.Position, 0.35f) - from;
+                        if (Physics.SphereCast(from, Arena.MarkerRadius, delta.normalized, out var hit,
+                            delta.magnitude, ArenaFloor.ObstacleMask, QueryTriggerInteraction.Ignore))
+                            Assert.Fail($"Path intersects {hit.collider.name} near {from}");
+                    }
+                    Assert.That(marker.Position, Is.EqualTo(point));
+                }
+            }
+            finally
+            {
+                SceneManager.UnloadSceneAsync(ScenePath);
+            }
+        }
+    }
+}

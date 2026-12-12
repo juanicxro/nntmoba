@@ -7,7 +7,7 @@ valida o destino e envia as posições aos dois clientes.
 ## Estado do projeto
 
 O projeto em `game/` usa Unity 6.3 LTS com URP. A cena inicial contém uma
-arena de 16 × 8 unidades com duas entradas e uma câmera ortográfica a 60°.
+arena horizontal de 144 × 88 unidades com câmera ortográfica a 60°.
 Para testar o jogo, siga o [roteiro para Windows com o servidor Linux](#validar-windows-com-o-servidor-linux).
 O cliente Linux também foi testado em partida com Windows. macOS, iOS e
 Android estão no [backlog](PLANO.md#backlog-de-plataformas).
@@ -34,16 +34,42 @@ Em uma cópia limpa, o último comando não exibe arquivos.
 2. No Unity Hub, abra a pasta `game/` e aguarde a importação dos pacotes.
 3. Abra `Assets/Scenes/SampleScene.unity` e entre em Play Mode. Na janela Game,
    alterne entre 1920 × 1080 e 2400 × 1080. Confira os quatro cantos do piso,
-   o centro e as duas entradas circulares, uma turquesa e outra coral.
+   as bases azul e vermelha, as duas rotas de areia e o centro roxo.
    Verifique se não há erros no Console.
-4. Clique com o botão esquerdo ou toque no piso. O marcador deve partir
-   da entrada turquesa e parar no destino. Um clique fora da arena durante
-   o trajeto deve manter o destino anterior.
+4. Clique com o botão esquerdo no piso. Saia da base azul, passe pela rota
+   superior e clique no centro roxo. O marcador deve contornar as paredes.
+   Um clique em um obstáculo ou fora do mapa deve manter o destino anterior.
 5. Saia do Play Mode, feche o editor e execute `git status --short` na raiz.
    O resultado esperado é uma cópia limpa.
 
 Para preparar os builds Linux no Windows, inclua os módulos **Linux Build
 Support (Mono)** e **Linux Dedicated Server Build Support** no editor.
+
+## Ajustar o mapa
+
+Edite [Arena.cs](game/Assets/NntMoba/Simulation/Arena.cs) e entre novamente
+em Play Mode. O componente `ArenaFloor` monta o mapa na `SampleScene` ao
+iniciar. Para testar em rede, compile cliente e servidor com o mesmo mapa.
+
+| Ajuste | Onde editar |
+|---|---|
+| Escala e dimensões | `Scale` multiplica o desenho em XZ. `Width` e `Depth` definem os limites. |
+| Bases e torres | `SpawnX`, `CoreX`, `InnerX`, `OuterX` e `TowerZ`. As torres internas têm um ponto da cor do time no topo. |
+| Rotas | `LaneWidth`, `LaneZ`, `BendX` e os nós em `Lane()`. O piso usa os mesmos pontos que as futuras ondas poderão percorrer em ambos os sentidos. |
+| Objetivos | `ResourceX`, `ResourceZ` e `ResourceRadius` definem as quatro zonas âmbar. `Neutral` e `NeutralRadius` definem a reserva central. |
+| Corredores | Em `BuildBlocks()`, cada chamada a `Wall(x0, z0, x1, z1)` descreve um retângulo no quadrante superior direito e gera os espelhos nos demais. |
+
+Com a velocidade de 4 unidades/s, a linha central da rota fica a 5 s do
+centro do recurso mais próximo. Da base até o ponto da rota em frente à
+torre externa são cerca de 14,4 s seguindo os nós. Para medir o tempo de
+rota, clique primeiro na curva. Um clique direto pode cortar pela selva.
+
+Paredes, limites, torres e núcleos usam `BoxCollider` sólido na camada
+`MapObstacle`. Use `ArenaFloor.ObstacleMask` nas consultas de física. A
+simulação usa os mesmos retângulos, com folga para o raio do marcador.
+Após qualquer mudança, rode `ArenaLayoutTests` e `ArenaSceneTests` para
+validar tempos, simetria, passagens e colisores. Torres, núcleos e objetivos
+são apenas referências espaciais.
 
 ## Assemblies e testes
 
@@ -84,7 +110,7 @@ em `-mobaConnect` no cliente. Use a mesma porta nos dois processos.
 ### Conferir os dois jogadores
 
 Abra duas instâncias do cliente com o mesmo endereço e arquivos de log
-diferentes. O primeiro jogador ocupa o círculo turquesa e o segundo, o coral.
+diferentes. O primeiro jogador ocupa a base azul e o segundo, a vermelha.
 Cada tela deve mostrar os mesmos dois marcadores. Um terceiro cliente é
 recusado enquanto a arena estiver cheia. Feche o primeiro cliente, espere
 o servidor registrar a saída e abra-o novamente. Apenas o marcador turquesa

@@ -6,7 +6,7 @@ namespace NntMoba.Client
     public static class ArenaFraming
     {
         public const float Pitch = 60f;
-        private const float Padding = 0.7f;
+        private const float Padding = Arena.BorderWidth + 2.5f * Arena.Scale;
 
         public static float SizeFor(float aspect)
         {

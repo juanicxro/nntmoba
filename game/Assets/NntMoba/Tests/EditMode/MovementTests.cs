@@ -19,17 +19,19 @@ namespace NntMoba.Simulation.Tests
         public void StopsExactlyAtTheDestinationEvenWithTimeRemaining()
         {
             var marker = new MarkerState(default);
-            Assert.That(marker.TrySetDestination(-Arena.HalfWidth, Arena.HalfDepth), Is.True);
+            Assert.That(marker.TrySetDestination(-3f, 4f), Is.True);
             marker.Step(10f);
             Assert.That(marker.Position, Is.EqualTo(marker.Destination));
             marker.Step(1f);
             Assert.That(marker.Position, Is.EqualTo(marker.Destination));
         }
 
-        [TestCase(8.01f, 0f)]
-        [TestCase(-8.01f, 0f)]
-        [TestCase(0f, 4.01f)]
-        [TestCase(0f, -4.01f)]
+        [TestCase(Arena.HalfWidth + 0.01f, 0f)]
+        [TestCase(-Arena.HalfWidth - 0.01f, 0f)]
+        [TestCase(0f, Arena.HalfDepth + 0.01f)]
+        [TestCase(0f, -Arena.HalfDepth - 0.01f)]
+        [TestCase(0f, Arena.HalfDepth - Arena.MarkerRadius / 2)]
+        [TestCase(0f, 12 * Arena.Scale)]
         [TestCase(float.NaN, 0f)]
         [TestCase(0f, float.PositiveInfinity)]
         [TestCase(float.NegativeInfinity, 0f)]
@@ -70,7 +72,7 @@ namespace NntMoba.Simulation.Tests
         [Test]
         public void CannotStartOutsideTheArena()
         {
-            Assert.Throws<ArgumentOutOfRangeException>(() => new MarkerState(new ArenaPoint(0f, 5f)));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new MarkerState(new ArenaPoint(0f, Arena.HalfDepth + 1)));
         }
     }
 }
