@@ -31,6 +31,27 @@ Os números identificam as entregas. A coluna de dependências indica o que prec
 | 15 | Validar o cliente macOS | 09, 11 | Gerar e abrir o aplicativo no Mac, conectar, mover e reconectar. Registrar a arquitetura testada. |
 | 16 | Validar o cliente iOS | 09, 11 | Gerar projeto Xcode, assinar, instalar no iPhone e repetir o teste com um cliente desktop. Conferir toque e áreas seguras. |
 
+## Estado da validação
+
+Em 12/12/2026, os testes de desktop cobriram dois clientes Windows e uma partida
+entre Windows e Linux. As duas execuções usaram um servidor dedicado Linux
+x86_64 no Docker Desktop com Debian 12.15 e kernel WSL2 6.18.58.1.
+
+| Entrega | Evidência |
+|---|---|
+| 01–03 e 05–11 | Projeto, arena, entrada e rede integrados. Na [PR 11](https://github.com/juanicxro/nntmoba/pull/11), 57 testes EditMode e 5 PlayMode passaram. O toque foi simulado no editor. |
+| 04 | [CI pendente](https://github.com/juanicxro/nntmoba/pull/4). Falta ativar o Unity no GitHub Actions e demonstrar a falha intencional seguida de sucesso no executor remoto. |
+| 12 | [Windows 11 Pro x64, 10.0.26300](https://github.com/juanicxro/nntmoba/pull/12), RTX 5070, `9b10252`. Os dois clientes e o servidor registraram as mesmas posições após movimento simultâneo e reconexão. |
+| 14 | [Linux x86_64](https://github.com/juanicxro/nntmoba/pull/14), `81804c6`. Cliente gráfico no Debian 12 com Xvfb, OpenGL 4.5 e Mesa llvmpipe 22.3.6. O clique moveu o jogador e o cliente reconectou sem interromper o Windows. Áudio e GPU física no Linux não foram testados. |
+| 13, 15 e 16 | Android, macOS e iOS adiados. A partida desktop–celular e as verificações em aparelhos físicos seguem pendentes. |
+
+Em um clone novo de `81804c6`, o Unity executou 57 testes EditMode e 5 PlayMode.
+A alteração temporária de uma expectativa causou uma falha e código de saída 2.
+Depois da restauração, os 57 testes passaram com código 0 e a árvore ficou limpa.
+O servidor compilado nesse clone recebeu um cliente Linux em outro contêiner
+pela rede privada do Docker, na porta UDP 7777. Os dois registraram a mesma
+posição final e encerraram com código 0.
+
 ## Ordem de execução
 
 1. Começar por 01–03. Manter os arquivos gerados pelo Unity isolados na PR 02.
@@ -40,11 +61,11 @@ Os números identificam as entregas. A coluna de dependências indica o que prec
 
 ## Roteiro de aceite do marco
 
-- [ ] Partir de um clone limpo, executar os testes e iniciar um servidor dedicado Linux em rede local.
+- [x] Partir de um clone limpo, executar os testes e iniciar um servidor dedicado Linux em rede local.
 - [ ] Conectar um desktop e um celular. Confirmar que cada tela mostra os mesmos dois jogadores.
 - [ ] Mover os dois simultaneamente para destinos diferentes. Após a parada, comparar as posições finais com as do servidor dentro da precisão de rede configurada.
-- [ ] Enviar um destino fora da arena em teste automatizado e confirmar que o servidor mantém o estado válido.
-- [ ] Desconectar e reconectar um cliente sem duplicar jogadores nem interromper o outro.
+- [x] Enviar um destino fora da arena em teste automatizado e confirmar que o servidor mantém o estado válido.
+- [x] Desconectar e reconectar um cliente sem duplicar jogadores nem interromper o outro. Verificado entre Windows e Linux.
 - [ ] Registrar versão do sistema, aparelho ou arquitetura, commit e resultado para Windows, Linux, macOS, Android e iOS. Marcar como pendente qualquer plataforma apenas compilada.
 
 ## Limites da primeira entrega
