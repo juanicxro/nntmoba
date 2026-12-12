@@ -33,6 +33,16 @@ namespace NntMoba.Simulation
             return true;
         }
 
+        // A dash has already swept the entire segment. Discard any turns left
+        // from the previous click so the next walk starts at the landing point.
+        internal void StopAt(ArenaPoint point)
+        {
+            if (!Arena.IsWalkable(point.X, point.Z))
+                throw new ArgumentOutOfRangeException(nameof(point));
+            turns.Clear();
+            Position = Destination = point;
+        }
+
         public void Step(float seconds)
         {
             if (!(seconds >= 0f) || float.IsInfinity(seconds))
