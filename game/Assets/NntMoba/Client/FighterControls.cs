@@ -55,14 +55,15 @@ namespace NntMoba.Client
 
         private bool StartingAim()
         {
+            // Check intent, not availability. Stun and cooldown timers can
+            // cross their thresholds between BeforeStep and AfterStep.
             foreach (var e in events)
             {
                 if (e.Released) continue;
-                if (e.Button == Command.AttackMove && !fighter.Locked && !hud.Settings.InstantAttackMove)
+                if (e.Button == Command.AttackMove && !hud.Settings.InstantAttackMove)
                     return true;
                 if (e.Button != Command.Q && e.Button != Command.E && e.Button != Command.R) continue;
-                var slot = (Skill)e.Button;
-                if (Available(slot) && hud.Settings.EffectiveMode(slot, fighter.Clinched) != CastMode.QuickCast)
+                if (hud.Settings.EffectiveMode((Skill)e.Button, fighter.Clinched) != CastMode.QuickCast)
                     return true;
             }
             return false;
@@ -226,11 +227,13 @@ namespace NntMoba.Client
                 if (fighter.Attack(target)) view.Order(target.Position, true, target);
                 return;
             }
+            // An order that starts on a wall can still drag onto walkable
+            // ground. UI presses and direct targets never enter this path.
+            repeating = !attackMove && input.HoldingOrder;
+            nextMove = RepeatInterval;
             if (!ArenaInput.TryProject(e.Ray.Value, out var goal)) return;
             if (!(attackMove ? fighter.AttackMove(goal) : fighter.Move(goal))) return;
             view.Order(goal, attackMove, null);
-            repeating = !attackMove && input.HoldingOrder;
-            nextMove = RepeatInterval;
         }
 
         private void FollowCursor(float dt)
@@ -243,7 +246,8 @@ namespace NntMoba.Client
             if (!ray.HasValue || !ArenaInput.TryProject(ray.Value, out var goal)) return;
             var last = fighter.Body.Destination;
             const float tolerance = .08f * Arena.Scale;
-            if (Mathf.Abs(goal.X - last.X) < tolerance && Mathf.Abs(goal.Z - last.Z) < tolerance) return;
+            if (fighter.AttackTarget == null && !fighter.IsAttackMoving &&
+                Mathf.Abs(goal.X - last.X) < tolerance && Mathf.Abs(goal.Z - last.Z) < tolerance) return;
             if (fighter.Move(goal)) view.Order(goal, false, null);
         }
 

@@ -96,6 +96,54 @@ namespace NntMoba.PlayMode.Tests
         }
 
         [UnityTest]
+        public IEnumerator RightDragCanStartOnAnObstacleButNeverOnTheHud()
+        {
+            yield return EnterTraining();
+            var wall = Pixel(new ArenaPoint(-46, 5.5f));
+            var floor = Pixel(new ArenaPoint(-56, 2));
+            Assert.That(ArenaInput.TryProject(view.ScreenPointToRay(wall), out _), Is.False);
+            Pointer(new Vector2(.5f * Screen.width, .065f * Screen.height), MouseButton.Right);
+            yield return null;
+            Pointer(floor, MouseButton.Right);
+            yield return Frames(12);
+            Assert.That(fighter.Body.AtDestination, Is.True);
+            Pointer(wall);
+            yield return null;
+            Pointer(wall, MouseButton.Right);
+            yield return Frames(7);
+            Assert.That(fighter.Body.AtDestination, Is.True);
+            Pointer(floor, MouseButton.Right);
+            yield return Frames(7);
+            Assert.That(fighter.Body.AtDestination, Is.False);
+            Assert.That(fighter.Body.Destination.X, Is.EqualTo(-56).Within(.4f));
+        }
+
+        [UnityTest]
+        public IEnumerator RightCancelWinsWhenTheCooldownEntersTheBufferMidFrame()
+        {
+            yield return EnterTraining();
+            yield return Tap(Key.Escape);
+            yield return SelectMode(2);
+            yield return Tap(Key.Escape);
+            var target = fighter.Targets[0];
+            var start = fighter.Position;
+            fighter.Cast(Skill.Q, target.Home);
+            fighter.Step(TeepCooldown - .109f);
+            Assert.That(fighter.Cooldown(Skill.Q), Is.GreaterThan(.1f));
+
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Q));
+            Pointer(Pixel(new ArenaPoint(-56, 2)), MouseButton.Right);
+            yield return null;
+            Assert.That(fighter.Cooldown(Skill.Q), Is.LessThan(.1f));
+            Pointer(Pixel(target.Home));
+            yield return Keys();
+            yield return Frames(12);
+            Assert.That(fighter.Cooldown(Skill.Q), Is.Zero);
+            Assert.That(target.Health, Is.EqualTo(DummyHealth - TeepDamage));
+            Assert.That(fighter.Position, Is.EqualTo(start));
+        }
+
+        [UnityTest]
         public IEnumerator GroundOrdersUseThePressRayAndThrottleFollowUntilStop()
         {
             yield return EnterTraining();
