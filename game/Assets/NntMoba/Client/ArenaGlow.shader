@@ -17,6 +17,7 @@ Shader "NntMoba/CrystalVolume"
             #pragma fragment Frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+            #include "ArenaProjection.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 half4 _BaseColor;
                 float _Radius;
@@ -25,11 +26,14 @@ Shader "NntMoba/CrystalVolume"
             {
                 float4 clip : SV_POSITION;
                 float3 position : TEXCOORD0;
+                float3 center : TEXCOORD1;
             };
             Pixel Vert(float3 p : POSITION)
             {
                 Pixel o;
-                o.position = TransformObjectToWorld(p);
+                float3 center = TransformObjectToWorld(float3(0,0,0));
+                o.center = UprightPosition(center);
+                o.position = TransformObjectToWorld(p) + (o.center - center);
                 o.clip = TransformWorldToHClip(o.position);
                 return o;
             }
@@ -40,7 +44,7 @@ Shader "NntMoba/CrystalVolume"
                 float depth = unity_OrthoParams.w > .5
                     ? LinearDepthToEyeDepth(rawDepth) : LinearEyeDepth(rawDepth, _ZBufferParams);
                 float3 ray = -GetWorldSpaceNormalizeViewDir(i.position);
-                float3 p = (i.position - TransformObjectToWorld(float3(0,0,0))) / _Radius;
+                float3 p = (i.position - i.center) / _Radius;
                 // Integrate the luminous mist only along the visible portion of the sphere.
                 float mid = -dot(p,ray);
                 float halfChord = sqrt(saturate(1 - dot(p,p) + mid*mid));

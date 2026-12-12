@@ -6,6 +6,7 @@ namespace NntMoba.Client
     [RequireComponent(typeof(Camera), typeof(ArenaInput))]
     public sealed class ArenaCamera : MonoBehaviour
     {
+        private static readonly int PlayerContact = Shader.PropertyToID("_ArenaPlayerContact");
         [SerializeField] private Transform target;
         private Camera view;
         private ArenaInput input;
@@ -27,13 +28,20 @@ namespace NntMoba.Client
             view = GetComponent<Camera>();
             input = GetComponent<ArenaInput>();
             view.fieldOfView = ArenaFraming.Fov;
+            // The camera never approaches the ground. A longer near distance
+            // improves ScreenPointToRay precision at telephoto distances.
+            view.nearClipPlane = ArenaFraming.MinZoom * Arena.Scale * .25f;
             view.farClipPlane = 4 * Arena.HalfDepth;
             focus = TargetPoint;
             SetSilhouette(true);
             Frame(default, 0);
         }
 
-        private void OnDisable() => SetSilhouette(false);
+        private void OnDisable()
+        {
+            SetSilhouette(false);
+            Shader.SetGlobalVector(PlayerContact, Vector4.zero);
+        }
 
         private void SetSilhouette(bool visible)
         {
@@ -60,6 +68,9 @@ namespace NntMoba.Client
 
         private void Frame(ArenaInput.CameraControls controls, float dt)
         {
+            var player = TargetPoint;
+            Shader.SetGlobalVector(PlayerContact, target != null && target.gameObject.activeInHierarchy
+                ? new Vector4(player.x, player.y, 1 / Arena.MarkerRadius, 1) : Vector4.zero);
             bool snap = controls.Center || controls.ToggleOverview || controls.ToggleFollow;
             if (controls.ToggleOverview)
                 overview = !overview;
@@ -80,7 +91,7 @@ namespace NntMoba.Client
 
             if (locked || controls.Center)
             {
-                var goal = ArenaFraming.ClampFocus(TargetPoint, view.aspect, zoom, pitch);
+                var goal = ArenaFraming.ClampFocus(player, view.aspect, zoom, pitch);
                 focus = snap ? goal : Vector2.Lerp(focus, goal, 1 - Mathf.Exp(-dt / ArenaFraming.FollowSmoothness));
             }
             else if (!controls.ToggleOverview && !controls.ToggleFollow)
@@ -94,7 +105,9 @@ namespace NntMoba.Client
                         ArenaInput.TryGround(current, out var b, out _))
                         focus += new Vector2(a.x - b.x, a.z - b.z);
                 }
-                focus += controls.PanDirection * (ArenaFraming.PanSpeed * dt);
+                var pan = new Vector3(controls.PanDirection.x, 0, controls.PanDirection.y);
+                pan = Quaternion.Euler(0, ArenaFraming.Yaw, 0) * pan;
+                focus += new Vector2(pan.x, pan.z) * (ArenaFraming.PanSpeed * dt);
             }
 
             focus = ArenaFraming.ClampFocus(focus, view.aspect, zoom, pitch);
@@ -104,7 +117,7 @@ namespace NntMoba.Client
         private void Place(Vector2 center, float angle, float distance)
         {
             view.orthographic = overview;
-            var rotation = Quaternion.Euler(angle, 0, 0);
+            var rotation = Quaternion.Euler(angle, overview ? 0 : ArenaFraming.Yaw, 0);
             var offset = rotation * Vector3.back * distance;
             float height = overview ? 0 : ArenaGreybox.PlayerHeight * .5f;
             transform.SetPositionAndRotation(new Vector3(center.x, height, center.y) + offset, rotation);

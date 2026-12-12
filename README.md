@@ -8,8 +8,8 @@ valida o destino e envia as posições aos dois clientes.
 
 O projeto em `game/` usa Unity 6.3 LTS com URP. A cena inicial contém uma
 arena horizontal de 144 × 88 unidades. A câmera acompanha o personagem em
-perspectiva, com inclinação de 50° e campo de visão vertical de 40°.
-O corpo ocupa cerca de 11,5% da altura da tela no zoom padrão.
+perspectiva, com inclinação de 56°, rotação horizontal de 8° e campo de visão
+vertical de 27°. O corpo ocupa cerca de 9,2% da altura da tela no zoom padrão.
 Para testar o jogo, siga o [roteiro para Windows com o servidor Linux](#validar-windows-com-o-servidor-linux).
 O cliente Linux também foi testado em partida com Windows. macOS, iOS e
 Android estão no [backlog](PLANO.md#backlog-de-plataformas).
@@ -59,8 +59,8 @@ Support (Mono)** e **Linux Dedicated Server Build Support** no editor.
 | Espaço | Volta ao personagem imediatamente. Segure para acompanhá-lo mesmo em modo livre. |
 | Bordas da janela | Na câmera livre, posicione o mouse a até 16 pixels da borda para deslocar a visão. |
 | Botão do meio | Na câmera livre, segure e arraste o chão. |
-| Roda do mouse | Aproxima ou afasta a câmera entre os valores 34 e 56. |
-| `[` e `]` | Diminuem ou aumentam a inclinação em 2° entre 48°, 50° e 52°. |
+| Roda do mouse | Aproxima ou afasta a câmera entre as distâncias 60 e 88. |
+| `[` e `]` | Diminuem ou aumentam a inclinação em passos de 1° entre 55° e 58°. |
 | F2 | Mostra a arena inteira em projeção ortográfica a 60°. Pressione novamente para recuperar a visão anterior. |
 
 O canto superior direito mostra o modo, o zoom e a inclinação real da câmera.
@@ -71,9 +71,16 @@ O Espaço também sai do panorama. Os ajustes de teste duram até fechar o jogo.
 
 Para mudar os padrões, edite [ArenaFraming.cs](game/Assets/NntMoba/Client/ArenaFraming.cs).
 `Zoom` é a distância até o centro do personagem ao longo do eixo da câmera, em unidades do
-mapa antes de aplicar `Arena.Scale`. O padrão é 46. Valores menores aproximam
-a visão. `Fov` controla o campo vertical em graus. Ajuste `Pitch`,
+mapa antes de aplicar `Arena.Scale`. O padrão é 74. Valores menores aproximam
+a visão. `Fov` controla o campo vertical em graus. Ajuste `Pitch`, `Yaw`,
 `FollowSmoothness` (segundos) e `PanSpeed` (unidades por segundo) no mesmo arquivo.
+
+A câmera conserva o eixo horizontal do mapa no panorama. Durante o jogo,
+`ArenaProjection.hlsl` alinha cada coluna vertical à projeção de seu pé em
+X. A correção visual vale acima do piso e mantém as coordenadas do solo.
+O clique continua usando `ScreenPointToRay` e os colisores originais.
+Para inspecionar uma torre elevada, use a imagem renderizada. A projeção
+bruta via `WorldToScreenPoint` independe da correção aplicada pelo shader.
 
 ## Ajustar o mapa
 
@@ -103,18 +110,20 @@ são apenas referências espaciais.
 
 ## Ajustar o visual da arena
 
-Em `ArenaGreybox.cs`, `PlayerHeight` vale 2,25 vezes o diâmetro de colisão.
-`TowerHeight` e `WallHeight` usam respectivamente 3,05 e 1,32 vezes a altura
-do personagem. Essas medidas afetam as malhas. As posições e os volumes de
+Em `ArenaGreybox.cs`, `PlayerHeight` vale 4 unidades antes de `Arena.Scale`.
+O aventureiro mede 5,2 cabeças, incluindo barba e cabelo. `TowerHeight` e
+`WallHeight` valem respectivamente 1,92 e 0,76 vezes a altura do personagem.
+Cada torre tem 7,68 unidades de altura e base octogonal de 4 unidades
+entre faces opostas. Essas medidas afetam as malhas. As posições e os volumes de
 colisão continuam vindo de `Arena.Blocks`, inclusive a altura usada pelos raios.
 
 | Elemento | Onde ajustar |
 |---|---|
 | Terra e grama | `ArenaTerrain.hlsl` suaviza a borda pela distância aos segmentos das rotas. O limite atual é de 32 segmentos nas duas rotas somadas. |
-| Paredes | `ArenaRuins.cs` define o chanfro e os tons da base, face e topo. |
+| Paredes | `ArenaRuins.cs` define o talude e os cortes dos cantos. `ArenaFloor.cs` calcula a sombra de contato das estruturas ao carregar. |
 | Estruturas e objetivos | `ArenaMonuments.cs` modela as peças. `ArenaGlow.shader` limita o brilho volumétrico à parte visível de cada cristal. |
 | Aventureiro e seleção | `ArenaTraveller.cs` modela o personagem. `LocalMarker.cs` posiciona o anel sem alterar o ponto de referência da simulação. |
-| Luz e atmosfera | `SampleScene.unity` define o sol, a luz ambiente e a névoa. Em `Assets/Settings/`, `PC_RPAsset` controla o alcance das sombras, `PC_Renderer` controla o SSAO e `SampleSceneProfile` controla o Bloom. |
+| Luz e atmosfera | `SampleScene.unity` define o sol a 68°, a luz ambiente e a névoa. Em `Assets/Settings/`, `PC_RPAsset` controla o alcance das sombras, `PC_Renderer` controla o SSAO e `SampleSceneProfile` controla o Bloom. |
 
 Para verificar no Windows, caminhe da base até uma torre e observe a sombra
 acompanhar os pés para baixo e à direita. Use **Y** para conferir os cantos

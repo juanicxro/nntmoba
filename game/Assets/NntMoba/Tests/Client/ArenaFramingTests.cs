@@ -43,18 +43,19 @@ namespace NntMoba.Client.Tests
         {
             foreach (float zoom in new[] { ArenaFraming.MinZoom, ArenaFraming.MaxZoom })
             foreach (float pitch in new[] { ArenaFraming.MinPitch, ArenaFraming.MaxPitch })
-            foreach (float side in new[] { -1f, 1f })
+            foreach (float x in new[] { -1f, 1f })
+            foreach (float z in new[] { -1f, 1f })
             {
-                var corner = ArenaFraming.ClampFocus(Vector2.one * side * 1000, aspect, zoom, pitch);
-                Assert.That(side * corner.x, Is.InRange(Arena.SpawnOffset, Arena.HalfWidth - Arena.MarkerRadius));
-                Assert.That(side * corner.y, Is.InRange(Arena.HalfDepth - Arena.LaneWidth, Arena.HalfDepth - Arena.MarkerRadius));
-                var rotation = Quaternion.Euler(pitch, 0, 0);
+                var corner = ArenaFraming.ClampFocus(new Vector2(x, z) * 1000, aspect, zoom, pitch);
+                Assert.That(x * corner.x, Is.InRange(Arena.SpawnOffset, Arena.HalfWidth - Arena.MarkerRadius));
+                Assert.That(z * corner.y, Is.InRange(Arena.HalfDepth - Arena.LaneWidth * 1.5f, Arena.HalfDepth - Arena.MarkerRadius));
+                var rotation = Quaternion.Euler(pitch, ArenaFraming.Yaw, 0);
                 var projection = Matrix4x4.Perspective(ArenaFraming.Fov, aspect, .3f, 200);
-                // The pivot is at mid-body. Test both ends of the tallest allowed character.
-                foreach (float height in new[] { -2.5f, 2.5f })
+                // Allow a full marker diameter on either side of the mid-body pivot.
+                foreach (float height in new[] { -2f, 2f })
                 {
-                    var offset = new Vector3(side * Arena.HalfWidth - corner.x,
-                        height * Arena.MarkerRadius, side * Arena.HalfDepth - corner.y);
+                    var offset = new Vector3(x * Arena.HalfWidth - corner.x,
+                        height * Arena.MarkerRadius, z * Arena.HalfDepth - corner.y);
                     var local = Quaternion.Inverse(rotation) * offset + Vector3.forward * (zoom * Arena.Scale);
                     var ndc = projection.MultiplyPoint(new Vector3(local.x, local.y, -local.z));
                     Assert.That(Mathf.Abs(ndc.x), Is.LessThan(1));

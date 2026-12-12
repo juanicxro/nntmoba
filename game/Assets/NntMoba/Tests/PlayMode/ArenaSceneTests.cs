@@ -9,6 +9,9 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+#if UNITY_EDITOR
+using Unity.Collections;
+#endif
 
 namespace NntMoba.PlayMode.Tests
 {
@@ -23,13 +26,16 @@ namespace NntMoba.PlayMode.Tests
             var sun = Object.FindObjectsByType<Light>(FindObjectsSortMode.None)
                 .Single(l => l.gameObject.scene == floor.gameObject.scene && l.type == LightType.Directional);
             Assert.That(sun.shadows, Is.EqualTo(LightShadows.Soft));
+            float sunAngle = Mathf.Asin(-sun.transform.forward.y) * Mathf.Rad2Deg;
+            Assert.That(sunAngle, Is.InRange(65f, 72f));
             Assert.That(sun.transform.forward.x, Is.Positive);
             Assert.That(sun.transform.forward.z, Is.Negative);
             Assert.That(floor.GetComponent<MeshRenderer>().receiveShadows, Is.True);
             Assert.That(marker.GetComponent<MeshRenderer>().shadowCastingMode, Is.EqualTo(ShadowCastingMode.On));
             var body = marker.GetComponent<MeshRenderer>().bounds;
             Assert.That(body.min.y, Is.EqualTo(0).Within(.001f));
-            Assert.That(body.size.y / (2 * Arena.MarkerRadius), Is.InRange(2.2f, 2.5f));
+            Assert.That(body.size.y, Is.EqualTo(4 * Arena.Scale).Within(.001f));
+            Assert.That(body.size.x / body.size.y, Is.InRange(.5f, .8f));
 
             Physics.SyncTransforms();
             var colliders = floor.GetComponentsInChildren<Collider>(true);
@@ -51,9 +57,14 @@ namespace NntMoba.PlayMode.Tests
                 Assert.That(renderer.bounds.size.y, Is.GreaterThan(.85f * block.Height));
                 Assert.That(renderer.bounds.min.y, Is.EqualTo(0).Within(.001f));
                 if (block.Kind == BlockKind.Wall)
-                    Assert.That(renderer.bounds.size.y / body.size.y, Is.InRange(1.3f, 1.7f));
+                    Assert.That(renderer.bounds.size.y / body.size.y, Is.InRange(.65f, .95f));
                 if (block.Kind == BlockKind.InnerTower || block.Kind == BlockKind.OuterTower)
-                    Assert.That(renderer.bounds.size.y / body.size.y, Is.InRange(3f, 3.5f));
+                {
+                    var visual = renderer.bounds.size;
+                    Assert.That(visual.y / body.size.y, Is.InRange(1.8f, 2.2f));
+                    Assert.That(visual.x / visual.y, Is.InRange(.45f, .55f));
+                    Assert.That(visual.z / visual.y, Is.InRange(.45f, .55f));
+                }
             }
         }
 
@@ -68,8 +79,9 @@ namespace NntMoba.PlayMode.Tests
             var solids = Object.FindFirstObjectByType<ArenaFloor>().GetComponentsInChildren<BoxCollider>();
 
             foreach (var lane in new[] { Arena.UpperLane, Arena.LowerLane })
+            foreach (var team in new[] { -1, 1 })
             {
-                var towers = solids.Where(s => s.transform.position.x < 0 &&
+                var towers = solids.Where(s => s.transform.position.x * team > 0 &&
                     s.transform.position.z * lane[2].Z > 0 &&
                     (s.name == nameof(BlockKind.InnerTower) || s.name == nameof(BlockKind.OuterTower))).ToArray();
                 Assert.That(towers.Length, Is.EqualTo(2));
@@ -82,6 +94,10 @@ namespace NntMoba.PlayMode.Tests
                 {
                     camera.aspect = aspect;
                     yield return null;
+#if UNITY_EDITOR
+                    AssertBodyFraming(camera, player);
+#endif
+                    AssertGroundAccuracy(camera);
                     foreach (var tower in towers)
                     {
                         var bounds = tower.GetComponent<MeshRenderer>().bounds;
@@ -98,6 +114,120 @@ namespace NntMoba.PlayMode.Tests
             }
         }
 
+#if UNITY_EDITOR
+        private static void AssertBodyFraming(Camera camera, LocalMarker player)
+        {
+            // Project actual vertices, including the stance and cape, excluding
+            // the flat selection ring. A vertical line misses their depth.
+            var mesh = player.GetComponent<MeshFilter>().sharedMesh;
+            using var data = UnityEditor.MeshUtility.AcquireReadOnlyMeshData(mesh);
+            using var points = new NativeArray<Vector3>(mesh.vertexCount, Allocator.Temp);
+            using var colors = new NativeArray<Color>(mesh.vertexCount, Allocator.Temp);
+            data[0].GetVertices(points);
+            data[0].GetColors(colors);
+            float low = 1, high = 0;
+            for (int i = 0; i < points.Length; ++i)
+            {
+                if (colors[i].a < -1.5f)
+                    continue;
+                var world = player.transform.TransformPoint(points[i]);
+                float y = camera.WorldToViewportPoint(world).y;
+                low = Mathf.Min(low, y);
+                high = Mathf.Max(high, y);
+            }
+            Assert.That(high - low, Is.InRange(.08f, .10f));
+        }
+#endif
+
+        [UnityTest]
+        public IEnumerator RenderedVerticalsStayOverTheirFeetAtBothScreenEdges()
+        {
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+                Assert.Ignore("Rendering this check requires a graphics device.");
+
+            yield return SceneManager.LoadSceneAsync(ScenePath, LoadSceneMode.Additive);
+            var camera = Camera.main;
+            var floor = Object.FindFirstObjectByType<ArenaFloor>();
+            // Isolate two thin columns drawn with the real arena shader. Checking
+            // WorldToScreenPoint alone cannot detect a regression in the vertex pass.
+            const int width = 960, height = 540, layer = 31;
+            var target = RenderTexture.GetTemporary(width, height, 24);
+            var image = new Texture2D(width, height, TextureFormat.RGB24, false);
+            var previous = RenderTexture.active;
+            try
+            {
+                camera.targetTexture = target;
+                camera.aspect = (float)width / height;
+                camera.cullingMask = 1 << layer;
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.backgroundColor = Color.black;
+                foreach (float edge in new[] { .1f, .9f })
+                {
+                    var ray = camera.ViewportPointToRay(new Vector3(edge, .36f));
+                    var foot = ray.GetPoint(-ray.origin.y / ray.direction.y);
+                    var column = new GameObject("Vertical reference") { layer = layer };
+                    SceneManager.MoveGameObjectToScene(column, camera.gameObject.scene);
+                    column.transform.position = foot + Vector3.up * (4 * Arena.Scale);
+                    column.transform.localScale = new Vector3(.25f, 8, .25f) * Arena.Scale;
+                    column.AddComponent<MeshFilter>().sharedMesh = floor.GetComponent<MeshFilter>().sharedMesh;
+                    column.AddComponent<MeshRenderer>().sharedMaterial = floor.GetComponent<MeshRenderer>().sharedMaterial;
+                }
+                yield return null;
+                yield return null;
+                RenderTexture.active = target;
+                image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+                var pixels = image.GetPixels32();
+                foreach (int center in new[] { width / 10, width * 9 / 10 })
+                {
+                    int rows = 0;
+                    for (int y = 0; y < height; ++y)
+                    {
+                        int left = width, right = -1;
+                        for (int x = center - 90; x < center + 90; ++x)
+                        {
+                            if (pixels[y * width + x].r < 150)
+                                continue;
+                            left = Mathf.Min(left, x);
+                            right = x;
+                        }
+                        if (right < left)
+                            continue;
+                        ++rows;
+                        Assert.That((left + right + 1) * .5f, Is.EqualTo(center).Within(2));
+                    }
+                    Assert.That(rows, Is.GreaterThan(45), "Reference column missing or clipped");
+                }
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                camera.targetTexture = null;
+                RenderTexture.ReleaseTemporary(target);
+                Object.Destroy(image);
+            }
+        }
+
+        private static void AssertGroundAccuracy(Camera camera)
+        {
+            int visible = 0;
+            for (int x = 0; x < 16; ++x)
+            for (int y = 0; y < 9; ++y)
+            {
+                var pixel = camera.ViewportToScreenPoint(new Vector3((x + .5f) / 16, (y + .5f) / 9));
+                var ray = camera.ScreenPointToRay(pixel);
+                var ground = ray.GetPoint(-ray.origin.y / ray.direction.y);
+                bool valid = Arena.IsWalkable(ground.x, ground.z) &&
+                    !Physics.Linecast(ray.origin, ground, ArenaFloor.ObstacleMask, QueryTriggerInteraction.Ignore);
+                Assert.That(ArenaInput.TryProject(ray, out var hit), Is.EqualTo(valid));
+                if (!valid)
+                    continue;
+                ++visible;
+                var projected = camera.WorldToScreenPoint(ArenaProjection.ToWorld(hit, 0));
+                Assert.That(Vector2.Distance(pixel, projected), Is.LessThan(.01f));
+            }
+            Assert.That(visible, Is.Positive);
+        }
+
         [UnityTest]
         public IEnumerator MainSceneSupportsWallQueriesAndTraversal()
         {
@@ -108,13 +238,12 @@ namespace NntMoba.PlayMode.Tests
                 var floor = Object.FindFirstObjectByType<ArenaFloor>();
                 var camera = Camera.main;
                 Assert.That(camera.orthographic, Is.False);
-                Assert.That(camera.fieldOfView, Is.InRange(38f, 44f));
-                Assert.That(camera.transform.eulerAngles.x, Is.InRange(48f, 52f));
-                var body = Object.FindFirstObjectByType<LocalMarker>().GetComponent<MeshRenderer>().bounds;
-                var foot = body.center - Vector3.up * body.extents.y;
-                var crown = body.center + Vector3.up * body.extents.y;
-                float projected = camera.WorldToViewportPoint(crown).y - camera.WorldToViewportPoint(foot).y;
-                Assert.That(projected, Is.InRange(.10f, .13f));
+                Assert.That(camera.fieldOfView, Is.InRange(25f, 30f));
+                Assert.That(camera.transform.eulerAngles.x, Is.InRange(55f, 58f));
+                Assert.That(camera.transform.eulerAngles.y, Is.EqualTo(ArenaFraming.Yaw).Within(.01f));
+#if UNITY_EDITOR
+                AssertBodyFraming(camera, Object.FindFirstObjectByType<LocalMarker>());
+#endif
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F2));
                 yield return null;
                 yield return null;

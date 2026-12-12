@@ -9,13 +9,13 @@ namespace NntMoba.Client
     internal sealed class ArenaGreybox : IDisposable
     {
         // Visual dimensions only. ArenaBlock remains the source of every physics shape.
-        public const float PlayerHeight = 2.25f * (2 * Arena.MarkerRadius);
-        public const float TowerHeight = 3.05f * PlayerHeight;
-        public const float WallHeight = 1.32f * PlayerHeight;
+        public const float PlayerHeight = 4f * Arena.Scale;
+        public const float TowerHeight = 1.92f * PlayerHeight;
+        public const float WallHeight = .76f * PlayerHeight;
 
         private static readonly Color Blue = new Color32(44, 155, 255, 255);
         private static readonly Color Red = new Color32(255, 60, 65, 255);
-        private static readonly Color Amber = new Color32(255, 174, 32, 255);
+        private static readonly Color Amber = new Color32(234, 159, 48, 255);
         private static readonly Color Violet = new Color32(180, 95, 255, 255);
         private readonly Transform root;
         private readonly Material material, glow;
@@ -64,16 +64,17 @@ namespace NntMoba.Client
                 if (material == null)
                     continue;
 
+                float bankHeight = 0;
                 if (block.Kind == BlockKind.Wall || block.Kind == BlockKind.Boundary)
-                    ArenaRuins.Build(geometry, block);
+                    bankHeight = ArenaRuins.Build(geometry, block);
                 else
                 {
                     var team = block.X < 0 ? Blue : Red;
                     ArenaMonuments.Structure(geometry, block, team);
                     bool core = block.Kind == BlockKind.Core;
-                    Illuminate(solid, team, core ? block.Height * .71f : TowerHeight * .81f, core ? 2.65f : 1.95f);
+                    Illuminate(solid, team, core ? block.Height * .71f : TowerHeight * .84f, core ? 2.65f : 1.68f);
                 }
-                Attach(solid);
+                Attach(solid, bankHeight);
             }
 
             if (material == null)
@@ -125,7 +126,7 @@ namespace NntMoba.Client
             return group;
         }
 
-        private void Attach(Transform group)
+        private void Attach(Transform group, float bankHeight = 0)
         {
             var mesh = geometry.Bake(group.name);
             meshes.Add(mesh);
@@ -134,6 +135,13 @@ namespace NntMoba.Client
             renderer.sharedMaterial = material;
             renderer.shadowCastingMode = ShadowCastingMode.On;
             renderer.receiveShadows = true;
+            if (bankHeight > 0)
+            {
+                var properties = new MaterialPropertyBlock();
+                properties.SetFloat("_BankHeight", bankHeight);
+                properties.SetFloat("_WorldScale", Arena.Scale);
+                renderer.SetPropertyBlock(properties);
+            }
         }
 
         public void Dispose()
