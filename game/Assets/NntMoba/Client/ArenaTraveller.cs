@@ -17,8 +17,9 @@ namespace NntMoba.Client
 
         // Build around the feet. Only the visual mesh is turned towards the near lane.
         private static readonly Quaternion Facing = Quaternion.Euler(0, -21, 0);
+        public static Quaternion Forward => Facing * Quaternion.Euler(0, 180, 0);
 
-        public static void Build(ArenaMesh mesh)
+        public static void Build(ArenaMesh mesh, FighterMove? pose = null)
         {
             // Short coat, belt and polished clasp.
             Carve(mesh, Coat, new Vector3(0, .32f, .11f), new Vector3(0, .66f, 0), .35f, .65f, .65f);
@@ -38,7 +39,7 @@ namespace NntMoba.Client
             }
 
             for (int side = -1; side <= 1; side += 2)
-                Limbs(mesh, side);
+                Limbs(mesh, side, pose);
 
             Carve(mesh, Gold, new Vector3(0, .84f, 0), new Vector3(0, .93f, 0), .327f, .92f);
             Carve(mesh, Color.white, new Vector3(0, .87f, -.02f), new Vector3(0, 1.059f, .034f),
@@ -46,11 +47,25 @@ namespace NntMoba.Client
             Head(mesh);
         }
 
-        private static void Limbs(ArenaMesh mesh, int side)
+        private static void Limbs(ArenaMesh mesh, int side, FighterMove? pose)
         {
             var boot = new Vector3(.245f * side, 0, .136f * side);
             var knee = new Vector3(.185f * side, .316f, boot.z - .072f);
             var hip = new Vector3(.117f * side, .54f, 0);
+            if (side == 1)
+            {
+                if (pose == FighterMove.LowKick || pose == FighterMove.Teep)
+                {
+                    float high = pose == FighterMove.Teep ? .33f : 0;
+                    boot = new Vector3(.15f, .24f + high, -.98f);
+                    knee = new Vector3(.21f, .44f + high * .55f, -.46f);
+                }
+                if (pose == FighterMove.Knee || pose == FighterMove.Pressure || pose == FighterMove.Dash)
+                {
+                    boot = new Vector3(.29f, .36f, -.28f);
+                    knee = new Vector3(.17f, .74f, -.49f);
+                }
+            }
             Carve(mesh, Coat, knee, hip, .122f, 1, 1.18f);
             Carve(mesh, Leather, boot + Vector3.up * .048f, knee, .1f, 1, 1.28f);
             Carve(mesh, Bronze, Vector3.Lerp(boot, knee, .79f), knee, .141f);
@@ -61,6 +76,31 @@ namespace NntMoba.Client
             var shoulder = new Vector3(.365f * side, .92f, 0);
             var elbow = new Vector3(.52f * side, .69f, -.037f * side);
             var fist = new Vector3(.49f * side, .63f + .083f * side, -.337f - .123f * side);
+            if (pose == FighterMove.Jab && side < 0 || pose == FighterMove.Straight && side > 0)
+            {
+                elbow = new Vector3(.38f * side, .89f, -.46f);
+                fist = new Vector3(.22f * side, .9f, -.98f);
+            }
+            else if (pose == FighterMove.Drag && side == 1)
+            {
+                elbow = new Vector3(.53f, .83f, -.36f);
+                fist = new Vector3(.28f, 1.02f, -.52f);
+            }
+            else if (pose == FighterMove.Elbow || pose == FighterMove.Finish)
+            {
+                elbow = new Vector3(.27f * side, .87f, side > 0 ? -.74f : -.33f);
+                fist = new Vector3(-.1f * side, 1.01f, -.37f);
+            }
+            else if (pose == FighterMove.Clinch || pose == FighterMove.Throw || pose == FighterMove.Pressure)
+            {
+                elbow = new Vector3(.55f * side, .77f, -.47f);
+                fist = new Vector3(.38f * side, 1.02f, -.83f);
+            }
+            else if (pose.HasValue)
+            {
+                elbow = new Vector3(.45f * side, .7f, -.23f);
+                fist = new Vector3(.31f * side, .97f, -.44f);
+            }
             Carve(mesh, Coat, elbow, shoulder, .123f, 1, 1.22f);
             Carve(mesh, Hide, elbow, fist, .115f, 1, .77f);
             Carve(mesh, Bronze, Vector3.Lerp(elbow, fist, .14f), Vector3.Lerp(elbow, fist, .83f), .131f, 1, .85f);

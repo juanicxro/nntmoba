@@ -14,6 +14,7 @@ namespace NntMoba.Client
         private Camera view;
         private InputAction press;
         private Ray? pendingPress;
+        internal System.Func<Vector2, bool> OverTrainingHud { get; set; }
 
         private void Awake()
         {
@@ -46,12 +47,31 @@ namespace NntMoba.Client
         public bool TryReadDestination(out ArenaPoint destination)
         {
             destination = default;
+            return TryReadPress(out var ray) && TryProject(ray, out destination);
+        }
+
+        internal bool TryReadPress(out Ray ray)
+        {
+            ray = default;
             if (!isActiveAndEnabled || !pendingPress.HasValue)
                 return false;
 
-            Ray ray = pendingPress.Value;
+            ray = pendingPress.Value;
             pendingPress = null;
-            return TryProject(ray, out destination);
+            return true;
+        }
+
+        // A cast may point at a wall, even when walking to that pixel is invalid.
+        internal bool TryAim(out ArenaPoint point, out Vector2 pixel)
+        {
+            point = default;
+            pixel = default;
+            if (!isActiveAndEnabled || Mouse.current == null) return false;
+            pixel = Mouse.current.position.ReadValue();
+            if (!view.pixelRect.Contains(pixel) || IsOverUI(pixel) ||
+                !TryGround(view.ScreenPointToRay(pixel), out var world, out _)) return false;
+            point = ArenaProjection.FromWorld(world);
+            return true;
         }
 
         internal struct CameraControls
@@ -132,6 +152,7 @@ namespace NntMoba.Client
 
         private bool IsOverUI(Vector2 position)
         {
+            if (OverTrainingHud?.Invoke(position) == true) return true;
             if (TryGetComponent<ArenaCamera>(out var camera) && camera.OverReadout(position))
                 return true;
 

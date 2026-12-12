@@ -1,7 +1,8 @@
 # nntmoba
 
-**O foco atual é o cliente Windows.** O protótipo conecta dois jogadores a um
-servidor dedicado Linux. Clique no piso para mover seu personagem. O servidor
+**O foco atual é o cliente Windows.** Abra o jogo sem parâmetros para
+[treinar com o Tigre na Brasa](#treinar-com-o-tigre-na-brasa). Em rede, o
+protótipo conecta dois jogadores a um servidor dedicado Linux. O servidor
 valida o destino e envia as posições aos dois clientes.
 
 ## Estado do projeto
@@ -49,6 +50,62 @@ Em uma cópia limpa, o último comando não exibe arquivos.
 
 Para preparar os builds Linux no Windows, inclua os módulos **Linux Build
 Support (Mono)** e **Linux Dedicated Server Build Support** no editor.
+
+## Treinar com o Tigre na Brasa
+
+Inicie o cliente Windows sem parâmetros de rede ou use Play na cena inicial.
+O treino é local. O servidor e os clientes conectados continuam usando o
+protocolo de movimentação existente.
+
+Clique com o botão esquerdo em um dos três sacos de treino para se aproximar
+e atacar continuamente. Clique no chão para mudar de destino ou pressione
+**S** para parar. Os dois socos contam como uma ação. A próxima ação é um
+Low Kick. Com pelo menos 50 de Lombra ela passa a ser uma joelhada que
+consome 15 pontos. O mini-stun dura 0,4 s e tem imunidade de 2,5 s por alvo.
+
+| Tecla | Abaixo de 50 | Com 50 ou mais |
+|---|---|---|
+| Q · Teep | Acerta o primeiro alvo na faixa e gera 12. | Empurra até o primeiro contato. Parede atordoa por 1,2 s. Colisão entre alvos atordoa ambos por 0,9 s. |
+| W · Trago | Gera 30 em 0,5 s. | Gasta toda a barra, cura 4,5 de vida por ponto em 2,5 s e reduz o dano em 28% durante a cura. |
+| E · Cotovelada | Atinge o triângulo e gera 12 por ação. | Aumenta o dano e aplica lentidão de 99% que decai em 1 s. Ambas as versões podem causar crítico. |
+| R · Tiger Knee | Avança até o primeiro alvo ou obstáculo. | Acrescenta 14% da vida máxima do lutador ao dano de entrada. |
+
+Mire no chão com o mouse e aperte a tecla para lançar. Q, E e R aprimorados
+gastam 25 na ativação, inclusive se errarem. Ambas as versões de W concedem
+35% de velocidade extra que decai em 1,75 s. Após 3,5 s sem combate, o lutador
+converte 30 pontos de Lombra por segundo em cura, com bônus pela vida perdida.
+
+Ao acertar R, o lutador e o alvo ficam intangíveis. Escolha **um** golpe
+em até **1,5 s**, mesmo que a tecla esteja em recarga no kit normal.
+
+- **Q · Projeção** arremessa o alvo na direção da seta. O impacto atordoa por 0,9 s.
+- **W · Joelhadas** aplica dois impactos, recupera 55 de Lombra e concede 200 de escudo por 2 s.
+- **E · Misericórdia** acrescenta 45% da vida perdida pelo alvo ao dano do finalizador.
+
+Sem escolha ocorre um empurrão curto. Os alvos voltam à posição inicial com
+vida cheia após 5 s de recuperação. O lutador conserva pelo menos 1 de vida
+durante o treino.
+
+### Atalhos e roteiro de teste
+
+| Tecla | Ação |
+|---|---|
+| F1 | Abre ou recolhe a ajuda do treino. |
+| F3 | Aplica dano equivalente a 40% da vida máxima, sujeito ao escudo, à defesa e à imunidade. |
+| F4 | Alterna a Lombra entre 0, 50 e 100. |
+| F5 | Zera as quatro recargas. A imunidade do alvo à joelhada permanece. |
+| F6 | Liga ou desliga os disparos periódicos do alvo mais próximo. Enquanto ligado, o atirador fica com a recuperação suspensa. |
+
+1. Da base azul, pressione **F4** e depois **Q** mirando nos pés do alvo **01**. Ele deve bater no barranco. Repita com o alvo **02** para empurrá-lo contra o **03**.
+2. Ande para o lado esquerdo da dupla na rota inferior. Mire entre **02** e **03** com **E**. Os dois podem receber críticos independentes.
+3. Use **F3**, **F4** até ficar dourado e **W**. Compare os disparos de **F6** antes e durante a defesa. Desligue F6 para testar a cura passiva.
+4. Mire no **01** e use **R**. Experimente cada saída e a expiração. Use **F5** entre as tentativas.
+
+Para ajustar o campeão, edite [MuayThaiFighterConfig.cs](game/Assets/NntMoba/Simulation/MuayThaiFighterConfig.cs).
+O arquivo reúne atributos, alcances, custos, tempos, danos, ganhos e posições de treino.
+Os deslocamentos testam o segmento inteiro contra as mesmas formas de
+`MapObstacle` usadas pelo caminho de movimento. Os dummies usam círculos no
+plano do chão para contato com outros alvos e não alteram os 58 sólidos do mapa.
 
 ## Câmera no Windows
 

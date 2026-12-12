@@ -10,6 +10,8 @@ namespace NntMoba.Client
 
 #if !UNITY_SERVER || UNITY_EDITOR
         private Mesh traveller;
+        private TrainingArena training;
+        public FighterState Fighter => training?.State;
 
         private void Awake()
         {
@@ -27,11 +29,28 @@ namespace NntMoba.Client
             }
             // Keep the original simulation and snapshot pivot 0.35 units above the floor.
             transform.localScale = Vector3.one * Arena.Scale;
-            traveller = mesh.Bake("Traveller", -0.35f / Arena.Scale);
+            traveller = mesh.Bake("Traveller", -0.35f / Arena.Scale, readable: true);
             GetComponent<MeshFilter>().sharedMesh = traveller;
         }
 
-        private void OnDestroy() => Destroy(traveller);
+        // DirectSession disables the local template before Start. Network
+        // replicas and dedicated servers never start the training sandbox.
+        private void Start()
+        {
+            if (!gameObject.scene.isLoaded) return;
+            training = new TrainingArena(this, marker, input, traveller);
+        }
+
+        private void OnGUI()
+        {
+            if (Event.current.type == EventType.Repaint) training?.Draw();
+        }
+
+        private void OnDestroy()
+        {
+            training?.Dispose();
+            Destroy(traveller);
+        }
 #endif
 
         internal void ShowSilhouette(bool visible)
@@ -45,11 +64,10 @@ namespace NntMoba.Client
 
         private void Update()
         {
-            if (input.TryReadDestination(out var point))
-                marker.TrySetDestination(point.X, point.Z);
-
-            marker.Step(Time.deltaTime);
+#if !UNITY_SERVER || UNITY_EDITOR
+            training?.Step(Time.deltaTime);
             transform.position = ArenaProjection.ToWorld(marker.Position, 0.35f);
+#endif
         }
     }
 }
