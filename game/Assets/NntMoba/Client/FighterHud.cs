@@ -8,7 +8,7 @@ using Mark = NntMoba.Client.FighterGlyphs.Mark;
 
 namespace NntMoba.Client
 {
-    internal sealed class FighterHud : IDisposable
+    internal sealed partial class FighterHud : IDisposable
     {
         private struct Number
         {
@@ -30,6 +30,7 @@ namespace NntMoba.Client
         private GUIStyle text;
         private int sequence;
         public bool Help { get; set; }
+        public ControlSettings Settings { get; } = ControlSettings.Load();
 
         private static readonly Color Ink = new Color32(13, 21, 32, 248);
         private static readonly Color Slate = new Color32(34, 49, 64, 255);
@@ -46,7 +47,11 @@ namespace NntMoba.Client
         private static readonly string[] Keys = { "Q", "W", "E", "R" };
         private static readonly string[] Guide =
         {
-            "Clique   ·   Mover no chão ou atacar um alvo",
+            "Botão direito   ·   Mover ou atacar um alvo",
+            "Segure o botão direito para seguir o cursor",
+            "A   ·   Mover e atacar no caminho",
+            "Clique esquerdo   ·   Confirmar a mira",
+            "Esc   ·   Cancelar mira ou abrir os controles",
             "S   ·   Parar movimento e ataques básicos",
             "Q   ·   Teep     W   ·   Trago     E   ·   Cotovelada",
             "R   ·   Avançar e escolher Q, W ou E em 1,5 s",
@@ -61,7 +66,10 @@ namespace NntMoba.Client
         private float W => Screen.width / Scale;
         private float H => Screen.height / Scale;
         private Rect Footer => new Rect((W - Width) / 2, H - Height - 18, Width, Height);
-        private Rect GuideRect => new Rect(16, 14, Help ? 360 : fighter.Shooter != null ? 218 : 112, Help ? 250 : 30);
+        private Rect GuideRect => new Rect(16, 14, Help || fighter.Shooter != null ? 380 : 264,
+            Help ? 42 + Guide.Length * 26 : 30);
+        private Rect MenuButton => new Rect(GuideRect.x+112, GuideRect.y, 151, 30);
+        private Rect AimBanner => new Rect(Footer.x+56, Footer.y-32, Width-112, 29);
 
         public FighterHud(FighterState state, Camera view)
         {
@@ -73,12 +81,16 @@ namespace NntMoba.Client
             state.Impact += Impact;
         }
 
-        public bool Contains(Vector2 pixel)
+        private Vector2 ToHud(Vector2 pixel) => new Vector2(pixel.x, Screen.height - pixel.y) / Scale;
+
+        public bool ClickedMenu(Vector2 pixel) => MenuButton.Contains(ToHud(pixel));
+
+        public bool Contains(Vector2 pixel, bool aiming)
         {
-            var p = new Vector2(pixel.x, Screen.height - pixel.y) / Scale;
+            var p = ToHud(pixel);
             var f = Footer;
             if (fighter.Clinched) f.yMin -= 32;
-            return f.Contains(p) || GuideRect.Contains(p);
+            return f.Contains(p) || GuideRect.Contains(p) || (aiming && AimBanner.Contains(p));
         }
 
         private void Impact(CombatTarget target, HitKind kind, float value)
@@ -133,7 +145,7 @@ namespace NntMoba.Client
             }
         }
 
-        public void Draw(Vector3? throwTip)
+        public void Draw(Vector3? throwTip, Command? aim, bool menuOpen, Vector2 pixel)
         {
             text ??= new GUIStyle(GUI.skin.label)
             {
@@ -152,32 +164,36 @@ namespace NntMoba.Client
                     occupied.Add(new Rect(tip.x/scale - 44, (Screen.height-tip.y)/scale - 44, 88, 88));
                 }
                 DrawNumbers();
-                DrawFooter();
-                DrawGuide();
+                DrawFooter(aim);
+                DrawGuide(!menuOpen && ClickedMenu(pixel));
+                if (menuOpen) DrawControls(pixel);
             }
             finally { GUI.matrix = previous; }
         }
 
-        private void DrawGuide()
+        private void DrawGuide(bool hover)
         {
             var r = GuideRect;
             Panel(r, Edge);
             Label(r.x+9, r.y+3, 28, 24, "F1", 13, Gold);
             Label(r.x+39, r.y+3, 67, 24, "TREINO", 13, Snow);
+            Box(r.x+110, r.y+8, 1, 14, Edge);
+            if (hover) Box(r.x+115, r.y+3, 144, 24, Slate, 5);
+            Label(r.x+117, r.y+3, 38, 24, "ESC", 13, Gold);
+            Label(r.x+154, r.y+3, 104, 24, "CONTROLES", 13, Snow);
             if (fighter.Shooter != null)
-                Label(r.x+102, r.y+3, 111, 24, "F6   •   ATIVO", 12, Coral);
+                Label(r.x+264, r.y+3, 108, 24, "F6   •   ATIVO", 12, Coral);
             if (!Help) return;
             for (int i = 0; i < Guide.Length; i++)
-                Label(r.x+15, r.y+34+i*26, 335, 24, Guide[i], 13, i < 4 ? Snow : Quiet, TextAnchor.MiddleLeft);
+                Label(r.x+15, r.y+34+i*26, 350, 24, Guide[i], 13, i < 8 ? Snow : Quiet, TextAnchor.MiddleLeft);
         }
 
-        private void DrawFooter()
+        private void DrawFooter(Command? aim)
         {
             var r = Footer;
             float x = r.x, y = r.y;
             bool clinch = fighter.Clinched;
             bool gold = fighter.Heated || clinch;
-            Color accent = gold ? Gold : Blue;
             Panel(r, gold ? Gold : Edge);
             Icon(x+12, y+14, 36, Mark.Tiger, Gold);
             Label(x+55, y+13, 160, 21, "TIGRE NA BRASA", 16, Snow, TextAnchor.MiddleLeft);
@@ -191,7 +207,14 @@ namespace NntMoba.Client
                 Box(x+1, y-27, Width-2, 26, Ink, 5);
                 Box(x+7, y-11, Width-14, 6, Slate, 2);
                 Box(x+7, y-11, (Width-14)*fighter.ClinchLeft/ClinchDuration, 6, Gold, 2);
-                Label(x, y-28, Width, 16, "CLÍNCHE    /    ESCOLHA UM GOLPE", 11, Gold);
+                Label(x, y-28, Width, 16, aim.HasValue ? AimHint(aim.Value) : "CLÍNCHE    /    ESCOLHA UM GOLPE", 11, Gold);
+            }
+            else if (aim.HasValue)
+            {
+                var b = AimBanner;
+                Box(b.x, b.y, b.width, b.height, Ink, 6);
+                Label(b.x, b.y, b.width, b.height, AimHint(aim.Value), 13,
+                    aim == Command.AttackMove ? Coral : gold ? Gold : Snow);
             }
             for (int i = 0; i < 4; i++)
             {
@@ -204,19 +227,31 @@ namespace NntMoba.Client
                     continue;
                 }
                 float cd = clinch ? 0 : fighter.Cooldown((Skill)i);
-                var outline = gold ? Gold : cd > 0 ? Slate : Edge;
+                var outline = aim == (Command)i ? Snow : gold ? Gold : cd > 0 ? Slate : Edge;
                 Box(left, y+10, 85, 83, outline, 6);
                 Box(left+1.5f, y+11.5f, 82, 80, gold ? new Color32(54, 41, 26, 255) : Slate, 5);
                 var mark = (Mark)((int)(clinch ? Mark.Throw : Mark.Foot) + i);
-                Icon(left+27, y+19, 37, mark, cd > 0 ? Edge : gold ? Gold : Snow);
+                Icon(left+26, y+15, 33, mark, cd > 0 ? Edge : gold ? Gold : Snow);
                 if (cd > 0)
                 {
                     Box(left+2, y+12, 81, 78, new Color(0, .025f, .055f, .65f), 4);
-                    Label(left, y+22, 85, 34, Seconds(cd), 22, Snow);
+                    Label(left, y+15, 85, 34, Seconds(cd), 22, Snow);
                 }
                 Label(left+3, y+13, 20, 20, Keys[i], 14, gold ? Gold : Quiet);
-                Label(left, y+60, 85, 24, clinch ? Choices[i] : Names[i], 13, cd > 0 ? Quiet : Snow);
+                var mode = Settings.EffectiveMode((Skill)i, clinch);
+                Box(left+31, y+50, 23, 15, ModeColor(mode), 4);
+                Label(left+31, y+49, 23, 16, Letters[(int)mode], 11, Ink);
+                Label(left, y+65, 85, 23, clinch ? Choices[i] : Names[i], 13, cd > 0 ? Quiet : Snow);
             }
+        }
+
+        private string AimHint(Command command)
+        {
+            if (command == Command.AttackMove) return "A-MOVE    ·    Clique esquerdo confirma    ·    RMB ou Esc cancela";
+            bool normal = Settings[(Skill)command] == CastMode.Normal;
+            var name = fighter.Clinched ? Choices[0] : Names[(int)command];
+            var action = normal ? "Clique esquerdo" : "Solte " + Keys[(int)command];
+            return name + "    ·    " + action + " para lançar    ·    RMB ou Esc cancela";
         }
 
         private static string Seconds(float seconds) =>

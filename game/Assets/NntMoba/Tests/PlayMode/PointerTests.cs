@@ -62,9 +62,9 @@ namespace NntMoba.PlayMode.Tests
                 var camera = Camera.main;
                 float start = -Arena.SpawnOffset;
                 Vector2 click = camera.WorldToScreenPoint(new Vector3(start + 1, 0, 1));
-                InputSystem.QueueStateEvent(mouse, new MouseState { position = click }.WithButton(MouseButton.Left));
-                yield return WaitForMarker(marker, start + 1, 1);
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = click }.WithButton(MouseButton.Right));
                 InputSystem.QueueStateEvent(mouse, new MouseState { position = click });
+                yield return WaitForMarker(marker, start + 1, 1);
                 yield return null;
                 InputSystem.QueueStateEvent(touch, new TouchState
                 {
@@ -126,7 +126,8 @@ namespace NntMoba.PlayMode.Tests
                 // Click through the inclined camera, then follow the actual moving marker.
                 var goal = new Vector3(-Arena.SpawnOffset + 2, 0, 3);
                 var pixel = (Vector2)camera.WorldToScreenPoint(goal);
-                InputSystem.QueueStateEvent(mouse, new MouseState { position = pixel }.WithButton(MouseButton.Left));
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = pixel }.WithButton(MouseButton.Right));
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = pixel });
                 InputSystem.Update();
                 yield return WaitForMarker(marker, goal.x, goal.z);
                 Assert.That(Ground(camera, center).z, Is.GreaterThan(initial.z + 1));
@@ -258,10 +259,10 @@ namespace NntMoba.PlayMode.Tests
                 else
                 {
                     var state = new MouseState { position = position };
-                    InputSystem.QueueStateEvent(device, state.WithButton(MouseButton.Left));
+                    InputSystem.QueueStateEvent(device, state.WithButton(MouseButton.Right));
                     // The pointer moves to an uncovered pixel before the next Update.
                     state.position = camera.WorldToScreenPoint(new Vector3(-1, 0, -1));
-                    InputSystem.QueueStateEvent(device, state.WithButton(MouseButton.Left));
+                    InputSystem.QueueStateEvent(device, state.WithButton(MouseButton.Right));
                 }
 
                 InputSystem.Update();

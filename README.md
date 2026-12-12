@@ -40,7 +40,7 @@ Em uma cópia limpa, o último comando não exibe arquivos.
    Pressione **F2** para conferir os quatro cantos do piso,
    as bases azul e vermelha, as duas rotas claras e o centro roxo.
    Verifique se não há erros no Console.
-4. Clique com o botão esquerdo no piso. Saia da base azul, passe pela rota
+4. Clique com o botão direito no piso. Saia da base azul, passe pela rota
    superior e clique no centro roxo. O marcador deve contornar as paredes.
    Se o raio atingir um colisor ou terminar fora do mapa, o destino anterior
    é mantido. O topo visual de torres e paredes ultrapassa o colisor original.
@@ -57,9 +57,47 @@ Inicie o cliente Windows sem parâmetros de rede ou use Play na cena inicial.
 O treino é local. O servidor e os clientes conectados continuam usando o
 protocolo de movimentação existente.
 
-Clique com o botão esquerdo em um dos três sacos de treino para se aproximar
-e atacar continuamente. Clique no chão para mudar de destino ou pressione
-**S** para parar. Os dois socos contam como uma ação. A próxima ação é um
+### Controles no PC
+
+| Controle | Ação no treino |
+|---|---|
+| Botão direito (RMB) | Clique no piso para andar ou em um alvo para persegui-lo e atacar. Segure a partir do piso para seguir o cursor. |
+| A + botão esquerdo (LMB) | Mostra o alcance do ataque e confirma o A-Move. Em modo instantâneo, basta apertar A. |
+| S | Interrompe movimento, busca de alvo, ataque básico e mira. |
+| RMB ou Esc durante uma mira | Cancela a mira. Soltar a tecla depois disso é seguro. |
+| Esc sem mira | Abre ou fecha **Controles**. Também é possível clicar em **Controles** no canto superior esquerdo. A simulação continua com o painel aberto. |
+
+O marcador ciano indica movimento. Uma ordem de ataque aparece em vermelho.
+O A-Move sobre um dummy persegue aquele alvo. No piso, considera os inimigos
+visíveis dentro do alcance básico. Prioriza o mais próximo do clique até um
+alcance básico ao redor dele. Se todos estiverem longe do clique, prefere o
+mais próximo do lutador. Sem candidatos, anda até o destino e para no primeiro
+inimigo que entrar no alcance.
+
+Em **Controles**, a linha global aplica a escolha aos quatro slots e substitui
+as escolhas individuais. Para misturar modos, ajuste cada linha em seguida.
+As letras sob os ícones do HUD identificam o modo efetivo de cada golpe.
+
+| Letra | Modo | Como lançar |
+|---|---|---|
+| N | Normal | Pressione a tecla, mire e confirme com o botão esquerdo. |
+| Q | Quick Cast (padrão) | Pressione a tecla com o cursor na direção desejada. |
+| R | On Release | Segure para mirar e solte a tecla para lançar. |
+
+**W** sempre dispara ao pressionar. No clínche, **E** também é instantâneo
+e **Q** segue o modo do slot, com a seta partindo do alvo. Trocar de habilidade
+substitui a mira. A perda de foco, o atordoamento e a troca de kit desarmam
+confirmações pendentes. Uma habilidade confirmada nos últimos 100 ms da
+recarga guarda o ponto escolhido até ficar disponível.
+
+As preferências ficam em `PlayerPrefs` na chave `NntMoba.Controls.v1`.
+O modo de A-Move inicial é **A + clique esquerdo**. Para testar, mire no chão
+à esquerda do **02**. Em seguida, dê uma ordem direta no **03** para trocar o
+alvo e clique com o botão direito no piso para interromper a sequência.
+
+### Ataques e habilidades
+
+Os dois socos contam como uma ação. A próxima ação é um
 Low Kick. Com pelo menos 50 de Lombra ela passa a ser uma joelhada que
 consome 15 pontos. O mini-stun dura 0,4 s e tem imunidade de 2,5 s por alvo.
 
@@ -70,7 +108,7 @@ consome 15 pontos. O mini-stun dura 0,4 s e tem imunidade de 2,5 s por alvo.
 | E · Cotovelada | Atinge o triângulo e gera 12 por ação. | Aumenta o dano e aplica lentidão de 99% que decai em 1 s. Ambas as versões podem causar crítico. |
 | R · Tiger Knee | Avança até o primeiro alvo ou obstáculo. | Acrescenta 14% da vida máxima do lutador ao dano de entrada. |
 
-Mire no chão com o mouse e aperte a tecla para lançar. Q, E e R aprimorados
+Mire no chão com o mouse. Q, E e R aprimorados
 gastam 25 na ativação, inclusive se errarem. Ambas as versões de W concedem
 35% de velocidade extra que decai em 1,75 s. Após 3,5 s sem combate, o lutador
 converte 30 pontos de Lombra por segundo em cura, com bônus pela vida perdida.
@@ -111,7 +149,7 @@ plano do chão para contato com outros alvos e não alteram os 58 sólidos do ma
 
 | Controle | Ação |
 |---|---|
-| Clique esquerdo | Move o personagem até o ponto escolhido no chão. |
+| Clique direito | Move o personagem até o ponto escolhido no chão. |
 | Y | Alterna entre o acompanhamento suave e a câmera livre. |
 | Espaço | Volta ao personagem imediatamente. Segure para acompanhá-lo mesmo em modo livre. |
 | Bordas da janela | Na câmera livre, posicione o mouse a até 16 pixels da borda para deslocar a visão. |
@@ -196,8 +234,9 @@ Ambos dependem de `NntMoba.Simulation` e podem ser compilados separadamente.
 
 No editor, abra **Window → General → Test Runner** e execute **EditMode → Run All**.
 Os testes em `Tests/EditMode/` não precisam de uma cena aberta nem de conexão de rede.
-Em **PlayMode → Run All**, os testes de ponteiro simulam mouse e touchscreen
-com e sem uma interface sobre o piso.
+Em **PlayMode → Run All**, os testes simulam mouse, teclado e os eventos de
+toque existentes, com e sem interface sobre o piso. Eles também exercitam
+o painel, as três formas de conjuração, o A-Move e as transições do clínche.
 
 ## Testar conexão direta
 

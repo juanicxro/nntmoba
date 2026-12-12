@@ -97,7 +97,9 @@ namespace NntMoba.Client
                 if (state.Targets[i] == victim) hitTimes[i] = .2f;
         }
 
-        public void Step(float dt, CombatTarget hover, ArenaPoint? cursor)
+        public void Order(ArenaPoint point, bool attack, CombatTarget focus) => effects.Order(point, attack, focus);
+
+        public void Step(float dt, CombatTarget hover, ArenaPoint? cursor, Command? preview)
         {
             if (lastPosition.X != state.Position.X || lastPosition.Z != state.Position.Z) facing = true;
             lastPosition = state.Position;
@@ -114,7 +116,7 @@ namespace NntMoba.Client
                 renderer.transform.SetPositionAndRotation(p, yaw * Quaternion.Euler(lean, 0, 0));
                 renderer.sharedMaterial = target.Clinched ? ghost : normal;
             }
-            effects.Draw(dt, hover, cursor);
+            effects.Draw(dt, hover, cursor, preview);
         }
 
         private void UpdateBody(float dt)
