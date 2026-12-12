@@ -1,0 +1,6 @@
+{
+    "name": "NntMoba.Builds",
+    "rootNamespace": "NntMoba.Builds",
+    "includePlatforms": ["Editor"],
+    "autoReferenced": false
+}
