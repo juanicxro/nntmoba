@@ -1,26 +1,55 @@
-using System.Collections.Generic;
 using NntMoba.Simulation;
 
 namespace NntMoba.Server
 {
     public sealed class Match
     {
-        private readonly Dictionary<int, MarkerState> markers = new Dictionary<int, MarkerState>();
-
-        public bool TryJoin(int connectionId, ArenaPoint spawn)
+        public sealed class Player
         {
-            return Arena.Contains(spawn.X, spawn.Z) &&
-                markers.TryAdd(connectionId, new MarkerState(spawn));
+            public int ConnectionId { get; }
+            public MarkerState Marker { get; }
+
+            internal Player(int connectionId, float spawnX)
+            {
+                ConnectionId = connectionId;
+                Marker = new MarkerState(new ArenaPoint(spawnX, 0));
+            }
         }
 
-        public bool TryGetMarker(int connectionId, out MarkerState marker)
+        public Player Left { get; private set; }
+        public Player Right { get; private set; }
+
+        public bool TryJoin(int connectionId)
         {
-            return markers.TryGetValue(connectionId, out marker);
+            if (connectionId < 0 || Find(connectionId) != null)
+                return false;
+
+            if (Left == null)
+                Left = new Player(connectionId, -Arena.SpawnOffset);
+            else if (Right == null)
+                Right = new Player(connectionId, Arena.SpawnOffset);
+            else
+                return false;
+
+            return true;
+        }
+
+        public Player Find(int connectionId)
+        {
+            if (Left?.ConnectionId == connectionId)
+                return Left;
+            return Right?.ConnectionId == connectionId ? Right : null;
         }
 
         public bool Leave(int connectionId)
         {
-            return markers.Remove(connectionId);
+            if (Left?.ConnectionId == connectionId)
+                Left = null;
+            else if (Right?.ConnectionId == connectionId)
+                Right = null;
+            else
+                return false;
+            return true;
         }
     }
 }

@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 
 namespace NntMoba.Networking
 {
-    public sealed class DirectSession : MonoBehaviour
+    public sealed partial class DirectSession : MonoBehaviour
     {
         private NetworkManager manager;
         private SinglePrefabObjects prefabs;
@@ -61,6 +61,7 @@ namespace NntMoba.Networking
         {
             var server = manager.ServerManager;
             server.SetStartOnHeadless(false);
+            InitializeRoster(options.Role);
             SetStatus($"{options.Role} {options.Address}:{options.Port}");
             if (options.Role == SessionRole.Server)
             {
@@ -105,6 +106,7 @@ namespace NntMoba.Networking
                     SetStatus("Aguardando autenticação…");
                     break;
                 case LocalConnectionState.Stopped:
+                    ClearViews();
                     SetStatus(authenticated ? "Desconectado" : "Falha de conexão");
                     authenticated = false;
                     break;
@@ -114,7 +116,7 @@ namespace NntMoba.Networking
         private void OnAuthenticated()
         {
             authenticated = true;
-            SetStatus("Conectado");
+            SetStatus($"Conectado · jogador {manager.ClientManager.Connection.ClientId}");
         }
 
         private void SetStatus(string message)
@@ -134,6 +136,7 @@ namespace NntMoba.Networking
 
         private void OnDestroy()
         {
+            ReleaseRoster();
             if (manager != null)
             {
                 if (manager.ServerManager != null)
