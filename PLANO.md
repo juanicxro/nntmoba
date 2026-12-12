@@ -1,18 +1,20 @@
 # Plano do boilerplate do MOBA
 
-O primeiro marco é conectar dois clientes a um servidor Linux, mover um marcador por jogador e observar a mesma partida nas duas telas. A versão desktop usa mouse e a mobile usa toque. A arena usa formas simples, sem arte definitiva.
+**O cliente Windows é a prioridade atual.** O primeiro marco é conectar dois clientes
+Windows ao servidor dedicado Linux, mover um marcador por jogador com o mouse
+e observar a mesma partida nas duas telas. O cliente Linux continua disponível
+para testes de compatibilidade.
 
 ## Preparação
 
 - [x] **Antes da PR 01** — plano publicado no primeiro commit da `main` e remoto `origin` configurado.
-- [x] **Antes da PR 02** — [Unity 6.3 LTS 6000.3.30f1](https://unity.com/releases/editor/whats-new/6000.3.30f1). O catálogo para Windows inclui Android, iOS, Linux Mono, servidor Linux e macOS Mono. O [manifesto do FishNet 4.7.5](https://github.com/FirstGearGames/FishNet/blob/4.7.5/Assets/FishNet/package.json) exige Unity 2021.3 ou superior. A PR 08 deve confirmar a compatibilidade em execução.
-- [ ] **Antes dos testes em dispositivos** — reservar um Android e um iPhone, além de acesso a macOS, Xcode e assinatura para instalar no iPhone.
+- [x] **Antes da PR 02** — [Unity 6.3 LTS 6000.3.30f1](https://unity.com/releases/editor/whats-new/6000.3.30f1). O [manifesto do FishNet 4.7.5](https://github.com/FirstGearGames/FishNet/blob/4.7.5/Assets/FishNet/package.json) exige Unity 2021.3 ou superior. A [PR 08](https://github.com/juanicxro/nntmoba/pull/8) confirmou a compatibilidade em execução.
 
-## PRs
+## Entregas do boilerplate
 
-Os números identificam as entregas. A coluna de dependências indica o que precisa entrar na branch base antes de cada PR. Cada PR deve incluir os testes pertinentes e registrar no corpo os comandos executados, resultados e plataformas ainda sem validação.
+Os números identificam os itens do plano e podem diferir dos números das PRs no GitHub. Cada PR deve incluir os testes pertinentes e registrar no corpo os comandos executados, resultados e plataformas ainda sem validação.
 
-| PR | Entrega | Depende de | Critério de aceite |
+| Item | Entrega | Depende de | Critério de aceite |
 |---|---|---|---|
 | 01 | Preparar Git e README | Base | Ignorar caches, builds e arquivos locais do Unity. Confirmar que arquivos .meta, configurações e manifesto de pacotes são rastreados. |
 | 02 | Criar projeto Unity 6 LTS com URP em game/ | 01 | Abrir uma cópia limpa na versão fixada, executar a cena inicial sem erros e fechar sem alterações rastreadas. Incluir packages-lock.json. |
@@ -26,10 +28,7 @@ Os números identificam as entregas. A coluna de dependências indica o que prec
 | 10 | Associar um marcador a cada conexão | 05, 08 | Dois clientes veem dois marcadores distintos. Ao sair e voltar, o jogador recebe um único marcador e o anterior desaparece. |
 | 11 | Tornar o movimento autoritativo | 07, 10 | O cliente envia apenas o destino. O servidor identifica o jogador pela conexão, valida o comando, simula e replica a posição. Testar que um cliente não move o marcador do outro. |
 | 12 | Validar o cliente Windows | 09, 11 | Gerar executável e testar dois clientes independentes contra o servidor Linux. Registrar o roteiro reproduzível no README. |
-| 13 | Validar o cliente Android | 09, 11 | Instalar APK em aparelho físico e jogar via toque na mesma arena que um cliente desktop. Conferir enquadramento e áreas seguras. |
 | 14 | Validar o cliente Linux | 09, 11 | Abrir o cliente gráfico em Linux, conectar, mover e reconectar seguindo o roteiro compartilhado. |
-| 15 | Validar o cliente macOS | 09, 11 | Gerar e abrir o aplicativo no Mac, conectar, mover e reconectar. Registrar a arquitetura testada. |
-| 16 | Validar o cliente iOS | 09, 11 | Gerar projeto Xcode, assinar, instalar no iPhone e repetir o teste com um cliente desktop. Conferir toque e áreas seguras. |
 
 ## Estado da validação
 
@@ -43,7 +42,6 @@ x86_64 no Docker Desktop com Debian 12.15 e kernel WSL2 6.18.58.1.
 | 04 | [CI pendente](https://github.com/juanicxro/nntmoba/pull/4). Falta ativar o Unity no GitHub Actions e demonstrar a falha intencional seguida de sucesso no executor remoto. |
 | 12 | [Windows 11 Pro x64, 10.0.26300](https://github.com/juanicxro/nntmoba/pull/12), RTX 5070, `9b10252`. Os dois clientes e o servidor registraram as mesmas posições após movimento simultâneo e reconexão. |
 | 14 | [Linux x86_64](https://github.com/juanicxro/nntmoba/pull/14), `81804c6`. Cliente gráfico no Debian 12 com Xvfb, OpenGL 4.5 e Mesa llvmpipe 22.3.6. O clique moveu o jogador e o cliente reconectou sem interromper o Windows. Áudio e GPU física no Linux não foram testados. |
-| 13, 15 e 16 | Android, macOS e iOS adiados. A partida desktop–celular e as verificações em aparelhos físicos seguem pendentes. |
 
 Em um clone novo de `81804c6`, o Unity executou 57 testes EditMode e 5 PlayMode.
 A alteração temporária de uma expectativa causou uma falha e código de saída 2.
@@ -52,21 +50,27 @@ O servidor compilado nesse clone recebeu um cliente Linux em outro contêiner
 pela rede privada do Docker, na porta UDP 7777. Os dois registraram a mesma
 posição final e encerraram com código 0.
 
-## Ordem de execução
-
-1. Começar por 01–03. Manter os arquivos gerados pelo Unity isolados na PR 02.
-2. Após 03, avançar em paralelo com CI, arena, movimento e rede. Para quem trabalha sozinho, priorizar 08 e 09 para verificar cedo a conexão com Linux.
-3. Integrar na PR 11. Validar Windows e Android primeiro para encontrar problemas entre mouse e toque enquanto o protótipo é pequeno.
-4. Concluir as demais plataformas. Cada PR de plataforma acrescenta apenas configuração, correções específicas e evidência de execução. Reutilizar o mesmo roteiro.
-
-## Roteiro de aceite do marco
+## Roteiro de aceite no Windows
 
 - [x] Partir de um clone limpo, executar os testes e iniciar um servidor dedicado Linux em rede local.
-- [ ] Conectar um desktop e um celular. Confirmar que cada tela mostra os mesmos dois jogadores.
-- [ ] Mover os dois simultaneamente para destinos diferentes. Após a parada, comparar as posições finais com as do servidor dentro da precisão de rede configurada.
+- [x] Conectar dois clientes Windows e confirmar que cada tela mostra os mesmos dois jogadores.
+- [x] Mover os dois simultaneamente para destinos diferentes. Após a parada, comparar as posições finais com as do servidor até a terceira casa decimal.
 - [x] Enviar um destino fora da arena em teste automatizado e confirmar que o servidor mantém o estado válido.
-- [x] Desconectar e reconectar um cliente sem duplicar jogadores nem interromper o outro. Verificado entre Windows e Linux.
-- [ ] Registrar versão do sistema, aparelho ou arquitetura, commit e resultado para Windows, Linux, macOS, Android e iOS. Marcar como pendente qualquer plataforma apenas compilada.
+- [x] Desconectar e reconectar um cliente sem duplicar jogadores nem interromper o outro. A [PR de Windows](https://github.com/juanicxro/nntmoba/pull/12) registra o ambiente, o commit e as posições finais.
+
+## Backlog de plataformas
+
+Estes itens ficam fora do aceite atual. Todos dependem dos itens 09 e 11.
+
+| Item | Cliente | Critério de aceite ao retomar |
+|---|---|---|
+| 13 | [Android](https://github.com/juanicxro/nntmoba/pull/13) | Instalar o APK em aparelho físico e jogar via toque com um cliente Windows. Conferir enquadramento e áreas seguras. |
+| 15 | macOS | Gerar e abrir o aplicativo no Mac, conectar, mover e reconectar. Registrar a arquitetura testada. |
+| 16 | iOS | Gerar o projeto Xcode, assinar, instalar no iPhone e repetir o teste com um cliente Windows. Conferir toque e áreas seguras. |
+
+- [ ] Reservar um Android e um iPhone, além de acesso a macOS, Xcode e assinatura.
+- [ ] Em cada partida Windows–celular, confirmar os dois jogadores nas duas telas, mover ambos simultaneamente, comparar as posições finais com o servidor e testar a reconexão.
+- [ ] Registrar sistema, aparelho ou arquitetura, commit e resultado de cada plataforma. Manter como pendente qualquer plataforma apenas compilada.
 
 ## Limites da primeira entrega
 
