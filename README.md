@@ -1,14 +1,15 @@
 # nntmoba
 
-MOBA em desenvolvimento para Windows, Linux, macOS, Android e iOS. O primeiro
-protótipo vai conectar dois jogadores em rede local a um servidor dedicado
-Linux. Cada jogador controlará um marcador na mesma arena usando mouse ou toque.
+MOBA em desenvolvimento para Windows, Linux, macOS, Android e iOS. O protótipo
+conecta dois jogadores a um servidor dedicado Linux. Clique no piso para mover
+seu marcador. O servidor valida o destino e envia as posições aos dois clientes.
 
 ## Estado do projeto
 
 O projeto em `game/` usa Unity 6.3 LTS com URP. A cena inicial contém uma
 arena de 16 × 8 unidades com duas entradas e uma câmera ortográfica a 60°.
-O [plano de desenvolvimento](PLANO.md) descreve as próximas entregas.
+Windows e Linux já foram testados na mesma partida. Consulte os
+[resultados e testes pendentes](PLANO.md#estado-da-validação) antes de escolher a plataforma.
 
 ## Preparar uma cópia local
 
@@ -130,9 +131,27 @@ Confirme a mensagem `Servidor: Started` e inicie o cliente em outro terminal
 com `-mobaConnect 127.0.0.1`. O mapeamento Docker acima limita a publicação ao
 computador local. Encerre com Ctrl+C e confira o log de desligamento.
 
+## Validar o cliente gráfico Linux
+
+No Windows com o módulo **Linux Build Support (Mono)**, execute
+`./scripts/build.ps1 -Target Linux`. Copie a pasta `game/Builds/Linux/`
+completa para o Linux x86_64. Em uma sessão gráfica, entre na pasta e
+execute os comandos abaixo. Ajuste o endereço se o servidor estiver em
+outra máquina.
+
+```sh
+chmod +x nntmoba.x86_64
+./nntmoba.x86_64 -mobaConnect 127.0.0.1 -mobaPort 7777 -logFile "$PWD/client-linux.log"
+```
+
+Confira a arena na janela e execute o [roteiro de dois jogadores](#conferir-os-dois-jogadores).
+Registre o commit do build, a distribuição (`cat /etc/os-release`),
+a arquitetura (`uname -m`) e o renderizador indicado no log. Após reconectar,
+confira se há um único marcador para cada conexão.
+
 ## Validar Windows com o servidor Linux
 
-1. Gere os dois builds acima a partir do mesmo commit. Registre a saída de
+1. Gere os builds `Windows` e `LinuxServer` a partir do mesmo commit. Registre a saída de
    `git rev-parse HEAD`, `[Environment]::OSVersion.Version` e `docker version`.
 2. Feche os servidores de teste que já estejam usando a porta 7777.
    Inicie o servidor Linux no Docker e aguarde `Servidor: Started`.

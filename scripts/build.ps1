@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('Windows', 'LinuxServer')]
+    [ValidateSet('Windows', 'LinuxServer', 'Linux')]
     [string] $Target,
     [string] $Editor = $env:UNITY_EDITOR
 )
@@ -25,6 +25,7 @@ if ($executable.Name -ne 'Unity.exe' -or ($executable.VersionInfo.ProductVersion
 
 $build = switch ($Target) {
     Windows { @{ Platform = 'Win64'; Method = 'Windows'; Kind = 'Player'; Output = 'Builds/Windows/nntmoba.exe' } }
+    Linux { @{ Platform = 'Linux64'; Method = 'Linux'; Kind = 'Player'; Output = 'Builds/Linux/nntmoba.x86_64' } }
     LinuxServer { @{ Platform = 'Linux64'; Method = 'LinuxServer'; Kind = 'Server'; Output = 'Builds/LinuxServer/nntmoba.x86_64' } }
 }
 $logs = New-Item -ItemType Directory -Path (Join-Path $project 'Logs') -Force
