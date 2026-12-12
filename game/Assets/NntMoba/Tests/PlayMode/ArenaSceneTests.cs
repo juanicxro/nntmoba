@@ -48,11 +48,53 @@ namespace NntMoba.PlayMode.Tests
                 var renderer = solid.GetComponent<MeshRenderer>();
                 Assert.That(renderer.shadowCastingMode, Is.EqualTo(ShadowCastingMode.On));
                 Assert.That(renderer.receiveShadows, Is.True);
+                Assert.That(renderer.bounds.size.y, Is.GreaterThan(.85f * block.Height));
                 Assert.That(renderer.bounds.min.y, Is.EqualTo(0).Within(.001f));
                 if (block.Kind == BlockKind.Wall)
                     Assert.That(renderer.bounds.size.y / body.size.y, Is.InRange(1.3f, 1.7f));
                 if (block.Kind == BlockKind.InnerTower || block.Kind == BlockKind.OuterTower)
                     Assert.That(renderer.bounds.size.y / body.size.y, Is.InRange(3f, 3.5f));
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator DefaultViewFramesBothTowersFromEachLane()
+        {
+            yield return SceneManager.LoadSceneAsync(ScenePath, LoadSceneMode.Additive);
+            var camera = Camera.main;
+            var controller = camera.GetComponent<ArenaCamera>();
+            var player = Object.FindFirstObjectByType<LocalMarker>();
+            player.enabled = false;
+            var solids = Object.FindFirstObjectByType<ArenaFloor>().GetComponentsInChildren<BoxCollider>();
+
+            foreach (var lane in new[] { Arena.UpperLane, Arena.LowerLane })
+            {
+                var towers = solids.Where(s => s.transform.position.x < 0 &&
+                    s.transform.position.z * lane[2].Z > 0 &&
+                    (s.name == nameof(BlockKind.InnerTower) || s.name == nameof(BlockKind.OuterTower))).ToArray();
+                Assert.That(towers.Length, Is.EqualTo(2));
+                float x = towers.Average(t => t.transform.position.x);
+                controller.Follow(null);
+                player.transform.position = new Vector3(x, .35f, lane[2].Z);
+                controller.Follow(player.transform);
+
+                foreach (float aspect in new[] { 4f / 3, 16f / 9, 20f / 9 })
+                {
+                    camera.aspect = aspect;
+                    yield return null;
+                    foreach (var tower in towers)
+                    {
+                        var bounds = tower.GetComponent<MeshRenderer>().bounds;
+                        // The apex is over the shaft. The top corners of the bounding box are empty.
+                        var tip = bounds.center + Vector3.up * bounds.extents.y;
+                        foreach (var point in new[] { bounds.min, tip })
+                        {
+                            var uv = camera.WorldToViewportPoint(point);
+                            Assert.That(uv.x, Is.InRange(0f, 1f));
+                            Assert.That(uv.y, Is.InRange(0f, 1f));
+                        }
+                    }
+                }
             }
         }
 

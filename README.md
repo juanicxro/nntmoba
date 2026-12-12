@@ -41,7 +41,9 @@ Em uma cópia limpa, o último comando não exibe arquivos.
    Verifique se não há erros no Console.
 4. Clique com o botão esquerdo no piso. Saia da base azul, passe pela rota
    superior e clique no centro roxo. O marcador deve contornar as paredes.
-   Um clique em um obstáculo ou fora do mapa deve manter o destino anterior.
+   Se o raio atingir um colisor ou terminar fora do mapa, o destino anterior
+   é mantido. O topo visual de torres e paredes ultrapassa o colisor original.
+   Um clique nessa parte pode selecionar o chão caminhável atrás da estrutura.
 5. Saia do Play Mode, feche o editor e execute `git status --short` na raiz.
    O resultado esperado é uma cópia limpa.
 

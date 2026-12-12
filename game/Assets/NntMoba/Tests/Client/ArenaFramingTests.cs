@@ -49,13 +49,17 @@ namespace NntMoba.Client.Tests
                 Assert.That(side * corner.x, Is.InRange(Arena.SpawnOffset, Arena.HalfWidth - Arena.MarkerRadius));
                 Assert.That(side * corner.y, Is.InRange(Arena.HalfDepth - Arena.LaneWidth, Arena.HalfDepth - Arena.MarkerRadius));
                 var rotation = Quaternion.Euler(pitch, 0, 0);
-                var eye = new Vector3(corner.x, 0, corner.y) - rotation * Vector3.forward * (zoom * Arena.Scale);
                 var projection = Matrix4x4.Perspective(ArenaFraming.Fov, aspect, .3f, 200);
-                var extreme = new Vector3(side * Arena.HalfWidth, 0, side * Arena.HalfDepth);
-                var local = Quaternion.Inverse(rotation) * (extreme - eye);
-                var ndc = projection.MultiplyPoint(new Vector3(local.x, local.y, -local.z));
-                Assert.That(Mathf.Abs(ndc.x), Is.LessThan(1));
-                Assert.That(Mathf.Abs(ndc.y), Is.LessThan(1));
+                // The pivot is at mid-body. Test both ends of the tallest allowed character.
+                foreach (float height in new[] { -2.5f, 2.5f })
+                {
+                    var offset = new Vector3(side * Arena.HalfWidth - corner.x,
+                        height * Arena.MarkerRadius, side * Arena.HalfDepth - corner.y);
+                    var local = Quaternion.Inverse(rotation) * offset + Vector3.forward * (zoom * Arena.Scale);
+                    var ndc = projection.MultiplyPoint(new Vector3(local.x, local.y, -local.z));
+                    Assert.That(Mathf.Abs(ndc.x), Is.LessThan(1));
+                    Assert.That(Mathf.Abs(ndc.y), Is.LessThan(1));
+                }
             }
         }
     }
