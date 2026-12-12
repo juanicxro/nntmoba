@@ -88,6 +88,12 @@ recusado enquanto a arena estiver cheia. Feche o primeiro cliente, espere
 o servidor registrar a saída e abra-o novamente. Apenas o marcador turquesa
 deve desaparecer e voltar. O marcador coral permanece na arena.
 
+Clique em pontos diferentes nos dois clientes. Cada cliente envia apenas X e Z.
+O servidor determina o jogador pela conexão, verifica os limites e avança
+os marcadores a cada tick. Após a parada, compare a última linha
+`[NntMoba] Repouso` nos três logs. Os IDs e as coordenadas devem coincidir
+até a terceira casa decimal. O ID `-1` representa uma vaga vazia.
+
 ## Servidor dedicado Linux
 
 No Windows, feche o editor e execute na raiz com o módulo **Linux Dedicated

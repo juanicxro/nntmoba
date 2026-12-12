@@ -19,19 +19,10 @@ namespace NntMoba.Networking
         private static void Bootstrap()
         {
 #if UNITY_SERVER && !UNITY_EDITOR
-            bool dedicated = true;
+            const bool dedicated = true;
 #else
-            bool dedicated = false;
+            const bool dedicated = false;
 #endif
-            if (SceneManager.GetActiveScene().path != "Assets/Scenes/SampleScene.unity")
-            {
-                if (dedicated)
-                {
-                    Debug.LogError("Servidor iniciado sem a cena da arena.");
-                    Application.Quit(2);
-                }
-                return;
-            }
             ConnectionOptions options;
             try
             {
@@ -46,6 +37,15 @@ namespace NntMoba.Networking
             if (options.Role == SessionRole.Offline)
                 return;
 
+            if (SceneManager.GetActiveScene().path != "Assets/Scenes/SampleScene.unity")
+            {
+                if (options.Role == SessionRole.Server)
+                {
+                    Debug.LogError("Servidor iniciado sem a cena da arena.");
+                    Application.Quit(2);
+                }
+                return;
+            }
             var root = new GameObject("Direct session");
             root.SetActive(false);
             var session = root.AddComponent<DirectSession>();
@@ -62,6 +62,7 @@ namespace NntMoba.Networking
             var server = manager.ServerManager;
             server.SetStartOnHeadless(false);
             InitializeRoster(options.Role);
+            InitializeMovement(options.Role);
             SetStatus($"{options.Role} {options.Address}:{options.Port}");
             if (options.Role == SessionRole.Server)
             {
@@ -136,6 +137,7 @@ namespace NntMoba.Networking
 
         private void OnDestroy()
         {
+            ReleaseMovement();
             ReleaseRoster();
             if (manager != null)
             {
