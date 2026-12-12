@@ -9,27 +9,32 @@ namespace NntMoba.Builds
 {
     public static class Builds
     {
-        public static void LinuxServer()
+        public static void LinuxServer() => Build(BuildTarget.StandaloneLinux64,
+            StandaloneBuildSubtarget.Server, "Builds/LinuxServer/nntmoba.x86_64");
+
+        public static void Windows() => Build(BuildTarget.StandaloneWindows64,
+            StandaloneBuildSubtarget.Player, "Builds/Windows/nntmoba.exe");
+
+        private static void Build(BuildTarget target, StandaloneBuildSubtarget subtarget, string output)
         {
             var scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled)
                 .Select(scene => scene.path).ToArray();
             if (scenes.Length == 0 || scenes[0] != "Assets/Scenes/SampleScene.unity")
                 throw new BuildFailedException("A primeira cena deve ser a arena.");
 
-            const string output = "Builds/LinuxServer/nntmoba.x86_64";
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes = scenes,
-                target = BuildTarget.StandaloneLinux64,
-                subtarget = (int)StandaloneBuildSubtarget.Server,
+                target = target,
+                subtarget = (int)subtarget,
                 locationPathName = output,
                 options = BuildOptions.StrictMode
             });
             if (report.summary.result != BuildResult.Succeeded || !File.Exists(output))
                 throw new BuildFailedException($"Build {report.summary.result}: {report.summary.totalErrors} erro(s).");
 
-            Debug.Log($"NNTMOBA_LINUX_SERVER_OK {Path.GetFullPath(output)}");
+            Debug.Log($"NNTMOBA_BUILD_OK {output}");
         }
     }
 }

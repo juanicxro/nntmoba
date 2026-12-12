@@ -59,8 +59,8 @@ com e sem uma interface sobre o piso.
 
 O projeto usa [FishNet 4.7.5](https://github.com/FirstGearGames/FishNet/tree/feab0ac48b503dda6db6b9bdebf5161f46850825)
 via Git. Deixe o Git no PATH durante a primeira importação no Unity.
-Para um teste local, gere um player Windows com a cena inicial em
-`game/Builds/Windows/nntmoba.exe`. Execute em dois terminais na raiz:
+No Windows, feche o editor e execute `./scripts/build.ps1 -Target Windows`
+na raiz do repositório. Para testar uma conexão local, abra dois terminais:
 
 ```powershell
 # Terminal 1
@@ -101,8 +101,12 @@ Server Build Support** instalado. O script procura a versão fixada usando
 a Unity CLI. Se preferir, passe o caminho de `Unity.exe` em `-Editor`.
 
 ```powershell
-./scripts/build-linux-server.ps1
+./scripts/build.ps1 -Target LinuxServer
 ```
+
+O Unity pode regravar as configurações do player e dos perfis URP durante o build.
+Confira o diff depois de compilar para separar mudanças de configuração do projeto
+de valores que o editor gera para cada plataforma.
 
 Cada execução informa o caminho do log em `game/Logs/`. Copie a pasta
 `game/Builds/LinuxServer/` inteira para Linux x86_64. Dentro dela, execute:
@@ -125,6 +129,30 @@ docker run --rm --init --publish 127.0.0.1:7777:7777/udp `
 Confirme a mensagem `Servidor: Started` e inicie o cliente em outro terminal
 com `-mobaConnect 127.0.0.1`. O mapeamento Docker acima limita a publicação ao
 computador local. Encerre com Ctrl+C e confira o log de desligamento.
+
+## Validar Windows com o servidor Linux
+
+1. Gere os dois builds acima a partir do mesmo commit. Registre a saída de
+   `git rev-parse HEAD`, `[Environment]::OSVersion.Version` e `docker version`.
+2. Feche os servidores de teste que já estejam usando a porta 7777.
+   Inicie o servidor Linux no Docker e aguarde `Servidor: Started`.
+3. Em outro terminal, abra duas janelas em sequência. Aguarde a mensagem
+   `Conectado` da primeira antes de abrir a segunda.
+
+```powershell
+./game/Builds/Windows/nntmoba.exe -screen-fullscreen 0 -screen-width 960 -screen-height 540 -mobaConnect 127.0.0.1 -logFile "$PWD/game/Logs/player1.log"
+./game/Builds/Windows/nntmoba.exe -screen-fullscreen 0 -screen-width 960 -screen-height 540 -mobaConnect 127.0.0.1 -logFile "$PWD/game/Logs/player2.log"
+```
+
+4. Siga [Conferir os dois jogadores](#conferir-os-dois-jogadores). Antes de
+   desconectar um cliente, compare as posições finais com o terminal Linux.
+
+```powershell
+Select-String -Path game/Logs/player*.log -SimpleMatch '[NntMoba] Repouso'
+```
+
+5. Encerre os clientes e depois o servidor. Registre o resultado, incluindo
+   quaisquer erros do Console. Não publique logs completos com dados locais.
 
 ## Versionar alterações do Unity
 
