@@ -1,0 +1,82 @@
+name: Tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test tests/Simulation.Tests --logger "trx;LogFileName=simulation.trx"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: simulation
+          path: tests/Simulation.Tests/TestResults/simulation.trx
+          if-no-files-found: error
+
+  editmode:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check Unity activation
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        run: |
+          if [[ -z "$UNITY_EMAIL" || -z "$UNITY_PASSWORD" || -z "${UNITY_LICENSE:-$UNITY_SERIAL}" ]]; then
+            echo "::error::Configure Unity activation in Actions secrets. See README.md."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Run EditMode tests
+        id: unity
+        uses: game-ci/unity-test-runner@fa6ced25861c16ef56187828c43f76d00df43a23 # v4.3.2
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          projectPath: game
+          testMode: EditMode
+          customImage: unityci/editor:ubuntu-6000.3.30f1-base-4.0.0@sha256:c7462c3c7df63082ee6e1eafe5384bdfef4b34efcb59d2f493e1d752b5757b7d
+          artifactsPath: artifacts
+      - name: Require a passing, nonempty test run
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          report, = Path("artifacts").glob("*-results.xml")
+          run = ET.parse(report).getroot()
+          if run.get("result") != "Passed" or int(run.get("passed", 0)) < 1:
+              raise SystemExit("EditMode did not produce a passing test run")
+          print(f"Passed {run.get('passed')} EditMode tests")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.unity.outcome != 'skipped'
+        with:
+          name: editmode
+          path: artifacts/*-results.xml
+          if-no-files-found: error
