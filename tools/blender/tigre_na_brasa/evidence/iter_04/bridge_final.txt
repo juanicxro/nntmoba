@@ -1,0 +1,9 @@
+Blender code executed successfully. Request: bb_mcp_1797117838944_310f0a.
+Output:
+BB_DIGEST_BEFORE:4d7f45ea6b40ab790a168f4dee84e25f37ada893
+BB_DIGEST_TEST_RESULT:{"ok": true, "skipped": true, "reason": "explicit_diagnostic_only"}
+BB_DIGEST_AFTER:c2e5bb5cdfc3eb9a11ee6d03205a9a58c1ebc21d
+{"before": "Tigre_v0_iter_02", "active": "Tigre na Brasa \u2022 v0", "scene": "Tigre na Brasa \u2022 v0", "model_meshes": 109, "bones": 59, "camera": "Cam_MOBA_56", "sockets": ["Socket_Cigarette", "Socket_ElbowR", "Socket_FootR", "Socket_HandL", "Socket_HandR", "Socket_KneeR"], "tracks": [["Idle_Combat", false], ["Run", true], ["AA1_JabCross", true]]}
+
+BB_DELTA_ALWAYS:ok
+BB_SCENE_CHECKS:{"issue_counts": {"surface_intersection": 20}, "skipped_checks": ["collision_object_limit", "issue_limit"], "details": "result.scene_checks"}

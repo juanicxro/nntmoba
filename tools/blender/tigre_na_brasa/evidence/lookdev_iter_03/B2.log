@@ -1,0 +1,7 @@
+00:02.547  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:07.375  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp84q860oy\quadro.exr'
+00:11.313  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmppf39a9j4\quadro.exr'
+B2 None {'pitch': 56.000003500201366, 'lens_mm': 78.0, 'coverage': 0.14042776823043823, 'location': [2.821157217025757, -20.073577880859375, 30.91777229309082], 'camera': 'Cam_MOBA_56', 'bounds_xy': [[0.43456190824508667, 0.42014384269714355], [0.5536029934883118, 0.5605716109275818]]} [{'factor': 0.49, 'strength': 0.0, 'linear': {'peak': 0.9365234375, 'over_1': 0, 'over_4': 0, 'percentile_99_99': 0.6796875}}, {'factor': 0.5, 'strength': 6.650000095367432, 'linear': {'peak': 2.134765625, 'over_1': 684, 'over_4': 0, 'percentile_99_99': 1.2216796875}}]
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

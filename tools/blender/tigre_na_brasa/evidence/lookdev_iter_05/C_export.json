@@ -1,0 +1,7633 @@
+{
+  "blend_sha256": "68aca86611c2303965dae8323ee44784ad1174890db71b6ef9a263dfcb21866a",
+  "bones": [
+    "Root",
+    "Hips",
+    "Spine",
+    "Spine2",
+    "Chest",
+    "Neck",
+    "Head",
+    "PonyBase",
+    "PonyTip",
+    "Clavicle.L",
+    "UpperArm.L",
+    "Elbow.L",
+    "Forearm.L",
+    "TwistA.L",
+    "TwistB.L",
+    "Hand.L",
+    "Finger0.L",
+    "Tip0.L",
+    "Finger1.L",
+    "Tip1.L",
+    "Finger2.L",
+    "Tip2.L",
+    "Finger3.L",
+    "Tip3.L",
+    "Thumb.L",
+    "ThumbTip.L",
+    "Clavicle.R",
+    "UpperArm.R",
+    "Elbow.R",
+    "Forearm.R",
+    "TwistA.R",
+    "TwistB.R",
+    "Hand.R",
+    "Finger0.R",
+    "Tip0.R",
+    "Finger1.R",
+    "Tip1.R",
+    "Finger2.R",
+    "Tip2.R",
+    "Finger3.R",
+    "Tip3.R",
+    "Thumb.R",
+    "ThumbTip.R",
+    "Hem.L",
+    "Hem.R",
+    "Thigh.L",
+    "Liner.L",
+    "Knee.L",
+    "Shin.L",
+    "Foot.L",
+    "Toe.L",
+    "Shorts.L",
+    "Thigh.R",
+    "Liner.R",
+    "Knee.R",
+    "Shin.R",
+    "Foot.R",
+    "Toe.R",
+    "Shorts.R"
+  ],
+  "fps": 24,
+  "joined_weights": {
+    "max_bone_influences": 3,
+    "max_weight_sum_error": 3.3527612686157227e-08,
+    "min_bone_influences": 1,
+    "vertices": 8198
+  },
+  "nla": {
+    "AA1_JabCross": [
+      1.0,
+      20.0
+    ],
+    "Idle_Combat": [
+      1.0,
+      25.0
+    ],
+    "Run": [
+      1.0,
+      17.0
+    ]
+  },
+  "normals": {
+    "Argola.L": {
+      "closed_signed_volume_m3": 7.385101766349169e-06,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000819563832,
+      "min_normal_length": 0.9999998956922745,
+      "min_triangle_area_m2": 2.1940828446531668e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Argola.R": {
+      "closed_signed_volume_m3": 7.385101766349455e-06,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000001117587027,
+      "min_normal_length": 0.9999999180436101,
+      "min_triangle_area_m2": 2.1940828446531668e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Asa.L": {
+      "closed_signed_volume_m3": 1.7034698298324974e-06,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000745058033,
+      "min_normal_length": 0.9999999385327082,
+      "min_triangle_area_m2": 1.0133269370271591e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Asa.R": {
+      "closed_signed_volume_m3": 1.703469829832383e-06,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000059604643,
+      "min_normal_length": 0.9999999105930288,
+      "min_triangle_area_m2": 1.0133269370271591e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Bandagens.L": {
+      "closed_signed_volume_m3": 0.002883111188530253,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000819563832,
+      "min_normal_length": 0.99999987491423,
+      "min_triangle_area_m2": 8.264762436738238e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Bandagens.R": {
+      "closed_signed_volume_m3": 0.002883111155206994,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000949948982,
+      "min_normal_length": 0.9999999143183195,
+      "min_triangle_area_m2": 8.264762436738238e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Boca": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000761356176,
+      "min_normal_length": 0.9999999339925103,
+      "min_triangle_area_m2": 1.3883833389627398e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Cabedal.L": {
+      "closed_signed_volume_m3": 0.013435797339069317,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000800937383,
+      "min_normal_length": 0.9999999152496422,
+      "min_triangle_area_m2": 0.0001376958389300853,
+      "nonmanifold_over_two": 0
+    },
+    "Cabedal.R": {
+      "closed_signed_volume_m3": 0.013435797343184026,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000791624157,
+      "min_normal_length": 0.9999999138526582,
+      "min_triangle_area_m2": 0.0001376958389300853,
+      "nonmanifold_over_two": 0
+    },
+    "Caixa.L": {
+      "closed_signed_volume_m3": 5.778252950711664e-06,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000628642718,
+      "min_normal_length": 0.9999998919665755,
+      "min_triangle_area_m2": 6.447517080232501e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Caixa.R": {
+      "closed_signed_volume_m3": 5.778252950711603e-06,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000628642718,
+      "min_normal_length": 0.9999999105930288,
+      "min_triangle_area_m2": 6.447517080232501e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Calçao.L": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000001074513363,
+      "min_normal_length": 0.9999999050050928,
+      "min_triangle_area_m2": 5.939963011769578e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Calçao.R": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000996515106,
+      "min_normal_length": 0.9999999105930288,
+      "min_triangle_area_m2": 5.890873580938205e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Capuz": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000093132253,
+      "min_normal_length": 0.9999998975545116,
+      "min_triangle_area_m2": 0.00019267332390882075,
+      "nonmanifold_over_two": 0
+    },
+    "Cavanhaque": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000875443182,
+      "min_normal_length": 0.9999999201972937,
+      "min_triangle_area_m2": 2.2664158677798696e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Cigarro": {
+      "closed_signed_volume_m3": 6.763961379744058e-06,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000726431582,
+      "min_normal_length": 0.9999999050050928,
+      "min_triangle_area_m2": 3.673972742035403e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Cilio.L": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000059604643,
+      "min_normal_length": 0.9999999478459345,
+      "min_triangle_area_m2": 4.7909393288136926e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Cilio.R": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000033527612,
+      "min_normal_length": 0.9999999329447724,
+      "min_triangle_area_m2": 4.7909393288136926e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Clavicula_Regata": {
+      "closed_signed_volume_m3": 0.0444008555830749,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000098720188,
+      "min_normal_length": 0.9999998994171568,
+      "min_triangle_area_m2": 4.543173054116778e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Concha.L": {
+      "closed_signed_volume_m3": 5.642415021477735e-06,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000745058033,
+      "min_normal_length": 0.9999999254941913,
+      "min_triangle_area_m2": 8.376996447623242e-07,
+      "nonmanifold_over_two": 0
+    },
+    "Concha.R": {
+      "closed_signed_volume_m3": 5.642415021477608e-06,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000059604643,
+      "min_normal_length": 0.9999999329447724,
+      "min_triangle_area_m2": 8.376996447623242e-07,
+      "nonmanifold_over_two": 0
+    },
+    "Cos_elastico": {
+      "closed_signed_volume_m3": 0.008603179693080512,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000942964062,
+      "min_normal_length": 0.9999998984858343,
+      "min_triangle_area_m2": 9.804946603253484e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Costeleta.L": {
+      "closed_signed_volume_m3": 2.4654712593781395e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000484287728,
+      "min_normal_length": 0.999999956053215,
+      "min_triangle_area_m2": 8.511678970535286e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Costeleta.R": {
+      "closed_signed_volume_m3": 2.4705397132436482e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000610889384,
+      "min_normal_length": 0.9999999351275598,
+      "min_triangle_area_m2": 8.511678970535286e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Couro-1.L": {
+      "closed_signed_volume_m3": 0.00012744972646246163,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000063329933,
+      "min_normal_length": 0.9999999175779487,
+      "min_triangle_area_m2": 4.650416667573154e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Couro-1.R": {
+      "closed_signed_volume_m3": 0.00012599202211991317,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000772997708,
+      "min_normal_length": 0.9999999366700629,
+      "min_triangle_area_m2": 4.650416667573154e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Couro1.L": {
+      "closed_signed_volume_m3": 0.0001259475821859597,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000894069632,
+      "min_normal_length": 0.9999999045394315,
+      "min_triangle_area_m2": 4.650405389838852e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Couro1.R": {
+      "closed_signed_volume_m3": 0.00012746757411104774,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000949948982,
+      "min_normal_length": 0.9999999478459345,
+      "min_triangle_area_m2": 4.650415212381631e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Cursor.L": {
+      "closed_signed_volume_m3": 3.1987010449102626e-06,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000481959421,
+      "min_normal_length": 0.9999999171148922,
+      "min_triangle_area_m2": 1.5790003089932725e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Cursor.R": {
+      "closed_signed_volume_m3": 3.1907777599390956e-06,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000923464498,
+      "min_normal_length": 0.9999999227002233,
+      "min_triangle_area_m2": 1.5790003089932725e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Dedo0.L": {
+      "closed_signed_volume_m3": 0.00016703523922461234,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000093132253,
+      "min_normal_length": 0.9999999166466261,
+      "min_triangle_area_m2": 1.2806668564735446e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Dedo0.R": {
+      "closed_signed_volume_m3": 0.00016700082894433756,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000087078657,
+      "min_normal_length": 0.9999999254941913,
+      "min_triangle_area_m2": 1.280768628930673e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Dedo1.L": {
+      "closed_signed_volume_m3": 0.0001830705689615154,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000098720188,
+      "min_normal_length": 0.9999999068677382,
+      "min_triangle_area_m2": 8.699676072865259e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Dedo1.R": {
+      "closed_signed_volume_m3": 0.00018303611213730525,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000819563832,
+      "min_normal_length": 0.999999920837578,
+      "min_triangle_area_m2": 8.700530088390224e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Dedo2.L": {
+      "closed_signed_volume_m3": 0.00019118919819581008,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000001001171717,
+      "min_normal_length": 0.9999999222927697,
+      "min_triangle_area_m2": 7.367775197053561e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Dedo2.R": {
+      "closed_signed_volume_m3": 0.00019115464599208753,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000894069632,
+      "min_normal_length": 0.9999999105930288,
+      "min_triangle_area_m2": 7.368575552391121e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Dedo3.L": {
+      "closed_signed_volume_m3": 0.00018527656160708948,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000820727986,
+      "min_normal_length": 0.9999999026767862,
+      "min_triangle_area_m2": 1.0488839507161174e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Dedo3.R": {
+      "closed_signed_volume_m3": 0.000185241800024984,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000065192578,
+      "min_normal_length": 0.9999999143183195,
+      "min_triangle_area_m2": 1.0489044143469073e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Deltoide_Biceps_Ulna.L": {
+      "closed_signed_volume_m3": 0.01156312099603937,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000922009307,
+      "min_normal_length": 0.9999998984858343,
+      "min_triangle_area_m2": 3.0499795684590936e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Deltoide_Biceps_Ulna.R": {
+      "closed_signed_volume_m3": 0.011563121010152902,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000782310932,
+      "min_normal_length": 0.9999998984858343,
+      "min_triangle_area_m2": 3.0499795684590936e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Dread_00": {
+      "closed_signed_volume_m3": 0.0003842531605815583,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000894069632,
+      "min_normal_length": 0.9999999366700629,
+      "min_triangle_area_m2": 2.840398792613996e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Dread_01": {
+      "closed_signed_volume_m3": 0.0004007532152489587,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000828877058,
+      "min_normal_length": 0.9999999012798022,
+      "min_triangle_area_m2": 2.527812284824904e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Dread_02": {
+      "closed_signed_volume_m3": 0.00037176278146919977,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000715954203,
+      "min_normal_length": 0.9999999254941913,
+      "min_triangle_area_m2": 1.6643646176817128e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Dread_03": {
+      "closed_signed_volume_m3": 0.00040923033804592205,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000106170768,
+      "min_normal_length": 0.9999999282881592,
+      "min_triangle_area_m2": 2.7819007755169878e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Dread_04": {
+      "closed_signed_volume_m3": 0.00038664067995235624,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000707805132,
+      "min_normal_length": 0.9999999403953534,
+      "min_triangle_area_m2": 4.726928636955563e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Dread_05": {
+      "closed_signed_volume_m3": 0.00036047800054477377,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000857980884,
+      "min_normal_length": 0.9999999143183195,
+      "min_triangle_area_m2": 3.4658785352803534e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Dread_06": {
+      "closed_signed_volume_m3": 0.00037764743733946943,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000093132253,
+      "min_normal_length": 0.9999999091960449,
+      "min_triangle_area_m2": 3.6447827369556762e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Dread_07": {
+      "closed_signed_volume_m3": 0.0004400015400370962,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000093132253,
+      "min_normal_length": 0.9999999171122874,
+      "min_triangle_area_m2": 2.772946572804358e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Dread_08": {
+      "closed_signed_volume_m3": 0.0003732491772151313,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000745058033,
+      "min_normal_length": 0.9999999452702454,
+      "min_triangle_area_m2": 2.0565150862239534e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Dread_09": {
+      "closed_signed_volume_m3": 0.0005104659868845373,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000781146778,
+      "min_normal_length": 0.9999999180436101,
+      "min_triangle_area_m2": 1.8220908941657399e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Fita_0.L": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000093132253,
+      "min_normal_length": 0.9999999267220092,
+      "min_triangle_area_m2": 0.00013226001465227455,
+      "nonmanifold_over_two": 0
+    },
+    "Fita_0.R": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000059604643,
+      "min_normal_length": 0.9999999217689006,
+      "min_triangle_area_m2": 0.00013226001465227455,
+      "nonmanifold_over_two": 0
+    },
+    "Fita_1.L": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000707805132,
+      "min_normal_length": 0.9999999217689006,
+      "min_triangle_area_m2": 0.0001385137002216652,
+      "nonmanifold_over_two": 0
+    },
+    "Fita_1.R": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000091269608,
+      "min_normal_length": 0.9999999254941913,
+      "min_triangle_area_m2": 0.0001385137002216652,
+      "nonmanifold_over_two": 0
+    },
+    "Fita_2.L": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000866129957,
+      "min_normal_length": 0.9999999124556741,
+      "min_triangle_area_m2": 0.00014475580246653408,
+      "nonmanifold_over_two": 0
+    },
+    "Fita_2.R": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000894069632,
+      "min_normal_length": 0.9999999203719167,
+      "min_triangle_area_m2": 0.00014475580246653408,
+      "nonmanifold_over_two": 0
+    },
+    "Fita_3.L": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000615837032,
+      "min_normal_length": 0.9999999220017314,
+      "min_triangle_area_m2": 0.00014967247261665761,
+      "nonmanifold_over_two": 0
+    },
+    "Fita_3.R": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000001080334129,
+      "min_normal_length": 0.9999999217689006,
+      "min_triangle_area_m2": 0.00014967245806474239,
+      "nonmanifold_over_two": 0
+    },
+    "Franja.L": {
+      "closed_signed_volume_m3": 0.00010922379023884092,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000484287728,
+      "min_normal_length": 0.9999998994171568,
+      "min_triangle_area_m2": 4.126415296923369e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Franja.R": {
+      "closed_signed_volume_m3": 0.00010902654644318432,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000745058033,
+      "min_normal_length": 0.99999992502853,
+      "min_triangle_area_m2": 3.605958409025334e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Helice.L": {
+      "closed_signed_volume_m3": 1.7574412345105133e-06,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000434229142,
+      "min_normal_length": 0.9999999031424476,
+      "min_triangle_area_m2": 3.2294492484652437e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Helice.R": {
+      "closed_signed_volume_m3": 1.8486643490118652e-06,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000800937383,
+      "min_normal_length": 0.9999999254941913,
+      "min_triangle_area_m2": 3.229456979170209e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Iris0.L": {
+      "closed_signed_volume_m3": 3.4583731276934115e-07,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000922009307,
+      "min_normal_length": 0.9999999329447724,
+      "min_triangle_area_m2": 1.0356730939520276e-07,
+      "nonmanifold_over_two": 0
+    },
+    "Iris0.R": {
+      "closed_signed_volume_m3": 3.4583731276938795e-07,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000894069632,
+      "min_normal_length": 0.9999999143183195,
+      "min_triangle_area_m2": 1.0356730939520276e-07,
+      "nonmanifold_over_two": 0
+    },
+    "Iris1.L": {
+      "closed_signed_volume_m3": 1.3248939442039184e-07,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000819563832,
+      "min_normal_length": 0.9999999478459345,
+      "min_triangle_area_m2": 1.2900476065169642e-07,
+      "nonmanifold_over_two": 0
+    },
+    "Iris1.R": {
+      "closed_signed_volume_m3": 1.3248939442030258e-07,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000055879353,
+      "min_normal_length": 0.9999999068677382,
+      "min_triangle_area_m2": 1.2900476065169642e-07,
+      "nonmanifold_over_two": 0
+    },
+    "Iris2.L": {
+      "closed_signed_volume_m3": 1.8278241364806186e-08,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000819563832,
+      "min_normal_length": 0.9999999256903784,
+      "min_triangle_area_m2": 4.791600005660257e-08,
+      "nonmanifold_over_two": 0
+    },
+    "Iris2.R": {
+      "closed_signed_volume_m3": 1.8278241364821538e-08,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000819563832,
+      "min_normal_length": 0.9999999180436101,
+      "min_triangle_area_m2": 4.791600005660257e-08,
+      "nonmanifold_over_two": 0
+    },
+    "Jaqueta": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000001052394454,
+      "min_normal_length": 0.9999998938292208,
+      "min_triangle_area_m2": 7.51496190787293e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Labio": {
+      "closed_signed_volume_m3": 1.0086239037736805e-06,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000886684535,
+      "min_normal_length": 0.9999999292194818,
+      "min_triangle_area_m2": 2.0181806803520885e-07,
+      "nonmanifold_over_two": 0
+    },
+    "Laco0.L": {
+      "closed_signed_volume_m3": 4.443855584050766e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000819563832,
+      "min_normal_length": 0.9999999264255139,
+      "min_triangle_area_m2": 3.4296768717467785e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Laco0.R": {
+      "closed_signed_volume_m3": 4.387930471833327e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000621657799,
+      "min_normal_length": 0.9999999171122874,
+      "min_triangle_area_m2": 3.429682328714989e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Laco1.L": {
+      "closed_signed_volume_m3": 3.9886396638659434e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000086380165,
+      "min_normal_length": 0.9999999254941913,
+      "min_triangle_area_m2": 3.429679782129824e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Laco1.R": {
+      "closed_signed_volume_m3": 3.901292054007027e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000670552232,
+      "min_normal_length": 0.9999999105930288,
+      "min_triangle_area_m2": 3.429673597565852e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Laco2.L": {
+      "closed_signed_volume_m3": 3.672379177858395e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000894069632,
+      "min_normal_length": 0.9999999227002233,
+      "min_triangle_area_m2": 3.429673961363733e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Laco2.R": {
+      "closed_signed_volume_m3": 3.6532944856717926e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000917352694,
+      "min_normal_length": 0.9999999254941913,
+      "min_triangle_area_m2": 3.429681237321347e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Laco3.L": {
+      "closed_signed_volume_m3": 3.214333338832783e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000819563832,
+      "min_normal_length": 0.9999999180436101,
+      "min_triangle_area_m2": 3.4296754165552557e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Laco3.R": {
+      "closed_signed_volume_m3": 3.2266021150499916e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000521540628,
+      "min_normal_length": 0.9999999422579987,
+      "min_triangle_area_m2": 3.429679054534063e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Laco4.L": {
+      "closed_signed_volume_m3": 3.349044419804817e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000001154839926,
+      "min_normal_length": 0.9999999068677382,
+      "min_triangle_area_m2": 3.429673961363733e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Laco4.R": {
+      "closed_signed_volume_m3": 3.39636492797549e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000447034827,
+      "min_normal_length": 0.9999999406281841,
+      "min_triangle_area_m2": 3.429676507948898e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Lapela.L": {
+      "closed_signed_volume_m3": 0.0021217998747516363,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000819563832,
+      "min_normal_length": 0.9999999217689006,
+      "min_triangle_area_m2": 3.55890756509325e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Lapela.R": {
+      "closed_signed_volume_m3": 0.0021217998660503774,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000917352694,
+      "min_normal_length": 0.9999999166466261,
+      "min_triangle_area_m2": 3.55890756509325e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Lingueta.L": {
+      "closed_signed_volume_m3": 0.0006645052613134907,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000579748285,
+      "min_normal_length": 0.9999999155697843,
+      "min_triangle_area_m2": 0.00018110520613845438,
+      "nonmanifold_over_two": 0
+    },
+    "Lingueta.R": {
+      "closed_signed_volume_m3": 0.0006659741009449709,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000707805132,
+      "min_normal_length": 0.9999999220017314,
+      "min_triangle_area_m2": 0.00018110520613845438,
+      "nonmanifold_over_two": 0
+    },
+    "Meia.L": {
+      "closed_signed_volume_m3": 0.0023214231217881377,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000820727986,
+      "min_normal_length": 0.9999999022111249,
+      "min_triangle_area_m2": 0.00011647185601759702,
+      "nonmanifold_over_two": 0
+    },
+    "Meia.R": {
+      "closed_signed_volume_m3": 0.0023214231217881373,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000082334733,
+      "min_normal_length": 0.9999998989514955,
+      "min_triangle_area_m2": 0.00011647185601759702,
+      "nonmanifold_over_two": 0
+    },
+    "Narina.L": {
+      "closed_signed_volume_m3": 7.405672818903447e-08,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000484287728,
+      "min_normal_length": 0.9999999105930538,
+      "min_triangle_area_m2": 3.3910421848304395e-07,
+      "nonmanifold_over_two": 0
+    },
+    "Narina.R": {
+      "closed_signed_volume_m3": 7.405672818900715e-08,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000908039468,
+      "min_normal_length": 0.9999999366700629,
+      "min_triangle_area_m2": 3.3910421848304395e-07,
+      "nonmanifold_over_two": 0
+    },
+    "Nariz": {
+      "closed_signed_volume_m3": 4.614516590543182e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000819563832,
+      "min_normal_length": 0.9999999189749327,
+      "min_triangle_area_m2": 8.112584509945009e-06,
+      "nonmanifold_over_two": 0
+    },
+    "No": {
+      "closed_signed_volume_m3": 0.0007650517583224683,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000745058033,
+      "min_normal_length": 0.9999999143183195,
+      "min_triangle_area_m2": 0.00013197185762692243,
+      "nonmanifold_over_two": 0
+    },
+    "Olho.L": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000745058033,
+      "min_normal_length": 0.999999944120644,
+      "min_triangle_area_m2": 8.621893357485533e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Olho.R": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000067753715,
+      "min_normal_length": 0.9999998765997512,
+      "min_triangle_area_m2": 8.621893357485533e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Orelha.L": {
+      "closed_signed_volume_m3": 5.7942799676759024e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000372529023,
+      "min_normal_length": 0.9999999207211627,
+      "min_triangle_area_m2": 3.2030523016146617e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Orelha.R": {
+      "closed_signed_volume_m3": 5.7942798943608864e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000096857543,
+      "min_normal_length": 0.9999999031424476,
+      "min_triangle_area_m2": 3.2031209684646456e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Palpebra.L": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000707805132,
+      "min_normal_length": 0.9999999590218058,
+      "min_triangle_area_m2": 9.899066753860097e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Palpebra.R": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000707805132,
+      "min_normal_length": 0.9999999478459345,
+      "min_triangle_area_m2": 9.899066753860097e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Perna.L": {
+      "closed_signed_volume_m3": 0.02245841308313977,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000104308123,
+      "min_normal_length": 0.9999999020947096,
+      "min_triangle_area_m2": 0.0001596327347215265,
+      "nonmanifold_over_two": 0
+    },
+    "Perna.R": {
+      "closed_signed_volume_m3": 0.022458413083139762,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000838190282,
+      "min_normal_length": 0.9999999012798022,
+      "min_triangle_area_m2": 0.0001596327347215265,
+      "nonmanifold_over_two": 0
+    },
+    "Piercing": {
+      "closed_signed_volume_m3": 5.900366238689354e-07,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000059604643,
+      "min_normal_length": 0.9999999357387402,
+      "min_triangle_area_m2": 3.0641785997431725e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Polegar.L": {
+      "closed_signed_volume_m3": 0.0002678174294630977,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000093132253,
+      "min_normal_length": 0.9999999292194818,
+      "min_triangle_area_m2": 3.554036084096879e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Polegar.R": {
+      "closed_signed_volume_m3": 0.000292567559490139,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000059604643,
+      "min_normal_length": 0.9999999105930288,
+      "min_triangle_area_m2": 2.4854338334989734e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Raiz": {
+      "closed_signed_volume_m3": 0.004901543345753226,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000755098852,
+      "min_normal_length": 0.9999999068677382,
+      "min_triangle_area_m2": 4.275256651453674e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Rosto": {
+      "closed_signed_volume_m3": 0.005268248020594804,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000104308123,
+      "min_normal_length": 0.9999999019782942,
+      "min_triangle_area_m2": 1.5764954923724872e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Sobrancelha.L": {
+      "closed_signed_volume_m3": 1.8389113007006245e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000447034827,
+      "min_normal_length": 0.9999999217689006,
+      "min_triangle_area_m2": 9.183281690638978e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Sobrancelha.R": {
+      "closed_signed_volume_m3": 1.838911300700612e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000442378214,
+      "min_normal_length": 0.9999999192077634,
+      "min_triangle_area_m2": 1.7322734493063763e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Solado.L": {
+      "closed_signed_volume_m3": 0.009001558427465639,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000899863113,
+      "min_normal_length": 0.9999999073333995,
+      "min_triangle_area_m2": 0.0002108119078911841,
+      "nonmanifold_over_two": 0
+    },
+    "Solado.R": {
+      "closed_signed_volume_m3": 0.009001558383311391,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000901763957,
+      "min_normal_length": 0.9999999017454636,
+      "min_triangle_area_m2": 0.0002108119078911841,
+      "nonmanifold_over_two": 0
+    },
+    "Sorriso": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000819563832,
+      "min_normal_length": 0.9999999031424476,
+      "min_triangle_area_m2": 9.63893580774311e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Tranca0.L": {
+      "closed_signed_volume_m3": 0.000375874531121613,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000493600953,
+      "min_normal_length": 0.9999999096617062,
+      "min_triangle_area_m2": 9.928802683134563e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Tranca1.L": {
+      "closed_signed_volume_m3": 0.0003618369112853629,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.00000008451752,
+      "min_normal_length": 0.9999999292194818,
+      "min_triangle_area_m2": 2.4923903765738942e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Tranca1.R": {
+      "closed_signed_volume_m3": 0.00036213456176330304,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000670552232,
+      "min_normal_length": 0.9999999287538205,
+      "min_triangle_area_m2": 1.938063905981835e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Tranca2.L": {
+      "closed_signed_volume_m3": 0.00022633184807919408,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000797335784,
+      "min_normal_length": 0.9999999143183195,
+      "min_triangle_area_m2": 2.5971343347919174e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Tranca2.R": {
+      "closed_signed_volume_m3": 0.00022720644840818158,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000763684482,
+      "min_normal_length": 0.9999999478459345,
+      "min_triangle_area_m2": 2.35732823057333e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Tranca3.L": {
+      "closed_signed_volume_m3": 0.0001817560040916656,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000100582833,
+      "min_normal_length": 0.9999998991843262,
+      "min_triangle_area_m2": 4.871332293987507e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Tranca3.R": {
+      "closed_signed_volume_m3": 0.00018264519696138521,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000068917868,
+      "min_normal_length": 0.9999999254941913,
+      "min_triangle_area_m2": 5.526553650270216e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Tranca4.L": {
+      "closed_signed_volume_m3": 0.00010361090020229958,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000819563832,
+      "min_normal_length": 0.9999999292194818,
+      "min_triangle_area_m2": 1.1795537830039393e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Tranca4.R": {
+      "closed_signed_volume_m3": 0.0001038954715132632,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000093132253,
+      "min_normal_length": 0.9999999329447724,
+      "min_triangle_area_m2": 9.862390470516402e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Trilho.L": {
+      "closed_signed_volume_m3": 4.657340813792227e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000782310932,
+      "min_normal_length": 0.9999999161809647,
+      "min_triangle_area_m2": 1.3964454410597682e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Trilho.R": {
+      "closed_signed_volume_m3": 4.6481408189254916e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000000549480303,
+      "min_normal_length": 0.9999999161809647,
+      "min_triangle_area_m2": 1.3964454410597682e-05,
+      "nonmanifold_over_two": 0
+    },
+    "Vies": {
+      "closed_signed_volume_m3": 3.491655582380522e-05,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000001136213477,
+      "min_normal_length": 0.9999998898710994,
+      "min_triangle_area_m2": 1.3548206879931968e-05,
+      "nonmanifold_over_two": 0
+    }
+  },
+  "parameters": {
+    "export_all_influences": false,
+    "export_anim_slide_to_zero": true,
+    "export_animation_mode": "NLA_TRACKS",
+    "export_animations": true,
+    "export_apply": false,
+    "export_cameras": false,
+    "export_def_bones": true,
+    "export_force_sampling": true,
+    "export_format": "GLB",
+    "export_frame_range": false,
+    "export_frame_step": 1,
+    "export_image_format": "AUTO",
+    "export_influence_nb": 4,
+    "export_leaf_bone": false,
+    "export_lights": false,
+    "export_materials": "EXPORT",
+    "export_normals": true,
+    "export_optimize_animation_size": false,
+    "export_rest_position_armature": true,
+    "export_skins": true,
+    "export_tangents": true,
+    "export_texcoords": true,
+    "export_yup": true,
+    "use_selection": true
+  },
+  "raw_sha256": "f498ad50e68760ffa50b70d77a769f646af60761751592c0bca5716c14d90a6a",
+  "scene": {
+    "bbox": {
+      "height": 1.9000000953674316,
+      "max": [
+        0.7270371913909912,
+        0.2967012822628021,
+        1.9000000953674316
+      ],
+      "max_z": 1.9000000953674316,
+      "min": [
+        -0.7270370721817017,
+        -0.3078346252441406,
+        1.2477200606042516e-08
+      ],
+      "min_z": 1.2477200606042516e-08,
+      "size": [
+        1.4540742635726929,
+        0.6045359373092651,
+        1.9000000953674316
+      ]
+    },
+    "meshes": {
+      "Argola.L": {
+        "boundaries": 0,
+        "faces": 60,
+        "multi_face": 0,
+        "quads": 60,
+        "triangles": 120,
+        "vertices": 60,
+        "zero_area": 0
+      },
+      "Argola.R": {
+        "boundaries": 0,
+        "faces": 60,
+        "multi_face": 0,
+        "quads": 60,
+        "triangles": 120,
+        "vertices": 60,
+        "zero_area": 0
+      },
+      "Asa.L": {
+        "boundaries": 0,
+        "faces": 23,
+        "multi_face": 0,
+        "quads": 21,
+        "triangles": 52,
+        "vertices": 28,
+        "zero_area": 0
+      },
+      "Asa.R": {
+        "boundaries": 0,
+        "faces": 23,
+        "multi_face": 0,
+        "quads": 21,
+        "triangles": 52,
+        "vertices": 28,
+        "zero_area": 0
+      },
+      "Bandagens.L": {
+        "boundaries": 0,
+        "faces": 146,
+        "multi_face": 0,
+        "quads": 144,
+        "triangles": 308,
+        "vertices": 156,
+        "zero_area": 0
+      },
+      "Bandagens.R": {
+        "boundaries": 0,
+        "faces": 146,
+        "multi_face": 0,
+        "quads": 144,
+        "triangles": 308,
+        "vertices": 156,
+        "zero_area": 0
+      },
+      "Boca": {
+        "boundaries": 8,
+        "faces": 3,
+        "multi_face": 0,
+        "quads": 3,
+        "triangles": 6,
+        "vertices": 8,
+        "zero_area": 0
+      },
+      "Cabedal.L": {
+        "boundaries": 0,
+        "faces": 130,
+        "multi_face": 0,
+        "quads": 128,
+        "triangles": 284,
+        "vertices": 144,
+        "zero_area": 0
+      },
+      "Cabedal.R": {
+        "boundaries": 0,
+        "faces": 130,
+        "multi_face": 0,
+        "quads": 128,
+        "triangles": 284,
+        "vertices": 144,
+        "zero_area": 0
+      },
+      "Caixa.L": {
+        "boundaries": 0,
+        "faces": 20,
+        "multi_face": 0,
+        "quads": 18,
+        "triangles": 44,
+        "vertices": 24,
+        "zero_area": 0
+      },
+      "Caixa.R": {
+        "boundaries": 0,
+        "faces": 20,
+        "multi_face": 0,
+        "quads": 18,
+        "triangles": 44,
+        "vertices": 24,
+        "zero_area": 0
+      },
+      "Calçao.L": {
+        "boundaries": 40,
+        "faces": 200,
+        "multi_face": 0,
+        "quads": 200,
+        "triangles": 400,
+        "vertices": 220,
+        "zero_area": 0
+      },
+      "Calçao.R": {
+        "boundaries": 40,
+        "faces": 200,
+        "multi_face": 0,
+        "quads": 200,
+        "triangles": 400,
+        "vertices": 220,
+        "zero_area": 0
+      },
+      "Capuz": {
+        "boundaries": 48,
+        "faces": 140,
+        "multi_face": 0,
+        "quads": 140,
+        "triangles": 280,
+        "vertices": 165,
+        "zero_area": 0
+      },
+      "Cavanhaque": {
+        "boundaries": 28,
+        "faces": 40,
+        "multi_face": 0,
+        "quads": 40,
+        "triangles": 80,
+        "vertices": 55,
+        "zero_area": 0
+      },
+      "Cigarro": {
+        "boundaries": 0,
+        "faces": 42,
+        "multi_face": 0,
+        "quads": 40,
+        "triangles": 92,
+        "vertices": 48,
+        "zero_area": 0
+      },
+      "Cilio.L": {
+        "boundaries": 10,
+        "faces": 4,
+        "multi_face": 0,
+        "quads": 4,
+        "triangles": 8,
+        "vertices": 10,
+        "zero_area": 0
+      },
+      "Cilio.R": {
+        "boundaries": 10,
+        "faces": 4,
+        "multi_face": 0,
+        "quads": 4,
+        "triangles": 8,
+        "vertices": 10,
+        "zero_area": 0
+      },
+      "Clavicula_Regata": {
+        "boundaries": 0,
+        "faces": 338,
+        "multi_face": 0,
+        "quads": 336,
+        "triangles": 716,
+        "vertices": 360,
+        "zero_area": 0
+      },
+      "Concha.L": {
+        "boundaries": 0,
+        "faces": 26,
+        "multi_face": 0,
+        "quads": 24,
+        "triangles": 60,
+        "vertices": 32,
+        "zero_area": 0
+      },
+      "Concha.R": {
+        "boundaries": 0,
+        "faces": 26,
+        "multi_face": 0,
+        "quads": 24,
+        "triangles": 60,
+        "vertices": 32,
+        "zero_area": 0
+      },
+      "Cos_elastico": {
+        "boundaries": 0,
+        "faces": 226,
+        "multi_face": 0,
+        "quads": 224,
+        "triangles": 508,
+        "vertices": 256,
+        "zero_area": 0
+      },
+      "Costeleta.L": {
+        "boundaries": 0,
+        "faces": 20,
+        "multi_face": 0,
+        "quads": 18,
+        "triangles": 44,
+        "vertices": 24,
+        "zero_area": 0
+      },
+      "Costeleta.R": {
+        "boundaries": 0,
+        "faces": 20,
+        "multi_face": 0,
+        "quads": 18,
+        "triangles": 44,
+        "vertices": 24,
+        "zero_area": 0
+      },
+      "Couro-1.L": {
+        "boundaries": 0,
+        "faces": 17,
+        "multi_face": 0,
+        "quads": 15,
+        "triangles": 36,
+        "vertices": 20,
+        "zero_area": 0
+      },
+      "Couro-1.R": {
+        "boundaries": 0,
+        "faces": 17,
+        "multi_face": 0,
+        "quads": 15,
+        "triangles": 36,
+        "vertices": 20,
+        "zero_area": 0
+      },
+      "Couro1.L": {
+        "boundaries": 0,
+        "faces": 17,
+        "multi_face": 0,
+        "quads": 15,
+        "triangles": 36,
+        "vertices": 20,
+        "zero_area": 0
+      },
+      "Couro1.R": {
+        "boundaries": 0,
+        "faces": 17,
+        "multi_face": 0,
+        "quads": 15,
+        "triangles": 36,
+        "vertices": 20,
+        "zero_area": 0
+      },
+      "Cursor.L": {
+        "boundaries": 0,
+        "faces": 12,
+        "multi_face": 0,
+        "quads": 10,
+        "triangles": 26,
+        "vertices": 15,
+        "zero_area": 0
+      },
+      "Cursor.R": {
+        "boundaries": 0,
+        "faces": 12,
+        "multi_face": 0,
+        "quads": 10,
+        "triangles": 26,
+        "vertices": 15,
+        "zero_area": 0
+      },
+      "Dedo0.L": {
+        "boundaries": 0,
+        "faces": 66,
+        "multi_face": 0,
+        "quads": 64,
+        "triangles": 140,
+        "vertices": 72,
+        "zero_area": 0
+      },
+      "Dedo0.R": {
+        "boundaries": 0,
+        "faces": 66,
+        "multi_face": 0,
+        "quads": 64,
+        "triangles": 140,
+        "vertices": 72,
+        "zero_area": 0
+      },
+      "Dedo1.L": {
+        "boundaries": 0,
+        "faces": 66,
+        "multi_face": 0,
+        "quads": 64,
+        "triangles": 140,
+        "vertices": 72,
+        "zero_area": 0
+      },
+      "Dedo1.R": {
+        "boundaries": 0,
+        "faces": 66,
+        "multi_face": 0,
+        "quads": 64,
+        "triangles": 140,
+        "vertices": 72,
+        "zero_area": 0
+      },
+      "Dedo2.L": {
+        "boundaries": 0,
+        "faces": 66,
+        "multi_face": 0,
+        "quads": 64,
+        "triangles": 140,
+        "vertices": 72,
+        "zero_area": 0
+      },
+      "Dedo2.R": {
+        "boundaries": 0,
+        "faces": 66,
+        "multi_face": 0,
+        "quads": 64,
+        "triangles": 140,
+        "vertices": 72,
+        "zero_area": 0
+      },
+      "Dedo3.L": {
+        "boundaries": 0,
+        "faces": 66,
+        "multi_face": 0,
+        "quads": 64,
+        "triangles": 140,
+        "vertices": 72,
+        "zero_area": 0
+      },
+      "Dedo3.R": {
+        "boundaries": 0,
+        "faces": 66,
+        "multi_face": 0,
+        "quads": 64,
+        "triangles": 140,
+        "vertices": 72,
+        "zero_area": 0
+      },
+      "Deltoide_Biceps_Ulna.L": {
+        "boundaries": 0,
+        "faces": 212,
+        "multi_face": 0,
+        "quads": 210,
+        "triangles": 444,
+        "vertices": 224,
+        "zero_area": 0
+      },
+      "Deltoide_Biceps_Ulna.R": {
+        "boundaries": 0,
+        "faces": 212,
+        "multi_face": 0,
+        "quads": 210,
+        "triangles": 444,
+        "vertices": 224,
+        "zero_area": 0
+      },
+      "Dread_00": {
+        "boundaries": 0,
+        "faces": 50,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 108,
+        "vertices": 56,
+        "zero_area": 0
+      },
+      "Dread_01": {
+        "boundaries": 0,
+        "faces": 50,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 108,
+        "vertices": 56,
+        "zero_area": 0
+      },
+      "Dread_02": {
+        "boundaries": 0,
+        "faces": 50,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 108,
+        "vertices": 56,
+        "zero_area": 0
+      },
+      "Dread_03": {
+        "boundaries": 0,
+        "faces": 50,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 108,
+        "vertices": 56,
+        "zero_area": 0
+      },
+      "Dread_04": {
+        "boundaries": 0,
+        "faces": 50,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 108,
+        "vertices": 56,
+        "zero_area": 0
+      },
+      "Dread_05": {
+        "boundaries": 0,
+        "faces": 50,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 108,
+        "vertices": 56,
+        "zero_area": 0
+      },
+      "Dread_06": {
+        "boundaries": 0,
+        "faces": 50,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 108,
+        "vertices": 56,
+        "zero_area": 0
+      },
+      "Dread_07": {
+        "boundaries": 0,
+        "faces": 50,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 108,
+        "vertices": 56,
+        "zero_area": 0
+      },
+      "Dread_08": {
+        "boundaries": 0,
+        "faces": 50,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 108,
+        "vertices": 56,
+        "zero_area": 0
+      },
+      "Dread_09": {
+        "boundaries": 0,
+        "faces": 50,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 108,
+        "vertices": 56,
+        "zero_area": 0
+      },
+      "Fita_0.L": {
+        "boundaries": 24,
+        "faces": 48,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 96,
+        "vertices": 60,
+        "zero_area": 0
+      },
+      "Fita_0.R": {
+        "boundaries": 24,
+        "faces": 48,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 96,
+        "vertices": 60,
+        "zero_area": 0
+      },
+      "Fita_1.L": {
+        "boundaries": 24,
+        "faces": 48,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 96,
+        "vertices": 60,
+        "zero_area": 0
+      },
+      "Fita_1.R": {
+        "boundaries": 24,
+        "faces": 48,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 96,
+        "vertices": 60,
+        "zero_area": 0
+      },
+      "Fita_2.L": {
+        "boundaries": 24,
+        "faces": 48,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 96,
+        "vertices": 60,
+        "zero_area": 0
+      },
+      "Fita_2.R": {
+        "boundaries": 24,
+        "faces": 48,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 96,
+        "vertices": 60,
+        "zero_area": 0
+      },
+      "Fita_3.L": {
+        "boundaries": 24,
+        "faces": 48,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 96,
+        "vertices": 60,
+        "zero_area": 0
+      },
+      "Fita_3.R": {
+        "boundaries": 24,
+        "faces": 48,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 96,
+        "vertices": 60,
+        "zero_area": 0
+      },
+      "Franja.L": {
+        "boundaries": 0,
+        "faces": 30,
+        "multi_face": 0,
+        "quads": 28,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Franja.R": {
+        "boundaries": 0,
+        "faces": 30,
+        "multi_face": 0,
+        "quads": 28,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Helice.L": {
+        "boundaries": 0,
+        "faces": 22,
+        "multi_face": 0,
+        "quads": 20,
+        "triangles": 46,
+        "vertices": 25,
+        "zero_area": 0
+      },
+      "Helice.R": {
+        "boundaries": 0,
+        "faces": 22,
+        "multi_face": 0,
+        "quads": 20,
+        "triangles": 46,
+        "vertices": 25,
+        "zero_area": 0
+      },
+      "Iris0.L": {
+        "boundaries": 0,
+        "faces": 29,
+        "multi_face": 0,
+        "quads": 27,
+        "triangles": 68,
+        "vertices": 36,
+        "zero_area": 0
+      },
+      "Iris0.R": {
+        "boundaries": 0,
+        "faces": 29,
+        "multi_face": 0,
+        "quads": 27,
+        "triangles": 68,
+        "vertices": 36,
+        "zero_area": 0
+      },
+      "Iris1.L": {
+        "boundaries": 0,
+        "faces": 23,
+        "multi_face": 0,
+        "quads": 21,
+        "triangles": 52,
+        "vertices": 28,
+        "zero_area": 0
+      },
+      "Iris1.R": {
+        "boundaries": 0,
+        "faces": 23,
+        "multi_face": 0,
+        "quads": 21,
+        "triangles": 52,
+        "vertices": 28,
+        "zero_area": 0
+      },
+      "Iris2.L": {
+        "boundaries": 0,
+        "faces": 23,
+        "multi_face": 0,
+        "quads": 21,
+        "triangles": 52,
+        "vertices": 28,
+        "zero_area": 0
+      },
+      "Iris2.R": {
+        "boundaries": 0,
+        "faces": 23,
+        "multi_face": 0,
+        "quads": 21,
+        "triangles": 52,
+        "vertices": 28,
+        "zero_area": 0
+      },
+      "Jaqueta": {
+        "boundaries": 78,
+        "faces": 308,
+        "multi_face": 0,
+        "quads": 308,
+        "triangles": 616,
+        "vertices": 348,
+        "zero_area": 0
+      },
+      "Labio": {
+        "boundaries": 0,
+        "faces": 17,
+        "multi_face": 0,
+        "quads": 15,
+        "triangles": 36,
+        "vertices": 20,
+        "zero_area": 0
+      },
+      "Laco0.L": {
+        "boundaries": 0,
+        "faces": 32,
+        "multi_face": 0,
+        "quads": 30,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Laco0.R": {
+        "boundaries": 0,
+        "faces": 32,
+        "multi_face": 0,
+        "quads": 30,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Laco1.L": {
+        "boundaries": 0,
+        "faces": 32,
+        "multi_face": 0,
+        "quads": 30,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Laco1.R": {
+        "boundaries": 0,
+        "faces": 32,
+        "multi_face": 0,
+        "quads": 30,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Laco2.L": {
+        "boundaries": 0,
+        "faces": 32,
+        "multi_face": 0,
+        "quads": 30,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Laco2.R": {
+        "boundaries": 0,
+        "faces": 32,
+        "multi_face": 0,
+        "quads": 30,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Laco3.L": {
+        "boundaries": 0,
+        "faces": 32,
+        "multi_face": 0,
+        "quads": 30,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Laco3.R": {
+        "boundaries": 0,
+        "faces": 32,
+        "multi_face": 0,
+        "quads": 30,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Laco4.L": {
+        "boundaries": 0,
+        "faces": 32,
+        "multi_face": 0,
+        "quads": 30,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Laco4.R": {
+        "boundaries": 0,
+        "faces": 32,
+        "multi_face": 0,
+        "quads": 30,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Lapela.L": {
+        "boundaries": 0,
+        "faces": 102,
+        "multi_face": 0,
+        "quads": 100,
+        "triangles": 216,
+        "vertices": 110,
+        "zero_area": 0
+      },
+      "Lapela.R": {
+        "boundaries": 0,
+        "faces": 102,
+        "multi_face": 0,
+        "quads": 100,
+        "triangles": 216,
+        "vertices": 110,
+        "zero_area": 0
+      },
+      "Lingueta.L": {
+        "boundaries": 0,
+        "faces": 34,
+        "multi_face": 0,
+        "quads": 32,
+        "triangles": 76,
+        "vertices": 40,
+        "zero_area": 0
+      },
+      "Lingueta.R": {
+        "boundaries": 0,
+        "faces": 34,
+        "multi_face": 0,
+        "quads": 32,
+        "triangles": 76,
+        "vertices": 40,
+        "zero_area": 0
+      },
+      "Meia.L": {
+        "boundaries": 0,
+        "faces": 62,
+        "multi_face": 0,
+        "quads": 60,
+        "triangles": 140,
+        "vertices": 72,
+        "zero_area": 0
+      },
+      "Meia.R": {
+        "boundaries": 0,
+        "faces": 62,
+        "multi_face": 0,
+        "quads": 60,
+        "triangles": 140,
+        "vertices": 72,
+        "zero_area": 0
+      },
+      "Narina.L": {
+        "boundaries": 0,
+        "faces": 14,
+        "multi_face": 0,
+        "quads": 12,
+        "triangles": 32,
+        "vertices": 18,
+        "zero_area": 0
+      },
+      "Narina.R": {
+        "boundaries": 0,
+        "faces": 14,
+        "multi_face": 0,
+        "quads": 12,
+        "triangles": 32,
+        "vertices": 18,
+        "zero_area": 0
+      },
+      "Nariz": {
+        "boundaries": 0,
+        "faces": 52,
+        "multi_face": 0,
+        "quads": 50,
+        "triangles": 116,
+        "vertices": 60,
+        "zero_area": 0
+      },
+      "No": {
+        "boundaries": 0,
+        "faces": 44,
+        "multi_face": 0,
+        "quads": 42,
+        "triangles": 108,
+        "vertices": 56,
+        "zero_area": 0
+      },
+      "Olho.L": {
+        "boundaries": 16,
+        "faces": 16,
+        "multi_face": 0,
+        "quads": 16,
+        "triangles": 32,
+        "vertices": 25,
+        "zero_area": 0
+      },
+      "Olho.R": {
+        "boundaries": 16,
+        "faces": 16,
+        "multi_face": 0,
+        "quads": 16,
+        "triangles": 32,
+        "vertices": 25,
+        "zero_area": 0
+      },
+      "Orelha.L": {
+        "boundaries": 0,
+        "faces": 47,
+        "multi_face": 0,
+        "quads": 45,
+        "triangles": 104,
+        "vertices": 54,
+        "zero_area": 0
+      },
+      "Orelha.R": {
+        "boundaries": 0,
+        "faces": 47,
+        "multi_face": 0,
+        "quads": 45,
+        "triangles": 104,
+        "vertices": 54,
+        "zero_area": 0
+      },
+      "Palpebra.L": {
+        "boundaries": 8,
+        "faces": 3,
+        "multi_face": 0,
+        "quads": 3,
+        "triangles": 6,
+        "vertices": 8,
+        "zero_area": 0
+      },
+      "Palpebra.R": {
+        "boundaries": 8,
+        "faces": 3,
+        "multi_face": 0,
+        "quads": 3,
+        "triangles": 6,
+        "vertices": 8,
+        "zero_area": 0
+      },
+      "Perna.L": {
+        "boundaries": 0,
+        "faces": 198,
+        "multi_face": 0,
+        "quads": 196,
+        "triangles": 416,
+        "vertices": 210,
+        "zero_area": 0
+      },
+      "Perna.R": {
+        "boundaries": 0,
+        "faces": 198,
+        "multi_face": 0,
+        "quads": 196,
+        "triangles": 416,
+        "vertices": 210,
+        "zero_area": 0
+      },
+      "Piercing": {
+        "boundaries": 0,
+        "faces": 14,
+        "multi_face": 0,
+        "quads": 12,
+        "triangles": 32,
+        "vertices": 18,
+        "zero_area": 0
+      },
+      "Polegar.L": {
+        "boundaries": 0,
+        "faces": 50,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 108,
+        "vertices": 56,
+        "zero_area": 0
+      },
+      "Polegar.R": {
+        "boundaries": 0,
+        "faces": 50,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 108,
+        "vertices": 56,
+        "zero_area": 0
+      },
+      "Raiz": {
+        "boundaries": 0,
+        "faces": 102,
+        "multi_face": 0,
+        "quads": 100,
+        "triangles": 236,
+        "vertices": 120,
+        "zero_area": 0
+      },
+      "Rosto": {
+        "boundaries": 0,
+        "faces": 386,
+        "multi_face": 0,
+        "quads": 384,
+        "triangles": 812,
+        "vertices": 408,
+        "zero_area": 0
+      },
+      "Sobrancelha.L": {
+        "boundaries": 0,
+        "faces": 27,
+        "multi_face": 0,
+        "quads": 25,
+        "triangles": 56,
+        "vertices": 30,
+        "zero_area": 0
+      },
+      "Sobrancelha.R": {
+        "boundaries": 0,
+        "faces": 27,
+        "multi_face": 0,
+        "quads": 25,
+        "triangles": 56,
+        "vertices": 30,
+        "zero_area": 0
+      },
+      "Solado.L": {
+        "boundaries": 0,
+        "faces": 98,
+        "multi_face": 0,
+        "quads": 96,
+        "triangles": 220,
+        "vertices": 112,
+        "zero_area": 0
+      },
+      "Solado.R": {
+        "boundaries": 0,
+        "faces": 98,
+        "multi_face": 0,
+        "quads": 96,
+        "triangles": 220,
+        "vertices": 112,
+        "zero_area": 0
+      },
+      "Sorriso": {
+        "boundaries": 18,
+        "faces": 14,
+        "multi_face": 0,
+        "quads": 14,
+        "triangles": 28,
+        "vertices": 24,
+        "zero_area": 0
+      },
+      "Tranca0.L": {
+        "boundaries": 0,
+        "faces": 37,
+        "multi_face": 0,
+        "quads": 35,
+        "triangles": 80,
+        "vertices": 42,
+        "zero_area": 0
+      },
+      "Tranca1.L": {
+        "boundaries": 0,
+        "faces": 37,
+        "multi_face": 0,
+        "quads": 35,
+        "triangles": 80,
+        "vertices": 42,
+        "zero_area": 0
+      },
+      "Tranca1.R": {
+        "boundaries": 0,
+        "faces": 37,
+        "multi_face": 0,
+        "quads": 35,
+        "triangles": 80,
+        "vertices": 42,
+        "zero_area": 0
+      },
+      "Tranca2.L": {
+        "boundaries": 0,
+        "faces": 37,
+        "multi_face": 0,
+        "quads": 35,
+        "triangles": 80,
+        "vertices": 42,
+        "zero_area": 0
+      },
+      "Tranca2.R": {
+        "boundaries": 0,
+        "faces": 37,
+        "multi_face": 0,
+        "quads": 35,
+        "triangles": 80,
+        "vertices": 42,
+        "zero_area": 0
+      },
+      "Tranca3.L": {
+        "boundaries": 0,
+        "faces": 30,
+        "multi_face": 0,
+        "quads": 28,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Tranca3.R": {
+        "boundaries": 0,
+        "faces": 30,
+        "multi_face": 0,
+        "quads": 28,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Tranca4.L": {
+        "boundaries": 0,
+        "faces": 30,
+        "multi_face": 0,
+        "quads": 28,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Tranca4.R": {
+        "boundaries": 0,
+        "faces": 30,
+        "multi_face": 0,
+        "quads": 28,
+        "triangles": 66,
+        "vertices": 35,
+        "zero_area": 0
+      },
+      "Trilho.L": {
+        "boundaries": 0,
+        "faces": 50,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 104,
+        "vertices": 54,
+        "zero_area": 0
+      },
+      "Trilho.R": {
+        "boundaries": 0,
+        "faces": 50,
+        "multi_face": 0,
+        "quads": 48,
+        "triangles": 104,
+        "vertices": 54,
+        "zero_area": 0
+      },
+      "Vies": {
+        "boundaries": 0,
+        "faces": 98,
+        "multi_face": 0,
+        "quads": 98,
+        "triangles": 196,
+        "vertices": 100,
+        "zero_area": 0
+      }
+    },
+    "totals": {
+      "boundaries": 520,
+      "faces": 7291,
+      "multi_face": 0,
+      "quads": 7099,
+      "triangles": 15466,
+      "vertices": 8198,
+      "zero_area": 0
+    }
+  },
+  "sha256_script": "423c0050352a96a2d8242b4df677ec07388cd84f686e0b5814ea8d7da41f1b3f",
+  "shader": {
+    "color": [
+      "Standard",
+      "None",
+      0.0
+    ],
+    "engine": "CYCLES",
+    "levels": {
+      "0.0": 0.0,
+      "0.01": 0.0,
+      "0.49": 0.0,
+      "0.5": 6.650000095367432,
+      "1.0": 6.650000095367432
+    },
+    "materials": {
+      "Tigre_Lombra": {
+        "Base Color": [
+          "Albedo"
+        ],
+        "Emission Color": [
+          "Brasa_HDR"
+        ],
+        "Metallic": [
+          "Metallic"
+        ],
+        "Normal": [
+          "Normal Map"
+        ],
+        "Roughness": [
+          "Roughness"
+        ]
+      },
+      "Tigre_Ouro": {
+        "Base Color": [
+          "Albedo"
+        ],
+        "Metallic": [
+          "Metallic"
+        ],
+        "Normal": [
+          "Normal Map"
+        ],
+        "Roughness": [
+          "Roughness"
+        ]
+      },
+      "Tigre_Pele": {
+        "Base Color": [
+          "Albedo"
+        ],
+        "Metallic": [
+          "Metallic"
+        ],
+        "Normal": [
+          "Normal Map"
+        ],
+        "Roughness": [
+          "Roughness"
+        ]
+      },
+      "Tigre_Tecido": {
+        "Base Color": [
+          "Albedo"
+        ],
+        "Metallic": [
+          "Metallic"
+        ],
+        "Normal": [
+          "Normal Map"
+        ],
+        "Roughness": [
+          "Roughness"
+        ]
+      }
+    },
+    "params": {
+      "Quality": "High",
+      "Saturation": 1.0,
+      "Size": 0.28999999165534973,
+      "Smoothness": 0.10000000149011612,
+      "Strength": 0.7200000286102295,
+      "Threshold": 0.699999988079071,
+      "Type": "Fog Glow"
+    },
+    "ramp": [
+      [
+        0.0,
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        0.15000000596046448,
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        0.25,
+        [
+          1.0,
+          0.04373503103852272,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        0.44999998807907104,
+        [
+          1.0,
+          0.04373503103852272,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        0.6000000238418579,
+        [
+          1.0,
+          0.34191441535949707,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        0.800000011920929,
+        [
+          1.0,
+          0.34191441535949707,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        0.8999999761581421,
+        [
+          1.0,
+          0.9046611785888672,
+          0.4793201684951782,
+          1.0
+        ]
+      ],
+      [
+        1.0,
+        [
+          1.0,
+          0.9046611785888672,
+          0.4793201684951782,
+          1.0
+        ]
+      ]
+    ],
+    "textures": {
+      "T_Tigre_Albedo.png": {
+        "packed": "b20be399269728002dcd5dc723a31a5aa051d019a86c71c147d73ed1d05d2272",
+        "size": [
+          2048,
+          2048
+        ],
+        "space": "sRGB"
+      },
+      "T_Tigre_EmissiveMask.png": {
+        "packed": "cb77434458c9f23c6e7066f6a7aa9fec0fbe97e8a64e2b85b8a5fe3b128839e2",
+        "size": [
+          2048,
+          2048
+        ],
+        "space": "Non-Color"
+      },
+      "T_Tigre_Metallic.png": {
+        "packed": "e52e0e467a35cb847894a2288091907624e9473ae05cd5d9c490991f027c894b",
+        "size": [
+          2048,
+          2048
+        ],
+        "space": "Non-Color"
+      },
+      "T_Tigre_Normal.png": {
+        "packed": "ad9bd7183f8655a7f5e53cd7439053cf2ef1d298e3bb383ab79f75f36e539fcf",
+        "size": [
+          2048,
+          2048
+        ],
+        "space": "Non-Color"
+      },
+      "T_Tigre_Roughness.png": {
+        "packed": "6b2a2e6a39d16466eb412452ef7940fb9e46a935d869a4f1d757d9f90b1e1b6b",
+        "size": [
+          2048,
+          2048
+        ],
+        "space": "Non-Color"
+      }
+    },
+    "version": [
+      5,
+      3,
+      1
+    ]
+  },
+  "sockets": {
+    "Socket_Cigarette": "Head",
+    "Socket_ElbowR": "Forearm.R",
+    "Socket_FootR": "Foot.R",
+    "Socket_HandL": "Hand.L",
+    "Socket_HandR": "Hand.R",
+    "Socket_KneeR": "Shin.R"
+  },
+  "source": "d828ee9a11cf9f80481c716f29bad51326de30e324dbac4f227b8d1fbbe2808c",
+  "transform_delta_m": 1.341104507446289e-07,
+  "transforms": {
+    "Argola.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Argola.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Asa.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Asa.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Bandagens.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Bandagens.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Boca": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Cabedal.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Cabedal.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Caixa.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Caixa.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Calçao.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Calçao.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Capuz": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Cavanhaque": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Cigarro": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Cilio.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Cilio.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Clavicula_Regata": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Concha.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Concha.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Cos_elastico": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Costeleta.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Costeleta.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Couro-1.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Couro-1.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Couro1.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Couro1.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Cursor.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Cursor.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dedo0.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dedo0.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dedo1.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dedo1.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dedo2.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dedo2.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dedo3.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dedo3.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Deltoide_Biceps_Ulna.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Deltoide_Biceps_Ulna.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dread_00": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dread_01": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dread_02": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dread_03": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dread_04": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dread_05": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dread_06": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dread_07": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dread_08": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Dread_09": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Fita_0.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Fita_0.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Fita_1.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Fita_1.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Fita_2.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Fita_2.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Fita_3.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Fita_3.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Franja.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Franja.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Helice.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Helice.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Iris0.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Iris0.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Iris1.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Iris1.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Iris2.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Iris2.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Jaqueta": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Labio": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Laco0.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Laco0.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Laco1.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Laco1.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Laco2.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Laco2.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Laco3.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Laco3.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Laco4.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Laco4.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Lapela.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Lapela.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Lingueta.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Lingueta.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Meia.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Meia.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Narina.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Narina.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Nariz": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "No": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Olho.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Olho.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Orelha.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Orelha.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Palpebra.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Palpebra.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Perna.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Perna.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Piercing": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Polegar.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Polegar.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Raiz": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Rosto": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Sobrancelha.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Sobrancelha.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Solado.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Solado.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Sorriso": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Tigre_Rig": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Tranca0.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Tranca1.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Tranca1.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Tranca2.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Tranca2.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Tranca3.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Tranca3.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Tranca4.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Tranca4.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Trilho.L": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Trilho.R": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Vies": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "triangulation": {
+    "Cigarro": {
+      "bad_uv": 0,
+      "max_corner_normal_error": 0.00046639112406410277,
+      "max_dot_abs": 8.940696716308594e-08,
+      "max_tangent_length": 1.0,
+      "min_tangent_length": 0.9999998807907104,
+      "triangles": 92
+    },
+    "Tigre_Body": {
+      "bad_uv": 0,
+      "max_corner_normal_error": 0.007824740372598171,
+      "max_dot_abs": 8.344650268554688e-07,
+      "max_tangent_length": 1.0000001192092896,
+      "min_tangent_length": 0.9999998211860657,
+      "triangles": 15374
+    }
+  },
+  "weights": {
+    "max_bone_influences": 3,
+    "max_weight_sum_error": 3.3527612686157227e-08,
+    "min_bone_influences": 1,
+    "vertices": 8198
+  }
+}

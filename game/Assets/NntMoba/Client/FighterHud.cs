@@ -22,6 +22,7 @@ namespace NntMoba.Client
 
         private readonly FighterState fighter;
         private readonly Camera camera;
+        private readonly FighterView presentation;
         private readonly FighterGlyphs glyphs = new FighterGlyphs();
         private readonly List<Number> numbers = new List<Number>(16);
         private readonly Rect[] bodies;
@@ -71,14 +72,15 @@ namespace NntMoba.Client
         private Rect MenuButton => new Rect(GuideRect.x+112, GuideRect.y, 151, 30);
         private Rect AimBanner => new Rect(Footer.x+56, Footer.y-32, Width-112, 29);
 
-        public FighterHud(FighterState state, Camera view)
+        public FighterHud(FighterState state, Camera view, FighterView presentation)
         {
             camera = view;
             fighter = state;
             bodies = new Rect[state.Targets.Count + 1];
             dummyTitles = new string[state.Targets.Count];
             for (int i = 0; i < dummyTitles.Length; i++) dummyTitles[i] = (i + 1).ToString("00");
-            state.Impact += Impact;
+            this.presentation = presentation;
+            presentation.ImpactShown += Impact;
         }
 
         private Vector2 ToHud(Vector2 pixel) => new Vector2(pixel.x, Screen.height - pixel.y) / Scale;
@@ -104,7 +106,7 @@ namespace NntMoba.Client
                 Size = 23, Side = (++sequence % 2 == 0 ? -1 : 1),
                 Color = self ? new Color32(255, 142, 119, 255) : Snow
             };
-            if (!self && ScreenPoint(target.Position, 0, out var enemy) &&
+            if (!self && ScreenPoint(presentation.DisplayPosition(target), 0, out var enemy) &&
                 ScreenPoint(fighter.Position, 0, out var player) && Mathf.Abs(enemy.x - player.x) > 40)
                 n.Side = Mathf.Sign(enemy.x - player.x);
             if (numbers.Count > 0 && numbers[numbers.Count - 1].Target == target && numbers[numbers.Count - 1].Age == 0)
@@ -284,7 +286,7 @@ namespace NntMoba.Client
             occupied.Clear();
             for (int i = 0; i < bodies.Length; i++)
             {
-                var p = i == 0 ? fighter.Position : fighter.Targets[i-1].Position;
+                var p = i == 0 ? fighter.Position : presentation.DisplayPosition(fighter.Targets[i-1]);
                 float height = i == 0 ? ArenaGreybox.PlayerHeight : FighterView.DummyHeight;
                 if (i == 0 && fighter.Dashing) height += 1.5f * Arena.Scale;
                 bodies[i] = default;
@@ -350,7 +352,7 @@ namespace NntMoba.Client
                 Shadow(x+25, y+2, width-29, 16, Mathf.CeilToInt(target.Health).ToString(), 11, Snow);
                 string tag = target.Clinched ? "CLINCH" :
                     target.Health <= 0 ? target.RecoveryLocked ? "F6  •  PAUSA" : $"VOLTA  {Seconds(target.Recovery)}" :
-                    target.StunRemaining > 0 ? "STUN" : target.MiniRemaining > 0 ? "MINI-STUN" :
+                    presentation.ShowStun(target) ? "STUN" : target.MiniRemaining > 0 ? "MINI-STUN" :
                     target.Slow > 0 ? $"SLOW  {Mathf.CeilToInt(target.Slow * 100)}%" :
                     shooter ? "F6  •  ATIVO" : null;
                 if (tag != null)
@@ -386,7 +388,7 @@ namespace NntMoba.Client
             for (int i = 0; i < numbers.Count; i++)
             {
                 var n = numbers[i];
-                if (!ScreenPoint(n.Target?.Position ?? n.Point, ArenaGreybox.PlayerHeight, out var p)) continue;
+                if (!ScreenPoint(n.Target == null ? n.Point : presentation.DisplayPosition(n.Target), ArenaGreybox.PlayerHeight, out var p)) continue;
                 var color = n.Color;
                 color.a = Mathf.Clamp01((.92f - n.Age) * 5);
                 float y = p.y + 32 - 88 * n.Age;
@@ -455,7 +457,7 @@ namespace NntMoba.Client
 
         public void Dispose()
         {
-            fighter.Impact -= Impact;
+            presentation.ImpactShown -= Impact;
             glyphs.Dispose();
         }
     }

@@ -1,0 +1,17 @@
+{
+  "fps": 24,
+  "frames": 180,
+  "glb_sha256": "375fa870a2f61f1f8babdb3cc1418e0d958df4b180683f7a3c937571ae018264",
+  "order": [
+    "Idle_Combat ×2",
+    "Run ×3",
+    "AA1_JabCross ×2",
+    "AA1_JabCross 0.5×",
+    "6 quadros finais"
+  ],
+  "src_counts": {
+    "AA1_JabCross": 20,
+    "Idle_Combat": 25,
+    "Run": 17
+  }
+}

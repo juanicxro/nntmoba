@@ -1,0 +1,194 @@
+21:22:06 | INFO: Data are loaded, start creating Blender stuff
+21:22:06 | INFO: Blender create Mesh node Cigarro
+21:22:06 | INFO: Blender create Mesh node Tigre_Body
+21:22:06 | INFO: glTF import finished in 0.14s
+00:02.563  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:07.438  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpbrucekgd\quadro.exr'
+00:11.016  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp_ndfwqoa\quadro.exr'
+PAR Idle_Combat 0
+00:14.672  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpv35kfk4v\quadro.exr'
+00:18.219  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpp6ejvaks\quadro.exr'
+PAR Idle_Combat 1
+00:21.703  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpkdz5wj6w\quadro.exr'
+00:25.047  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp5l3by3jg\quadro.exr'
+PAR Idle_Combat 2
+00:28.532  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp8n0lue4i\quadro.exr'
+00:31.953  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpob5igvy2\quadro.exr'
+PAR Idle_Combat 3
+00:35.391  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp2tbncl7u\quadro.exr'
+00:38.797  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpgo7vv7kx\quadro.exr'
+PAR Idle_Combat 4
+00:42.235  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpo0wlo849\quadro.exr'
+00:45.578  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmprhfs5j4p\quadro.exr'
+PAR Idle_Combat 5
+00:49.110  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpuql2l_5c\quadro.exr'
+00:52.516  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpwx6fo84m\quadro.exr'
+PAR Idle_Combat 6
+00:56.032  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpjqj2ct24\quadro.exr'
+00:59.422  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpf1ysz6ff\quadro.exr'
+PAR Idle_Combat 7
+01:02.860  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpopukyxhs\quadro.exr'
+01:06.360  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpv_l1ucvt\quadro.exr'
+PAR Idle_Combat 8
+01:09.766  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpaff74bi5\quadro.exr'
+01:13.125  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp2ysq8u9k\quadro.exr'
+PAR Idle_Combat 9
+01:16.625  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpt2ol8bwp\quadro.exr'
+01:20.157  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmphj0ssgi0\quadro.exr'
+PAR Idle_Combat 10
+01:23.563  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp08t7iul0\quadro.exr'
+01:27.313  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpmx4hkh2u\quadro.exr'
+PAR Idle_Combat 11
+01:30.782  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp56tgj3in\quadro.exr'
+01:34.157  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp95livgqx\quadro.exr'
+PAR Idle_Combat 12
+01:37.657  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp890hswja\quadro.exr'
+01:41.016  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpjd6tfl2t\quadro.exr'
+PAR Idle_Combat 13
+01:44.469  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp0525ew9k\quadro.exr'
+01:47.828  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpnl9nc30w\quadro.exr'
+PAR Idle_Combat 14
+01:51.266  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpffjob8yd\quadro.exr'
+01:54.750  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpomhrgotd\quadro.exr'
+PAR Idle_Combat 15
+01:58.297  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpma8ap2zo\quadro.exr'
+02:01.735  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpzlitmkcr\quadro.exr'
+PAR Idle_Combat 16
+02:05.235  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp_qrna9rd\quadro.exr'
+02:08.813  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpo9onwlfc\quadro.exr'
+PAR Idle_Combat 17
+02:12.250  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpj3ffxl7y\quadro.exr'
+02:15.641  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpii8qoph4\quadro.exr'
+PAR Idle_Combat 18
+02:19.078  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpjnhc1dav\quadro.exr'
+02:22.516  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpa69osswc\quadro.exr'
+PAR Idle_Combat 19
+02:26.047  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp1dsakqto\quadro.exr'
+02:29.500  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpbe5tkfvs\quadro.exr'
+PAR Idle_Combat 20
+02:33.047  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp_ce05aqe\quadro.exr'
+02:36.625  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpov13dmu2\quadro.exr'
+PAR Idle_Combat 21
+02:40.188  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpda8x5_es\quadro.exr'
+02:43.688  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp6nin_5nv\quadro.exr'
+PAR Idle_Combat 22
+02:47.266  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpz0br5970\quadro.exr'
+02:50.828  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp28mc73tg\quadro.exr'
+PAR Idle_Combat 23
+02:54.657  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpg9p3gjm7\quadro.exr'
+02:58.250  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmph_aott3d\quadro.exr'
+PAR Idle_Combat 24
+03:02.219  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpnzu8j2mj\quadro.exr'
+03:05.719  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpikq6nix6\quadro.exr'
+PAR Run 0
+03:09.313  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmphvz8s56x\quadro.exr'
+03:12.797  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpft80tmq_\quadro.exr'
+PAR Run 1
+03:16.344  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpp9ooqaqx\quadro.exr'
+03:19.735  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpt22c6y8m\quadro.exr'
+PAR Run 2
+03:23.203  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpjaf9e1cu\quadro.exr'
+03:26.610  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpr61l9u1d\quadro.exr'
+PAR Run 3
+03:30.047  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpfifxnl_4\quadro.exr'
+03:33.422  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp7mxxmmnd\quadro.exr'
+PAR Run 4
+03:36.844  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp33adxfxb\quadro.exr'
+03:40.250  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp4uhqr4eh\quadro.exr'
+PAR Run 5
+03:43.703  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpan3jnqqa\quadro.exr'
+03:47.110  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpdltk5s_t\quadro.exr'
+PAR Run 6
+03:50.547  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpq10b887p\quadro.exr'
+03:54.016  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpqs1tjr9t\quadro.exr'
+PAR Run 7
+03:57.422  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpd8gysc_e\quadro.exr'
+04:00.813  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp3iw_o30z\quadro.exr'
+PAR Run 8
+04:04.282  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpftg_prli\quadro.exr'
+04:07.703  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpr0egkt9s\quadro.exr'
+PAR Run 9
+04:11.360  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpasy8kclh\quadro.exr'
+04:14.782  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpyi_4kjha\quadro.exr'
+PAR Run 10
+04:18.485  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp6pb_c2mg\quadro.exr'
+04:21.891  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpigjep78s\quadro.exr'
+PAR Run 11
+04:25.360  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpsookegsm\quadro.exr'
+04:28.766  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpttwdyreo\quadro.exr'
+PAR Run 12
+04:32.313  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpmz48h4mb\quadro.exr'
+04:35.797  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp1vh7if_j\quadro.exr'
+PAR Run 13
+04:39.250  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpkftwf0uw\quadro.exr'
+04:42.610  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpmq9o68gq\quadro.exr'
+PAR Run 14
+04:46.063  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpvuajw2vv\quadro.exr'
+04:49.563  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpg2jo1r1q\quadro.exr'
+PAR Run 15
+04:53.125  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp93rn4xnv\quadro.exr'
+04:56.563  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp49_nen2t\quadro.exr'
+PAR Run 16
+05:00.594  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp907tjeql\quadro.exr'
+05:04.235  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpxd4sql9d\quadro.exr'
+PAR AA1_JabCross 0
+05:07.969  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp1u25svmp\quadro.exr'
+05:11.563  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp_psa6_nf\quadro.exr'
+PAR AA1_JabCross 1
+05:15.078  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp4hj44wmy\quadro.exr'
+05:18.594  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp7vza8eob\quadro.exr'
+PAR AA1_JabCross 2
+05:22.016  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpohf32b2y\quadro.exr'
+05:25.422  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp5vmx5dcj\quadro.exr'
+PAR AA1_JabCross 3
+05:28.907  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp0acl_0zh\quadro.exr'
+05:32.266  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpktyzrohg\quadro.exr'
+PAR AA1_JabCross 4
+05:35.735  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpfmwosqcv\quadro.exr'
+05:39.094  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpab7pomt9\quadro.exr'
+PAR AA1_JabCross 5
+05:42.532  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp35fno7s3\quadro.exr'
+05:45.953  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpjtd62ce6\quadro.exr'
+PAR AA1_JabCross 6
+05:49.578  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpmbj3u43w\quadro.exr'
+05:52.985  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpmpf1idj6\quadro.exr'
+PAR AA1_JabCross 7
+05:56.516  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpnj979kbs\quadro.exr'
+06:00.016  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpkhyvdrul\quadro.exr'
+PAR AA1_JabCross 8
+06:03.641  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpnqolsbw2\quadro.exr'
+06:07.313  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpwc448maq\quadro.exr'
+PAR AA1_JabCross 9
+06:11.328  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpa09s5w17\quadro.exr'
+06:16.516  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpts71r3cn\quadro.exr'
+PAR AA1_JabCross 10
+06:21.813  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpthtozkr7\quadro.exr'
+06:26.719  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpz_376hpp\quadro.exr'
+PAR AA1_JabCross 11
+06:31.891  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpx8qocx8v\quadro.exr'
+06:35.547  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpbs60feo4\quadro.exr'
+PAR AA1_JabCross 12
+06:39.016  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpnkg_75nd\quadro.exr'
+06:42.485  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpwguxqowh\quadro.exr'
+PAR AA1_JabCross 13
+06:46.016  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpmnjegrly\quadro.exr'
+06:49.469  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp09ekpeoz\quadro.exr'
+PAR AA1_JabCross 14
+06:53.110  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp9spq8z69\quadro.exr'
+06:56.625  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpkw38w792\quadro.exr'
+PAR AA1_JabCross 15
+07:00.141  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp7ejbf39g\quadro.exr'
+07:03.594  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp86irgvso\quadro.exr'
+PAR AA1_JabCross 16
+07:07.219  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp70srospz\quadro.exr'
+07:10.610  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpae1ftws5\quadro.exr'
+PAR AA1_JabCross 17
+07:14.047  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpda2cyq9z\quadro.exr'
+07:17.438  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpdr454ufw\quadro.exr'
+PAR AA1_JabCross 18
+07:20.875  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp_n30594s\quadro.exr'
+07:24.282  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpxtfal4as\quadro.exr'
+PAR AA1_JabCross 19
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

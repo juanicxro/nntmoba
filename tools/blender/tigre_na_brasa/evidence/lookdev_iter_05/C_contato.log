@@ -1,0 +1,8 @@
+00:00.625  blend            | Read blend: "C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\tigre_na_brasa.blend"
+22:08:16 | INFO: Data are loaded, start creating Blender stuff
+22:08:16 | INFO: Blender create Mesh node Cigarro
+22:08:16 | INFO: Blender create Mesh node Tigre_Body
+22:08:16 | INFO: glTF import finished in 0.13s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

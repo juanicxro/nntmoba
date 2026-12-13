@@ -1,0 +1,15 @@
+00:02.406  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:08.734  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpimm76o0w\quadro.exr'
+00:13.750  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpj0eqa13w\quadro.exr'
+C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\look_B.py:59: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  g=s.compositing_node_group.nodes['Lombra • Fog Glow']
+C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\look_B.py:61: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  for z in list(g.outputs['Glare'].links):s.compositing_node_group.links.remove(z)
+00:19.156  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp8jpr0d62\quadro.exr'
+C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\look_B.py:65: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  for z in con:s.compositing_node_group.links.new(g.outputs['Glare'],z)
+00:23.625  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpsg15t1te\quadro.exr'
+B1 {'active_px': 86188, 'peak_added': 0.6435546875, 'outside_hdr_px': 66703} {'pitch': 9.999994851305313, 'lens_mm': 78.0, 'coverage': 0.9346923828125, 'location': [0.9395509362220764, -4.868570327758789, 1.7632408142089844], 'camera': 'Cam_Hero', 'bounds_xy': [[0.09763196110725403, 0.026808736845850945], [0.825160801410675, 0.9615011215209961]]} [{'factor': 0.49, 'strength': 0.0, 'linear': {'peak': 1.041015625, 'over_1': 283, 'over_4': 0, 'percentile_99_99': 0.98974609375}}, {'factor': 0.5, 'strength': 6.650000095367432, 'linear': {'peak': 2.08203125, 'over_1': 22952, 'over_4': 0, 'percentile_99_99': 1.9296875}}]
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

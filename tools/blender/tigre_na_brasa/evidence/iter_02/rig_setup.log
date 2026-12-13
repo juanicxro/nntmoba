@@ -1,0 +1,25 @@
+00:02.921  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Traceback (most recent call last):
+  File "C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\provas.py", line 113, in <module>
+    if __name__=='__main__':gate3(*sys.argv[-3:])
+                            ~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\provas.py", line 70, in gate3
+    scene,rig=setup(geom,atlas)
+              ~~~~~^^^^^^^^^^^^
+  File "C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\rig.py", line 373, in setup
+    rig=Rig(scene)
+  File "C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\rig.py", line 75, in __init__
+    limb('Hem','Spine',(88,-42,333),(104,-55,404))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\rig.py", line 60, in limb
+    bone(key+t,par if par in ('Hips','Chest') else par+t,(head[0]*s,*head[1:]),(tail[0]*s,*tail[1:]))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\rig.py", line 45, in bone
+    if par:e.parent=data.edit_bones[par]
+                    ~~~~~~~~~~~~~~~^^^^^
+KeyError: 'bpy_prop_collection[key]: key "Spine.L" not found'
+
+Error: script failed, file: 'provas.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

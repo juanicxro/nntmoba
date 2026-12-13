@@ -1,0 +1,37 @@
+{
+  "assets/characters/tigre_na_brasa/T_Tigre_Albedo.png": {
+    "backup": "tools/blender/tigre_na_brasa/evidence/lookdev_iter_04/T_Tigre_Albedo.png",
+    "final": "b20be399269728002dcd5dc723a31a5aa051d019a86c71c147d73ed1d05d2272",
+    "previous": "684fb0c95a317fe29b7e0d07abb67f893107facb684a1cb22bb6fedb3116cc9b"
+  },
+  "assets/characters/tigre_na_brasa/T_Tigre_EmissiveMask.png": {
+    "backup": "tools/blender/tigre_na_brasa/evidence/lookdev_iter_04/T_Tigre_EmissiveMask.png",
+    "final": "cb77434458c9f23c6e7066f6a7aa9fec0fbe97e8a64e2b85b8a5fe3b128839e2",
+    "previous": "cb77434458c9f23c6e7066f6a7aa9fec0fbe97e8a64e2b85b8a5fe3b128839e2"
+  },
+  "assets/characters/tigre_na_brasa/T_Tigre_Metallic.png": {
+    "backup": "tools/blender/tigre_na_brasa/evidence/lookdev_iter_04/T_Tigre_Metallic.png",
+    "final": "e52e0e467a35cb847894a2288091907624e9473ae05cd5d9c490991f027c894b",
+    "previous": "9dac8ece45858cedd48f5c1988ab9d053f1cc9264cc4efab3da3b26d505be162"
+  },
+  "assets/characters/tigre_na_brasa/T_Tigre_Normal.png": {
+    "backup": "tools/blender/tigre_na_brasa/evidence/lookdev_iter_04/T_Tigre_Normal.png",
+    "final": "ad9bd7183f8655a7f5e53cd7439053cf2ef1d298e3bb383ab79f75f36e539fcf",
+    "previous": "76e60064576b1e5ee397a74d70d50893b72ec60f11dbcc17de99e641b5e80da1"
+  },
+  "assets/characters/tigre_na_brasa/T_Tigre_Roughness.png": {
+    "backup": "tools/blender/tigre_na_brasa/evidence/lookdev_iter_04/T_Tigre_Roughness.png",
+    "final": "6b2a2e6a39d16466eb412452ef7940fb9e46a935d869a4f1d757d9f90b1e1b6b",
+    "previous": "fd32c919f92ca5605178a7e3b07c7e344f902147d152a9d24df4cae83bdf47db"
+  },
+  "assets/characters/tigre_na_brasa/tigre_na_brasa.glb": {
+    "backup": "tools/blender/tigre_na_brasa/evidence/lookdev_iter_04/Versions/tigre_na_brasa.glb",
+    "final": "14b7a7afece9d09f5f87502380053c34687df47d4b379f5a174f60466416d869",
+    "previous": "26c10b949cda340ed3e34634af07d75445866b4c2b2e15ac20974b329ca2149f"
+  },
+  "tools/blender/tigre_na_brasa/tigre_na_brasa.blend": {
+    "backup": "tools/blender/tigre_na_brasa/evidence/lookdev_iter_04/Versions/tigre_na_brasa.blend",
+    "final": "68aca86611c2303965dae8323ee44784ad1174890db71b6ef9a263dfcb21866a",
+    "previous": "c0e5f5a5bd3e1856f67760efabfc2bd5b2541ab896de08e5ec9cda3f2db34013"
+  }
+}

@@ -1,0 +1,8 @@
+00:02.188  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:04.781  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpgy7cxpv_\quadro.exr'
+00:07.313  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpc6riv4ok\quadro.exr'
+00:09.547  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpm1cjprf0\quadro.exr'
+00:11.750  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpxr9jh2d6\quadro.exr'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

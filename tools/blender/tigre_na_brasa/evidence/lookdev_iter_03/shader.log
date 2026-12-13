@@ -1,0 +1,8 @@
+00:02.406  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\look_shader.py:122: DeprecationWarning: 'Scene.compositing_node_group' is expected to be removed in Blender 6.0
+  glare=s.compositing_node_group.nodes['Lombra • Fog Glow']
+Rede {'0.0': 0.0, '0.49': 0.0, '0.5': 0.0, '1.0': 0.0, '0.01': 0.0} {'Type': 'Fog Glow', 'Quality': 'High', 'Threshold': 0.699999988079071, 'Smoothness': 0.10000000149011612, 'Size': 0.28999999165534973, 'Strength': 0.7200000286102295, 'Saturation': 1.0}
+Reabertura {'0.0': 0.0, '0.49': 0.0, '0.5': 6.650000095367432, '1.0': 6.650000095367432, '0.01': 0.0}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -1,0 +1,11 @@
+Blender code executed successfully. Request: bb_mcp_1797123734214_c534a9.
+Output:
+BB_DIGEST_BEFORE:f2214946db5b34d197025730260fddd0fc32760b
+BB_DIGEST_TEST_RESULT:{"ok": true, "skipped": true, "reason": "explicit_diagnostic_only"}
+BB_DIGEST_AFTER:f2214946db5b34d197025730260fddd0fc32760b
+AUDITORIA {"armature_bones": 59, "cameras": ["Cam_Hero", "Cam_MOBA_56"], "control": 0.0, "engine": "CYCLES", "glow": "Fog Glow", "images": {"T_Tigre_Albedo.png": [2048, 2048, "b20be399269728002dcd5dc723a31a5aa051d019a86c71c147d73ed1d05d2272"], "T_Tigre_EmissiveMask.png": [2048, 2048, "cb77434458c9f23c6e7066f6a7aa9fec0fbe97e8a64e2b85b8a5fe3b128839e2"], "T_Tigre_Metallic.png": [2048, 2048, "e52e0e467a35cb847894a2288091907624e9473ae05cd5d9c490991f027c894b"], "T_Tigre_Normal.png": [2048, 2048, "ad9bd7183f8655a7f5e53cd7439053cf2ef1d298e3bb383ab79f75f36e539fcf"], "T_Tigre_Roughness.png": [2048, 2048, "6b2a2e6a39d16466eb412452ef7940fb9e46a935d869a4f1d757d9f90b1e1b6b"]}, "materials": ["Tigre_Lombra", "Tigre_Ouro", "Tigre_Pele", "Tigre_Tecido"], "max_influences": 3, "parts": 120, "rig": "Tigre_Rig", "scale": 1.0, "scene": "Tigre na Brasa \u2022 Lookdev", "sha256": "68aca86611c2303965dae8323ee44784ad1174890db71b6ef9a263dfcb21866a", "sockets": {"Socket_Cigarette": "Head", "Socket_ElbowR": "Forearm.R", "Socket_FootR": "Foot.R", "Socket_HandL": "Hand.L", "Socket_HandR": "Hand.R", "Socket_KneeR": "Shin.R"}, "source": "tigre_na_brasa.blend", "tracks": {"AA1_JabCross": ["AA1_JabCross", 1.0, 20.0], "Idle_Combat": ["Idle_Combat", 1.0, 25.0], "Run": ["Run", 1.0, 17.0]}, "triangles": 15466, "units": "METRIC", "uv": ["UV_Tigre"], "version": [5, 3, 1], "vertices": 8198}
+MOLDE_REABERTO de8006aed5e8ec3f62c54057d391c5f0fcb1797a49e45855287239df31f79791 [('Calçao.R', 220, 800), ('Calçao.L', 220, 800)]
+CENA_PRESERVADA {"active": "Tigre na Brasa \u2022 v0", "same": true, "objects": 122, "scenes": ["Scene", "Tigre na Brasa \u2022 v0", "Tigre_v0_iter_01", "Tigre_v0_iter_02", "Tigre na Brasa \u2022 Lookdev"]}
+
+BB_DELTA_ALWAYS:ok
+BB_SCENE_CHECKS:{"issue_counts": {"surface_intersection": 20}, "skipped_checks": ["collision_object_limit", "issue_limit"], "details": "result.scene_checks"}

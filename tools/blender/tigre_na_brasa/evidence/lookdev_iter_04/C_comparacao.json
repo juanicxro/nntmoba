@@ -1,0 +1,77 @@
+{
+  "reimport": "9dedb4067a99b20633c78e82c0f15d86af7999507936a0d40f8438d6bdffd238",
+  "views": {
+    "hero": {
+      "cold": {
+        "all_channels_at_255": 0,
+        "fraction_over_24_per_channel": 3.441357546725032e-06,
+        "max_error_8bit": 29,
+        "mean_abs_error_8bit": 0.13638487458229065,
+        "percentiles_abs_error_50_95_99": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "rmse_8bit": 0.5296959280967712,
+        "roi_pixels": 774888
+      },
+      "hot": {
+        "all_channels_at_255": 0,
+        "fraction_over_24_per_channel": 0.00018798415598985488,
+        "max_error_8bit": 56,
+        "mean_abs_error_8bit": 0.21749809384346008,
+        "percentiles_abs_error_50_95_99": [
+          0.0,
+          1.0,
+          3.0
+        ],
+        "rmse_8bit": 0.9785672426223755,
+        "roi_pixels": 774888
+      },
+      "reference": "854f802903c09bc75e85db8908878c80e894ceba85eeec508a9a82e8e5484bbc",
+      "roi": [
+        89,
+        48,
+        753,
+        1215
+      ],
+      "source_center_crop_px": 0
+    },
+    "moba": {
+      "cold": {
+        "all_channels_at_255": 0,
+        "fraction_over_24_per_channel": 0.0003818450056408921,
+        "max_error_8bit": 36,
+        "mean_abs_error_8bit": 1.0941941738128662,
+        "percentiles_abs_error_50_95_99": [
+          0.0,
+          5.0,
+          10.0
+        ],
+        "rmse_8bit": 2.335505723953247,
+        "roi_pixels": 19205
+      },
+      "hot": {
+        "all_channels_at_255": 0,
+        "fraction_over_24_per_channel": 0.00041655818797188234,
+        "max_error_8bit": 45,
+        "mean_abs_error_8bit": 1.4135208129882812,
+        "percentiles_abs_error_50_95_99": [
+          1.0,
+          6.0,
+          12.0
+        ],
+        "rmse_8bit": 2.8409180641174316,
+        "roi_pixels": 19205
+      },
+      "reference": "3c2d843248ef551bbecb6d19642b202c89f606f35add7512c1501a11845d230a",
+      "roi": [
+        393,
+        518,
+        508,
+        685
+      ],
+      "source_center_crop_px": 24
+    }
+  }
+}

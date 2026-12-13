@@ -1,0 +1,9 @@
+Blender code executed successfully. Request: bb_mcp_1797118951220_41b69c.
+Output:
+BB_DIGEST_BEFORE:c2e5bb5cdfc3eb9a11ee6d03205a9a58c1ebc21d
+BB_DIGEST_TEST_RESULT:{"ok": true, "skipped": true, "reason": "explicit_diagnostic_only"}
+BB_DIGEST_AFTER:c2e5bb5cdfc3eb9a11ee6d03205a9a58c1ebc21d
+Atelier 120 37 15466
+
+BB_DELTA_ALWAYS:ok
+BB_SCENE_CHECKS:{"issue_counts": {"surface_intersection": 20}, "skipped_checks": ["collision_object_limit", "issue_limit"], "details": "result.scene_checks"}

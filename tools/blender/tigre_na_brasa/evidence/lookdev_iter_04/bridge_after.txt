@@ -1,0 +1,12 @@
+Blender code executed successfully. Request: bb_mcp_1797121509794_6f387b.
+Output:
+BB_DIGEST_BEFORE:f2214946db5b34d197025730260fddd0fc32760b
+BB_DIGEST_TEST_RESULT:{"ok": true, "skipped": true, "reason": "explicit_diagnostic_only"}
+BB_DIGEST_AFTER:f2214946db5b34d197025730260fddd0fc32760b
+ATIVA Tigre na Brasa • v0 122 
+CENAS [('Scene', 3, '', 1), ('Tigre na Brasa • v0', 122, '', 1), ('Tigre_v0_iter_01', 109, '', 1), ('Tigre_v0_iter_02', 109, '', 1), ('Tigre na Brasa • Lookdev', 136, 'tigre_na_brasa.blend', 1)]
+BIBLIOTECAS [('tigre_na_brasa.blend', '[local path hidden]'), ('tigre_na_brasa_v0_backup.blend', '[local path hidden]')]
+RIGS [('Tigre_Rig', 1, '', None), ('Tigre_Rig.001', 0, '', None), ('Tigre_Rig.002', 0, '', None), ('Tigre_Rig.003', 0, '', None), ('Tigre_Rig', 1, 'tigre_na_brasa.blend', 0.0)]
+
+BB_DELTA_ALWAYS:ok
+BB_SCENE_CHECKS:{"issue_counts": {"surface_intersection": 20}, "skipped_checks": ["collision_object_limit", "issue_limit"], "details": "result.scene_checks"}

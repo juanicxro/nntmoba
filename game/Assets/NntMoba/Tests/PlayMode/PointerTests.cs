@@ -106,7 +106,7 @@ namespace NntMoba.PlayMode.Tests
                 var center = camera.pixelRect.center;
                 var initial = Ground(camera, center);
                 Assert.That(camera.orthographic, Is.False);
-                float bodyCenter = marker.GetComponent<MeshRenderer>().bounds.extents.y;
+                const float bodyCenter = 2 * Arena.Scale;
                 float Zoom() => (camera.transform.position.y - bodyCenter) /
                     (-camera.transform.forward.y * Arena.Scale);
                 Assert.That(Zoom(), Is.EqualTo(ArenaFraming.Zoom).Within(.001f));

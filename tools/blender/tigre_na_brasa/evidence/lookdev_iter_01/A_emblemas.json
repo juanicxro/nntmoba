@@ -1,0 +1,24 @@
+{
+  "Calçao.L": {
+    "off_panel": 0,
+    "gold_texels": 8591,
+    "projection": [
+      436.0,
+      558.0,
+      76.0,
+      73.0,
+      -12.0
+    ]
+  },
+  "Calçao.R": {
+    "off_panel": 0,
+    "gold_texels": 8600,
+    "projection": [
+      295.0,
+      568.0,
+      76.0,
+      73.0,
+      -17.0
+    ]
+  }
+}

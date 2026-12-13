@@ -1,22 +1,25 @@
 using NntMoba.Simulation;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace NntMoba.Client
 {
     public sealed class LocalMarker : MonoBehaviour
     {
-        [SerializeField] private ArenaInput input = null;
-        private readonly MarkerState marker = new MarkerState(new ArenaPoint(-Arena.SpawnOffset, 0));
+        internal TigreAvatar Character { get; private set; }
+        internal bool Tracked { get; private set; }
 
 #if !UNITY_SERVER || UNITY_EDITOR
-        private Mesh traveller;
+        [SerializeField] private ArenaInput input = null;
+        [SerializeField] private TigreAvatar characterPrefab;
+        private readonly MarkerState marker = new MarkerState(new ArenaPoint(-Arena.SpawnOffset, 0));
+        private Mesh ring;
         private TrainingArena training;
         public FighterState Fighter => training?.State;
 
         private void Awake()
         {
             var mesh = new ArenaMesh();
-            ArenaTraveller.Build(mesh);
             const int sides = 80;
             for (int i = 0; i < sides; ++i)
             {
@@ -29,8 +32,14 @@ namespace NntMoba.Client
             }
             // Keep the original simulation and snapshot pivot 0.35 units above the floor.
             transform.localScale = Vector3.one * Arena.Scale;
-            traveller = mesh.Bake("Traveller", -0.35f / Arena.Scale, readable: true);
-            GetComponent<MeshFilter>().sharedMesh = traveller;
+            ring = mesh.Bake("Selection", -.35f / Arena.Scale);
+            GetComponent<MeshFilter>().sharedMesh = ring;
+            GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
+
+            // A second network player may be cloned from an already initialized template.
+            Character = GetComponentInChildren<TigreAvatar>(true);
+            if (Character == null)
+                Character = Instantiate(characterPrefab, transform, false);
         }
 
         // DirectSession disables the local template before Start. Network
@@ -38,8 +47,10 @@ namespace NntMoba.Client
         private void Start()
         {
             if (!gameObject.scene.isLoaded) return;
-            training = new TrainingArena(this, marker, input, traveller);
+            training = new TrainingArena(this, marker, input);
         }
+
+        private void Update() => training?.Step(Time.deltaTime);
 
         private void OnGUI()
         {
@@ -49,25 +60,19 @@ namespace NntMoba.Client
         private void OnDestroy()
         {
             training?.Dispose();
-            Destroy(traveller);
+            Destroy(ring);
         }
 #endif
 
         internal void ShowSilhouette(bool visible)
         {
-            var renderer = GetComponent<MeshRenderer>();
-            var properties = new MaterialPropertyBlock();
-            renderer.GetPropertyBlock(properties);
-            properties.SetFloat("_ShowSilhouette", visible ? 1 : 0);
-            renderer.SetPropertyBlock(properties);
+            Tracked = visible;
+            if (Character != null) Character.Appearance();
         }
 
-        private void Update()
+        public void PresentSnapshot(Vector3 delta, bool atDestination)
         {
-#if !UNITY_SERVER || UNITY_EDITOR
-            training?.Step(Time.deltaTime);
-            transform.position = ArenaProjection.ToWorld(marker.Position, 0.35f);
-#endif
+            if (Character != null) Character.Replica(delta, atDestination);
         }
     }
 }

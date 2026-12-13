@@ -1,0 +1,9 @@
+Desktop Bridge and Blender are connected, authenticated, and production-ready.
+Blender code executed successfully. Request: bb_mcp_1797116244647_da2690.
+Output:
+BB_DIGEST_BEFORE:8e8e7eee2ca95a5bdeb90e37d5720c70d1f4e610
+BB_DIGEST_TEST_RESULT:{"ok": true, "skipped": true, "reason": "explicit_diagnostic_only"}
+BB_DIGEST_AFTER:8e8e7eee2ca95a5bdeb90e37d5720c70d1f4e610
+{"version": [5, 3, 1], "binary": "[local path hidden]", "engine": "BLENDER_EEVEE", "cycles": true, "path": "", "dirty": true, "objects": ["Cube", "Light", "Camera"], "pil": false, "glTF": ["export_animations", "export_frame_range", "export_frame_step", "export_pointer_animation", "export_animation_mode", "export_nla_strips_merged_animation_name", "export_def_bones", "export_optimize_animation_size", "export_optimize_animation_keep_anim_armature", "export_optimize_animation_keep_anim_object", "export_negative_frame", "export_anim_slide_to_zero", "export_bake_animation", "export_merge_animation", "export_anim_single_armature", "export_current_frame", "export_anim_scene_split_object", "export_morph_animation", "export_convert_animation_pointer", "export_nla_strips", "export_extra_animations"]}
+
+BB_DELTA_ALWAYS:ok

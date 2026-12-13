@@ -1,0 +1,15 @@
+{
+  "action": "Idle_Combat",
+  "frame": 1,
+  "sha256": "5b44b69864915a3e24761b34345a7a32d79b42d0b5cc79a3d48b6f15e53370e3",
+  "states": [
+    {
+      "Lombra": 0.49,
+      "emission": 0.0
+    },
+    {
+      "Lombra": 0.5,
+      "emission": 2.25
+    }
+  ]
+}

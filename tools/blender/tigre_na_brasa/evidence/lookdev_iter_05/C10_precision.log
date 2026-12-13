@@ -1,0 +1,11 @@
+00:01.250  blend            | Read blend: "C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\tigre_na_brasa.blend"
+00:05.297  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:12.047  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpmwtdcq5h\quadro.exr'
+22:01:40 | INFO: Data are loaded, start creating Blender stuff
+22:01:40 | INFO: Blender create Mesh node Cigarro
+22:01:40 | INFO: Blender create Mesh node Tigre_Body
+22:01:40 | INFO: glTF import finished in 0.32s
+00:36.578  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp1sc_rpxe\quadro.exr'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

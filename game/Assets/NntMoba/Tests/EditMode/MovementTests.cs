@@ -11,8 +11,8 @@ namespace NntMoba.Simulation.Tests
             var marker = new MarkerState(default);
             marker.TrySetDestination(3f, 4f);
             marker.Step(0.5f);
-            Assert.That(marker.Position.X, Is.EqualTo(1.2f).Within(0.0001f));
-            Assert.That(marker.Position.Z, Is.EqualTo(1.6f).Within(0.0001f));
+            Assert.That(marker.Position.X, Is.EqualTo(1.44f).Within(0.0001f));
+            Assert.That(marker.Position.Z, Is.EqualTo(1.92f).Within(0.0001f));
         }
 
         [Test]
@@ -41,10 +41,10 @@ namespace NntMoba.Simulation.Tests
             marker.TrySetDestination(4f, 0f);
             marker.Step(0.25f);
             Assert.That(marker.TrySetDestination(x, z), Is.False);
-            Assert.That(marker.Position.X, Is.EqualTo(1f));
+            Assert.That(marker.Position.X, Is.EqualTo(MarkerState.MovementSpeed * .25f));
             Assert.That(marker.Destination, Is.EqualTo(new ArenaPoint(4f, 0f)));
             marker.Step(0.25f);
-            Assert.That(marker.Position.X, Is.EqualTo(2f));
+            Assert.That(marker.Position.X, Is.EqualTo(MarkerState.MovementSpeed * .5f));
         }
 
         [Test]
@@ -53,11 +53,12 @@ namespace NntMoba.Simulation.Tests
             var marker = new MarkerState(default);
             marker.TrySetDestination(8f, 0f);
             marker.Step(0.5f);
-            marker.TrySetDestination(2f, -4f);
+            const float turnX = MarkerState.MovementSpeed * .5f;
+            marker.TrySetDestination(turnX, -4f);
             marker.Step(0f);
-            Assert.That(marker.Position, Is.EqualTo(new ArenaPoint(2f, 0f)));
+            Assert.That(marker.Position, Is.EqualTo(new ArenaPoint(turnX, 0f)));
             marker.Step(0.25f);
-            Assert.That(marker.Position, Is.EqualTo(new ArenaPoint(2f, -1f)));
+            Assert.That(marker.Position, Is.EqualTo(new ArenaPoint(turnX, -MarkerState.MovementSpeed * .25f)));
         }
 
         [TestCase(-1f)]

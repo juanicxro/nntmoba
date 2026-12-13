@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &655025776685186693
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+      propertyPath: m_Name
+      value: Tigre
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1749155044932744754}
+  m_SourcePrefab: {fileID: 100100000, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+--- !u!1 &420655182234665940 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  m_PrefabInstance: {fileID: 655025776685186693}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1749155044932744754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420655182234665940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 820d8445467cd054597524f30d077b0f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: NntMoba.Client::NntMoba.Client.TigreAvatar
+  idle: {fileID: 5176603141605120071, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  run: {fileID: 5522812681064789136, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  guardMove: {fileID: 6942018232367720105, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  rush: {fileID: 3129745213936875520, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  jabCross: {fileID: 343624409628287720, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  lowKick: {fileID: 4986001350969599689, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  knee: {fileID: 6946789266386492081, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  teep: {fileID: 4906222735161815332, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  elbow: {fileID: 5382386817479298787, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  clinch: {fileID: -1886178141534976897, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  projection: {fileID: -6185155371445809522, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  finish: {fileID: -910768590516361528, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  drag: {fileID: 8546045839482052345, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  flyingKnee: {fileID: 3823928748161527844, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  clinchKnees: {fileID: 6652787843992221511, guid: 808ce70925ee4a04f9634292ec27402c, type: 3}
+  upperBody: {fileID: 31900000, guid: d93f93e37d63d524c83b41d9b01e2478, type: 2}

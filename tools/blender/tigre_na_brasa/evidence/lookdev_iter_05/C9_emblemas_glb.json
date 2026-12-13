@@ -1,0 +1,252 @@
+{
+  "after": {
+    "atlas": "0c1fc1b35f4c6c64a0196a02917e012a6b25d82b0d2d09d15bf90f4f6c3b50b9",
+    "empty": {
+      "actions": 0,
+      "armatures": 0,
+      "cameras": 0,
+      "images": 0,
+      "lights": 0,
+      "materials": 0,
+      "meshes": 0,
+      "objects": 0
+    },
+    "glb": "14b7a7afece9d09f5f87502380053c34687df47d4b379f5a174f60466416d869",
+    "legs": {
+      "Calçao.L": {
+        "C1_idle_hero": {
+          "affine_scale_ratio": 1.0062830536611564,
+          "rms_residual_m": 0.0019521024419035216,
+          "span_m": [
+            0.11519622847244144,
+            0.12422668655053071
+          ],
+          "width_by_height": 0.9273066172104976
+        },
+        "C8_rest_front": {
+          "affine_scale_ratio": 1.0147105697003769,
+          "rms_residual_m": 0.0029661333714091267,
+          "span_m": [
+            0.13213263944936407,
+            0.14205759655409633
+          ],
+          "width_by_height": 0.9301342740868294
+        },
+        "gold_samples": 6185,
+        "multiple": 0,
+        "unmapped": 0,
+        "uv_triangles": 72
+      },
+      "Calçao.R": {
+        "C1_idle_hero": {
+          "affine_scale_ratio": 1.0316613894522537,
+          "rms_residual_m": 0.001791708449946524,
+          "span_m": [
+            0.12252888822029089,
+            0.13301313385400626
+          ],
+          "width_by_height": 0.9211788691091004
+        },
+        "C8_rest_front": {
+          "affine_scale_ratio": 1.0823152561993268,
+          "rms_residual_m": 0.0014978499299322472,
+          "span_m": [
+            0.1214427697048381,
+            0.13015849139886515
+          ],
+          "width_by_height": 0.9330376251264461
+        },
+        "gold_samples": 6167,
+        "multiple": 0,
+        "unmapped": 0,
+        "uv_triangles": 60
+      }
+    },
+    "packed_mrm": "a791411cf3614b08c9506e38a8c38f24c8c5abb0afab06d1a600fc81337f7783",
+    "uv": "UVMap",
+    "views": {
+      "C1_idle_hero": {
+        "aspect_difference": 0.006127748101397157,
+        "at": [
+          0,
+          -0.035,
+          0.803
+        ],
+        "pitch": 10,
+        "pose": "POSE",
+        "projection_axes": [
+          [
+            0.9816271662712097,
+            -0.033133603632450104
+          ],
+          [
+            0.19080902636051178,
+            0.17045769095420837
+          ],
+          [
+            -2.0269476763701277e-08,
+            0.9848077893257141
+          ]
+        ],
+        "scale": 0.7459999918937683,
+        "yaw": 11
+      },
+      "C8_rest_front": {
+        "aspect_difference": 0.0029033510396166973,
+        "at": [
+          0,
+          0,
+          0.891
+        ],
+        "pitch": 0,
+        "pose": "REST",
+        "projection_axes": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.6292068494294654e-07
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "scale": 0.7459999918937683,
+        "yaw": 0
+      }
+    }
+  },
+  "before": {
+    "atlas": "16a93ab1fe9c66e8f6d5422303dc910fddfe1fc828dbf21a2a801a5406005ff2",
+    "empty": {
+      "actions": 0,
+      "armatures": 0,
+      "cameras": 0,
+      "images": 0,
+      "lights": 0,
+      "materials": 0,
+      "meshes": 0,
+      "objects": 0
+    },
+    "glb": "26c10b949cda340ed3e34634af07d75445866b4c2b2e15ac20974b329ca2149f",
+    "legs": {
+      "Calçao.L": {
+        "C1_idle_hero": {
+          "affine_scale_ratio": 1.000002957255921,
+          "rms_residual_m": 3.8670717659926865e-08,
+          "span_m": [
+            0.12403855443366728,
+            0.13461554236770934
+          ],
+          "width_by_height": 0.9214281817091338
+        },
+        "C8_rest_front": {
+          "affine_scale_ratio": 2.1779164167196043,
+          "rms_residual_m": 0.009323394796649303,
+          "span_m": [
+            0.11757656871856324,
+            0.20673118572666416
+          ],
+          "width_by_height": 0.5687413261104236
+        },
+        "gold_samples": 6987,
+        "multiple": 0,
+        "unmapped": 0,
+        "uv_triangles": 72
+      },
+      "Calçao.R": {
+        "C1_idle_hero": {
+          "affine_scale_ratio": 1.0000051485892167,
+          "rms_residual_m": 3.605422343665468e-08,
+          "span_m": [
+            0.1240381776027271,
+            0.13653851481160495
+          ],
+          "width_by_height": 0.9084482702472212
+        },
+        "C8_rest_front": {
+          "affine_scale_ratio": 1.2575102859037235,
+          "rms_residual_m": 0.0028790567898766455,
+          "span_m": [
+            0.15957909291557543,
+            0.12278716179430016
+          ],
+          "width_by_height": 1.2996398856658251
+        },
+        "gold_samples": 6998,
+        "multiple": 0,
+        "unmapped": 0,
+        "uv_triangles": 60
+      }
+    },
+    "packed_mrm": "dffd3a1aecd5be118ea599c440135ee3ca6f5630525e8e4363d6e7e3e4c39f17",
+    "uv": "UVMap",
+    "views": {
+      "C1_idle_hero": {
+        "aspect_difference": 0.012979911461912574,
+        "at": [
+          0,
+          -0.035,
+          0.803
+        ],
+        "pitch": 10,
+        "pose": "POSE",
+        "projection_axes": [
+          [
+            0.9816271662712097,
+            -0.033133603632450104
+          ],
+          [
+            0.19080902636051178,
+            0.17045769095420837
+          ],
+          [
+            -2.0269476763701277e-08,
+            0.9848077893257141
+          ]
+        ],
+        "scale": 0.7459999918937683,
+        "yaw": 11
+      },
+      "C8_rest_front": {
+        "aspect_difference": 0.7308985595554015,
+        "at": [
+          0,
+          0,
+          0.891
+        ],
+        "pitch": 0,
+        "pose": "REST",
+        "projection_axes": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.6292068494294654e-07
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "scale": 0.7459999918937683,
+        "yaw": 0
+      }
+    }
+  },
+  "columns": [
+    "04",
+    "05"
+  ],
+  "file": "C9_emblemas_glb.png",
+  "rows": [
+    "C8_rest_front",
+    "C1_idle_hero"
+  ],
+  "sha256": "ceb24fe62bb30a41caec55f999fef46835da31600a6cc1ef7dbd503712027547"
+}

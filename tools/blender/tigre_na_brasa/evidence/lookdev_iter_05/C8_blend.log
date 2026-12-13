@@ -1,0 +1,8 @@
+00:00.453  blend            | Read blend: "C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\tigre_na_brasa.blend"
+00:02.594  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:06.610  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp8vw1q2k7\quadro.exr'
+00:09.172  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp1yg191vc\quadro.exr'
+00:12.813  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpuweuynbz\quadro.exr'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

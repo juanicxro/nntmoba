@@ -1,0 +1,60 @@
+{
+  "before_pixels_changed": 0,
+  "before_max_error": 0,
+  "B1": {
+    "cold": {
+      "min": 0.0,
+      "peak": 1.041015625,
+      "below_zero_002": 0,
+      "nonfinite": 0
+    },
+    "hot": {
+      "min": 0.00011050701141357422,
+      "peak": 2.080078125,
+      "below_zero_002": 0,
+      "nonfinite": 0
+    },
+    "hot_direct": {
+      "min": 7.265806198120117e-05,
+      "peak": 1.7734375,
+      "below_zero_002": 0,
+      "nonfinite": 0
+    },
+    "raw": {
+      "min": 6.192922592163086e-05,
+      "peak": 29.09375,
+      "below_zero_002": 0,
+      "nonfinite": 0
+    },
+    "screen": {
+      "hot_gain_60": 23534,
+      "amber": 14251,
+      "core": 3817,
+      "all_channels_at_255": 0
+    },
+    "glow": {
+      "peak_increase": 0.6435546875,
+      "red_above_0015": 86151
+    }
+  },
+  "B2": {
+    "cold": {
+      "min": 0.00301361083984375,
+      "peak": 0.84033203125,
+      "below_zero_002": 0,
+      "nonfinite": 0
+    },
+    "hot": {
+      "min": 0.0030612945556640625,
+      "peak": 1.9443359375,
+      "below_zero_002": 0,
+      "nonfinite": 0
+    },
+    "screen": {
+      "hot_gain_60": 853,
+      "amber": 506,
+      "core": 88,
+      "all_channels_at_255": 0
+    }
+  }
+}

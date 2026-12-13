@@ -1,0 +1,9 @@
+Blender code executed successfully. Request: bb_mcp_1797118480853_229f96.
+Output:
+BB_DIGEST_BEFORE:c2e5bb5cdfc3eb9a11ee6d03205a9a58c1ebc21d
+BB_DIGEST_TEST_RESULT:{"ok": true, "skipped": true, "reason": "explicit_diagnostic_only"}
+BB_DIGEST_AFTER:c2e5bb5cdfc3eb9a11ee6d03205a9a58c1ebc21d
+{"blender": [5, 3, 1], "render": "CYCLES", "cycles": true, "scene": "Tigre na Brasa \u2022 v0.001", "units": 1.0, "objects": 109, "faces": 13242, "UV_sets": ["UV_Tigre"], "uv_meshes": 109, "verts": 7004, "materials": ["Tigre_Lombra.001", "Tigre_Ouro.001", "Tigre_Pele.001", "Tigre_Tecido.001"], "bones": 59, "NLA": [["Idle_Combat", "Idle_Combat.001", 1.0, 25.0], ["Run", "Run.001", 1.0, 17.0], ["AA1_JabCross", "AA1_JabCross.001", 1.0, 20.0]], "sockets": [["Socket_Cigarette.001", "Head"], ["Socket_HandL.001", "Hand.L"], ["Socket_HandR.001", "Hand.R"], ["Socket_ElbowR.001", "Forearm.R"], ["Socket_KneeR.001", "Shin.R"], ["Socket_FootR.001", "Foot.R"]], "fps": 24}
+
+BB_DELTA_ALWAYS:ok
+BB_SCENE_CHECKS:{"issue_counts": {"surface_intersection": 20}, "skipped_checks": ["collision_object_limit", "issue_limit"], "details": "result.scene_checks"}

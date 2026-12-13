@@ -129,6 +129,7 @@ namespace NntMoba.PlayMode.Tests
             yield return EnterTraining();
             var one = fighter.Targets[0];
             var player = Object.FindFirstObjectByType<LocalMarker>().GetComponent<MeshRenderer>();
+            var skin = player.GetComponentsInChildren<SkinnedMeshRenderer>()[0];
             var normal = player.sharedMaterial;
             yield return Tap(Key.F4);
             yield return Tap(Key.R, one.Home);
@@ -136,6 +137,7 @@ namespace NntMoba.PlayMode.Tests
             Assert.That(fighter.ClinchTarget, Is.SameAs(one));
             Assert.That(fighter.Lombra, Is.EqualTo(25));
             Assert.That(player.sharedMaterial.shader.name, Is.EqualTo("NntMoba/TrainingFeedback"));
+            Assert.That(Override(skin, "_Clinch"), Is.EqualTo(1));
             Assert.That(GameObject.Find("Dummy 1").GetComponent<MeshRenderer>().sharedMaterial,
                 Is.SameAs(player.sharedMaterial));
             yield return Tap(Key.F3);
@@ -147,6 +149,8 @@ namespace NntMoba.PlayMode.Tests
             yield return null;
             Assert.That(fighter.Clinched, Is.False);
             Assert.That(player.sharedMaterial, Is.SameAs(normal));
+            Assert.That(Override(skin, "_Clinch"), Is.Zero);
+            Assert.That(Override(skin, "_Heated"), Is.EqualTo(1));
             Assert.That(fighter.Lombra, Is.EqualTo(80));
             Assert.That(fighter.Shield, Is.EqualTo(ShieldValue));
             Assert.That(fighter.Cooldown(Skill.E), Is.Zero);

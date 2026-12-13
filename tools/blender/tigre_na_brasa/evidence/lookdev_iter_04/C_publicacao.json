@@ -1,0 +1,37 @@
+{
+  "assets/characters/tigre_na_brasa/T_Tigre_Albedo.png": {
+    "backup": "tools/blender/tigre_na_brasa/backup_v0/T_Tigre_Albedo.png",
+    "final": "684fb0c95a317fe29b7e0d07abb67f893107facb684a1cb22bb6fedb3116cc9b",
+    "previous": "366fa4867ac4083e141734aefb0a55c2bb7463c1116ddcff90b781ab697741b1"
+  },
+  "assets/characters/tigre_na_brasa/T_Tigre_EmissiveMask.png": {
+    "backup": "tools/blender/tigre_na_brasa/backup_v0/T_Tigre_EmissiveMask.png",
+    "final": "cb77434458c9f23c6e7066f6a7aa9fec0fbe97e8a64e2b85b8a5fe3b128839e2",
+    "previous": "b17570e134033d5d1e38a0a0be6e6d50191be41498b972dcde93d40f71a80bfb"
+  },
+  "assets/characters/tigre_na_brasa/T_Tigre_Metallic.png": {
+    "backup": null,
+    "final": "9dac8ece45858cedd48f5c1988ab9d053f1cc9264cc4efab3da3b26d505be162",
+    "previous": null
+  },
+  "assets/characters/tigre_na_brasa/T_Tigre_Normal.png": {
+    "backup": null,
+    "final": "76e60064576b1e5ee397a74d70d50893b72ec60f11dbcc17de99e641b5e80da1",
+    "previous": null
+  },
+  "assets/characters/tigre_na_brasa/T_Tigre_Roughness.png": {
+    "backup": null,
+    "final": "fd32c919f92ca5605178a7e3b07c7e344f902147d152a9d24df4cae83bdf47db",
+    "previous": null
+  },
+  "assets/characters/tigre_na_brasa/tigre_na_brasa.glb": {
+    "backup": "tools/blender/tigre_na_brasa/backup_v0/tigre_na_brasa.glb",
+    "final": "26c10b949cda340ed3e34634af07d75445866b4c2b2e15ac20974b329ca2149f",
+    "previous": "375fa870a2f61f1f8babdb3cc1418e0d958df4b180683f7a3c937571ae018264"
+  },
+  "tools/blender/tigre_na_brasa/tigre_na_brasa.blend": {
+    "backup": "tools/blender/tigre_na_brasa/tigre_na_brasa_v0_backup.blend",
+    "final": "c0e5f5a5bd3e1856f67760efabfc2bd5b2541ab896de08e5ec9cda3f2db34013",
+    "previous": "5b44b69864915a3e24761b34345a7a32d79b42d0b5cc79a3d48b6f15e53370e3"
+  }
+}

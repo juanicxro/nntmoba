@@ -1,0 +1,13 @@
+Info: Saved as "tigre_na_brasa.blend"
+INFO Draco is available, use library at C:\Users\juanp\AppData\Local\Programs\Blender Foundation\blender-5.3.1-windows-x64\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Users\juanp\AppData\Local\Programs\Blender Foundation\blender-5.3.1-windows-x64\blender.shared\bf_intern_meshopt_bridge.dll
+20:21:09 | INFO: Starting glTF 2.0 export
+20:21:09 | INFO: Extracting primitive: Cigarro
+20:21:10 | INFO: Primitives created: 1
+20:21:10 | INFO: Extracting primitive: Tigre_Body
+20:21:10 | INFO: Primitives created: 4
+20:21:10 | INFO: Finished glTF 2.0 export in 0.48820042610168457 s
+
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

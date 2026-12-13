@@ -1,0 +1,15 @@
+00:02.250  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "tigre_na_brasa.blend"
+TRI {'Tigre_Body': {'triangles': 15374, 'max_corner_normal_error': 0.007824740372598171, 'min_tangent_length': 0.9999998211860657, 'max_tangent_length': 1.0000001192092896, 'max_dot_abs': 8.344650268554688e-07, 'bad_uv': 0}, 'Cigarro': {'triangles': 92, 'max_corner_normal_error': 0.00046639112406410277, 'min_tangent_length': 0.9999998807907104, 'max_tangent_length': 1.0, 'max_dot_abs': 8.940696716308594e-08, 'bad_uv': 0}} {'max_bone_influences': 3, 'min_bone_influences': 1, 'max_weight_sum_error': 3.3527612686157227e-08, 'vertices': 8198}
+INFO Draco is available, use library at C:\Users\juanp\AppData\Local\Programs\Blender Foundation\blender-5.3.1-windows-x64\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Users\juanp\AppData\Local\Programs\Blender Foundation\blender-5.3.1-windows-x64\blender.shared\bf_intern_meshopt_bridge.dll
+21:57:37 | INFO: Starting glTF 2.0 export
+21:57:37 | INFO: Extracting primitive: Cigarro
+21:57:37 | INFO: Primitives created: 1
+21:57:37 | INFO: Extracting primitive: Tigre_Body
+21:57:37 | INFO: Primitives created: 4
+21:57:38 | INFO: Finished glTF 2.0 export in 0.508854866027832 s
+
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

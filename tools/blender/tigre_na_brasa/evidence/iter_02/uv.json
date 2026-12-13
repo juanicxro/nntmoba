@@ -1,0 +1,55 @@
+{
+  "05_moba56_cold": 0.0,
+  "06_moba56_hot": 5.199999809265137,
+  "albedo": "366fa4867ac4083e141734aefb0a55c2bb7463c1116ddcff90b781ab697741b1",
+  "mask": "b17570e134033d5d1e38a0a0be6e6d50191be41498b972dcde93d40f71a80bfb",
+  "mask_values": [
+    0.0,
+    1.0
+  ],
+  "min_triangle_uv_area": 1.7853002987067157e-07,
+  "outside_islands": 0,
+  "overlap_padded_rectangles": 0,
+  "projection": {
+    "bounds_xy": [
+      [
+        0.4627895653247833,
+        0.43438729643821716
+      ],
+      [
+        0.5358405113220215,
+        0.5713872909545898
+      ]
+    ],
+    "camera": "Cam_MOBA_56",
+    "coverage": 0.13699999451637268,
+    "lens_mm": 78.0,
+    "location": [
+      2.821157217025757,
+      -20.073577880859375,
+      30.91777229309082
+    ],
+    "pitch": 56.000003500201366
+  },
+  "rgb_unequal": 0,
+  "roughness": {
+    "Tigre_Lombra": 0.8399999737739563,
+    "Tigre_Ouro": 0.4000000059604645,
+    "Tigre_Pele": 0.8199999928474426,
+    "Tigre_Tecido": 0.8600000143051147
+  },
+  "size": [
+    2048,
+    2048
+  ],
+  "uv_fraction": 0.5196782335494277,
+  "uv_triangle_count": 13242,
+  "white_per_island_including_padding": {
+    "Cigarro_0": 754,
+    "Cigarro_2": 324,
+    "Deltoide_Biceps_Ulna.L_0": 15292,
+    "Deltoide_Biceps_Ulna.R_0": 15292,
+    "Perna.L_0": 13334,
+    "Perna.R_0": 13334
+  }
+}

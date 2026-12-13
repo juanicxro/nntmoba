@@ -1,0 +1,484 @@
+{
+  "animations": {
+    "AA1_JabCross": {
+      "channels": 177,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "max_root_translation": 0.0,
+      "samples": 20,
+      "seconds": [
+        0.0,
+        0.7916666865348816
+      ]
+    },
+    "Idle_Combat": {
+      "channels": 177,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "max_root_translation": 0.0,
+      "samples": 25,
+      "seconds": [
+        0.0,
+        1.0
+      ]
+    },
+    "Run": {
+      "channels": 177,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "max_root_translation": 0.0,
+      "samples": 17,
+      "seconds": [
+        0.0,
+        0.6666666865348816
+      ]
+    }
+  },
+  "bbox_y_up_rest": {
+    "height": 1.899999976158142,
+    "max": [
+      0.7270371913909912,
+      1.899999976158142,
+      0.3078346252441406
+    ],
+    "min": [
+      -0.7270370721817017,
+      0.0,
+      -0.29670122265815735
+    ]
+  },
+  "blend": "c0e5f5a5bd3e1856f67760efabfc2bd5b2541ab896de08e5ec9cda3f2db34013",
+  "bytes": 8071088,
+  "channels": {
+    "Albedo": {
+      "channel": "RGB",
+      "disk_sha256": "684fb0c95a317fe29b7e0d07abb67f893107facb684a1cb22bb6fedb3116cc9b",
+      "embedded_pixels": "dcdb4ef254587edf4d2be01539e94c7697cfa567046d2e36c710cddc657ce386",
+      "image": "T_Tigre_Albedo",
+      "pixel_errors": 0,
+      "size": [
+        2048,
+        2048,
+        3
+      ]
+    },
+    "EmissiveMask": {
+      "channel": "R",
+      "disk_sha256": "cb77434458c9f23c6e7066f6a7aa9fec0fbe97e8a64e2b85b8a5fe3b128839e2",
+      "embedded_pixels": "0477c5cc121b8957580a1cdea6b04d771698159d04d012403431c7e876af5436",
+      "image": "T_Tigre_MaskRoughnessMetallic",
+      "pixel_errors": 0,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "Metallic": {
+      "channel": "B",
+      "disk_sha256": "9dac8ece45858cedd48f5c1988ab9d053f1cc9264cc4efab3da3b26d505be162",
+      "embedded_pixels": "c76312489203f497c5c86a70a7074f4a95aa68a9127dc9eaa82ff91e8f9da51e",
+      "image": "T_Tigre_MaskRoughnessMetallic",
+      "pixel_errors": 0,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "Normal": {
+      "channel": "RGB",
+      "disk_sha256": "76e60064576b1e5ee397a74d70d50893b72ec60f11dbcc17de99e641b5e80da1",
+      "embedded_pixels": "425aeb4377be0126c8f5fdcdfa944b4a641bf9b142e4ad0b69a7a3063d506539",
+      "image": "T_Tigre_Normal",
+      "pixel_errors": 0,
+      "size": [
+        2048,
+        2048,
+        3
+      ]
+    },
+    "Roughness": {
+      "channel": "G",
+      "disk_sha256": "fd32c919f92ca5605178a7e3b07c7e344f902147d152a9d24df4cae83bdf47db",
+      "embedded_pixels": "ca1c4089109b6395c4e81f65ee3be2b85b6a71b5d5fb7d9a61fe73f4917da2e2",
+      "image": "T_Tigre_MaskRoughnessMetallic",
+      "pixel_errors": 0,
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "extensions": [
+    "KHR_materials_emissive_strength"
+  ],
+  "external_uris": [],
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "images": {
+    "T_Tigre_Albedo": "684fb0c95a317fe29b7e0d07abb67f893107facb684a1cb22bb6fedb3116cc9b",
+    "T_Tigre_Emissive": "ef72e4cbdadc2e85a5cbe9d474acfcf8bde671bf4289d3547fa696cadee1c45a",
+    "T_Tigre_MaskRoughnessMetallic": "dffd3a1aecd5be118ea599c440135ee3ca6f5630525e8e4363d6e7e3e4c39f17",
+    "T_Tigre_Normal": "76e60064576b1e5ee397a74d70d50893b72ec60f11dbcc17de99e641b5e80da1"
+  },
+  "joints": [
+    "Root",
+    "Hips",
+    "Shorts.L",
+    "Shorts.R",
+    "Spine",
+    "Hem.L",
+    "Hem.R",
+    "Spine2",
+    "Chest",
+    "Clavicle.L",
+    "UpperArm.L",
+    "Elbow.L",
+    "Forearm.L",
+    "Hand.L",
+    "Finger0.L",
+    "Tip0.L",
+    "Finger1.L",
+    "Tip1.L",
+    "Finger2.L",
+    "Tip2.L",
+    "Finger3.L",
+    "Tip3.L",
+    "Thumb.L",
+    "ThumbTip.L",
+    "TwistA.L",
+    "TwistB.L",
+    "Clavicle.R",
+    "UpperArm.R",
+    "Elbow.R",
+    "Forearm.R",
+    "Hand.R",
+    "Finger0.R",
+    "Tip0.R",
+    "Finger1.R",
+    "Tip1.R",
+    "Finger2.R",
+    "Tip2.R",
+    "Finger3.R",
+    "Tip3.R",
+    "Thumb.R",
+    "ThumbTip.R",
+    "TwistA.R",
+    "TwistB.R",
+    "Neck",
+    "Head",
+    "PonyBase",
+    "PonyTip",
+    "Thigh.L",
+    "Knee.L",
+    "Liner.L",
+    "Shin.L",
+    "Foot.L",
+    "Toe.L",
+    "Thigh.R",
+    "Knee.R",
+    "Liner.R",
+    "Shin.R",
+    "Foot.R",
+    "Toe.R"
+  ],
+  "materials": [
+    {
+      "doubleSided": true,
+      "emissiveFactor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissiveTexture": {
+        "index": 3
+      },
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 0.0
+        }
+      },
+      "extras": {
+        "ColdStrength": 0.0,
+        "EmissiveMaskChannel": "r",
+        "EmissiveMaskTexture": 2,
+        "HotStrength": 6.65,
+        "LombraThreshold": 0.5,
+        "ThermalRampLinear": [
+          [
+            0.0,
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            0.15000000596046448,
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            0.25,
+            [
+              1.0,
+              0.04373503103852272,
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            0.44999998807907104,
+            [
+              1.0,
+              0.04373503103852272,
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            0.6000000238418579,
+            [
+              1.0,
+              0.34191441535949707,
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            0.800000011920929,
+            [
+              1.0,
+              0.34191441535949707,
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            0.8999999761581421,
+            [
+              1.0,
+              0.9046611785888672,
+              0.4793201684951782,
+              1.0
+            ]
+          ],
+          [
+            1.0,
+            [
+              1.0,
+              0.9046611785888672,
+              0.4793201684951782,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "name": "Tigre_Lombra",
+      "normalTexture": {
+        "index": 0,
+        "scale": 1.0
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicFactor": 1.0,
+        "metallicRoughnessTexture": {
+          "index": 2
+        },
+        "roughnessFactor": 1.0
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Tigre_Tecido",
+      "normalTexture": {
+        "index": 0,
+        "scale": 1.0
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicFactor": 1.0,
+        "metallicRoughnessTexture": {
+          "index": 2
+        },
+        "roughnessFactor": 1.0
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Tigre_Ouro",
+      "normalTexture": {
+        "index": 0,
+        "scale": 1.0
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicFactor": 1.0,
+        "metallicRoughnessTexture": {
+          "index": 2
+        },
+        "roughnessFactor": 1.0
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Tigre_Pele",
+      "normalTexture": {
+        "index": 0,
+        "scale": 1.0
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicFactor": 1.0,
+        "metallicRoughnessTexture": {
+          "index": 2
+        },
+        "roughnessFactor": 1.0
+      }
+    }
+  ],
+  "max_influences": 3,
+  "meshes": {
+    "Cigarro": [
+      {
+        "influences": 1,
+        "material": "Tigre_Lombra",
+        "max_weight_sum_error": 0.0,
+        "triangles": 92
+      }
+    ],
+    "Tigre_Body": [
+      {
+        "influences": 3,
+        "material": "Tigre_Tecido",
+        "max_weight_sum_error": 0.0,
+        "triangles": 9382
+      },
+      {
+        "influences": 3,
+        "material": "Tigre_Ouro",
+        "max_weight_sum_error": 0.0,
+        "triangles": 980
+      },
+      {
+        "influences": 2,
+        "material": "Tigre_Pele",
+        "max_weight_sum_error": 0.0,
+        "triangles": 3292
+      },
+      {
+        "influences": 3,
+        "material": "Tigre_Lombra",
+        "max_weight_sum_error": 1.1920928955078125e-07,
+        "triangles": 1720
+      }
+    ]
+  },
+  "normal_tangent": {
+    "degenerate_triangles": 0,
+    "indices": 46398,
+    "max_normal_len_error": 1.1920928955078125e-07,
+    "max_nt_dot": 0.00013765692710876465,
+    "max_tangent_len_error": 7.784366607666016e-05,
+    "min_area_m2": 4.791600005660257e-08,
+    "tangent_w": [
+      -1.0,
+      1.0
+    ],
+    "uv_max": [
+      0.99755859375,
+      0.9945409893989563
+    ],
+    "uv_min": [
+      0.00244140625,
+      0.00244140625
+    ],
+    "vertices": 11217
+  },
+  "sha256": "26c10b949cda340ed3e34634af07d75445866b4c2b2e15ac20974b329ca2149f",
+  "skin_count": 1,
+  "sockets": {
+    "Socket_Cigarette": "Head",
+    "Socket_ElbowR": "Forearm.R",
+    "Socket_FootR": "Foot.R",
+    "Socket_HandL": "Hand.L",
+    "Socket_HandR": "Hand.R",
+    "Socket_KneeR": "Shin.R"
+  },
+  "source": "b7c2b4c70bb2ff2551ed9902ce2d440c970e38051987a957e3d7cb835ecee319",
+  "thermal_pixel_errors": 0,
+  "triangles": 15466
+}

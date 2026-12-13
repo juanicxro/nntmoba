@@ -13,155 +13,244 @@ namespace NntMoba.Client
         private readonly FighterState state;
         private readonly GameObject root;
         private readonly MeshRenderer player;
-        private readonly MeshRenderer[] targets;
-        private readonly Mesh body, dummy;
+        private readonly Dictionary<CombatTarget, Pad> pads = new Dictionary<CombatTarget, Pad>();
+        private readonly Mesh dummy;
+        private readonly TigreAvatar character;
         private readonly Material normal, ghost;
         private readonly MaterialPropertyBlock tint = new MaterialPropertyBlock();
         private readonly TrainingEffects effects;
         private readonly TrainingAudio audio;
-        private readonly Vector3[] rest, vertices;
-        private readonly Color[] colors;
-        private readonly Dictionary<FighterMove, Vector3[]> poses = new Dictionary<FighterMove, Vector3[]>();
-        private readonly float[] hitTimes;
-        private Vector3[] pose;
-        private float poseLeft, poseDuration, twist;
-        private bool facing, hot;
-        private int ember = -1;
-        private ArenaPoint lastPosition;
+        private readonly List<HitCue> cues = new List<HitCue>(8);
+        private CombatTarget clinchTarget;
+        private float delay, sway;
+        private bool teep, teepPush, hot, clinched;
+        public event Action<CombatTarget, HitKind, float> ImpactShown;
 
-        public FighterView(LocalMarker marker, Mesh traveller, FighterState fighter)
+        private struct HitCue
+        {
+            public CombatTarget Target;
+            public HitKind Kind;
+            public float Damage, Wait, Sway, PressTime, PressAngle;
+        }
+
+        // Training bodies can be pushed on the very tick a skill is issued.
+        // Hold the rendered pad until contact, then catch up to the true path.
+        // Nothing here writes a position back into the combat state.
+        private sealed class Pad
+        {
+            public MeshRenderer Body;
+            public float Recoil, Hold, Speed, Sway, Pull, PullTime;
+            public float PressLeft, PressScale, RecoilAngle;
+            private float pressTime;
+            private const float Dwell = .05f, ReturnTime = .085f;
+            public bool Moving => Hold > 0 || Speed > 0;
+
+            public void React(HitCue cue)
+            {
+                Sway = cue.Sway;
+                pressTime = cue.PressTime;
+                RecoilAngle = pressTime > 0 ? cue.PressAngle : 12;
+                // Wait can be negative by the fraction of the update that
+                // already elapsed after first contact.
+                Recoil = pressTime > 0 ? Mathf.Max(0, pressTime + Dwell + ReturnTime + cue.Wait) : .17f;
+            }
+
+            public float Deflection()
+            {
+                if (pressTime <= 0) return Mathf.Sin(Recoil * Mathf.PI / .17f);
+                // Load the pad as the sole advances, then keep it compressed
+                // until the leg begins to fold back under the knee.
+                if (Recoil <= ReturnTime) return Mathf.SmoothStep(0, 1, Recoil / ReturnTime);
+                float left = Mathf.Clamp01((Recoil - ReturnTime - Dwell) / pressTime);
+                return 1 - left * left;
+            }
+
+            public void Follow(Vector3 destination, float dt)
+            {
+                if (Hold > 0)
+                {
+                    Hold -= dt;
+                    if (Hold > 0) return;
+                    dt = -Hold;
+                }
+                if (Speed > 0)
+                {
+                    // Integrate the decelerating sole over just the part of
+                    // this tick before release. The balance follows the push.
+                    float pressing = Mathf.Min(PressLeft, dt);
+                    float step = PressScale * pressing * (2 * PressLeft - pressing) + Speed * (dt - pressing);
+                    PressLeft -= pressing;
+                    Body.transform.position = Vector3.MoveTowards(Body.transform.position, destination, step);
+                    if (Body.transform.position == destination) Speed = PressLeft = 0;
+                }
+                else Body.transform.position = destination;
+            }
+        }
+
+        public FighterView(LocalMarker marker, FighterState fighter)
         {
             state = fighter;
-            lastPosition = state.Position;
             root = new GameObject("Treino");
             player = marker.GetComponent<MeshRenderer>();
             normal = player.sharedMaterial;
-            body = traveller;
-            rest = body.vertices;
-            vertices = body.vertices;
-            colors = body.colors;
-            body.MarkDynamic();
+            character = marker.Character;
+            character.Bind(state);
             var shader = Resources.Load<Shader>("TrainingFeedback");
             ghost = new Material(shader) { name = "Clínche" };
             ghost.SetFloat("_Ghost", 1);
             ghost.SetFloat("_WriteDepth", 1);
             ghost.SetFloat("_Cull", 2);
             dummy = BuildDummy();
-            targets = new MeshRenderer[state.Targets.Count];
-            hitTimes = new float[targets.Length];
-            for (int i = 0; i < targets.Length; i++)
+            for (int i = 0; i < state.Targets.Count; i++)
             {
                 var bag = new GameObject($"Dummy {i + 1}");
                 bag.transform.SetParent(root.transform, false);
                 bag.transform.localScale = Vector3.one * Arena.Scale;
                 bag.AddComponent<MeshFilter>().sharedMesh = dummy;
-                targets[i] = bag.AddComponent<MeshRenderer>();
-                targets[i].sharedMaterial = normal;
+                var renderer = bag.AddComponent<MeshRenderer>();
+                renderer.sharedMaterial = normal;
+                var target = state.Targets[i];
+                bag.transform.position = ArenaProjection.ToWorld(target.Position, 0);
+                pads.Add(target, new Pad { Body = renderer });
                 tint.SetColor("_BaseColor", new Color(1, .16f, .075f));
-                targets[i].SetPropertyBlock(tint);
+                renderer.SetPropertyBlock(tint);
             }
-            effects = new TrainingEffects(root, shader, state);
+            effects = new TrainingEffects(root, shader, state, character, this);
             audio = new TrainingAudio(root);
             state.Performed += Animate;
             state.Impact += Impact;
         }
 
+        public ArenaPoint DisplayPosition(CombatTarget target) =>
+            ArenaProjection.FromWorld(pads[target].Body.transform.position);
+
+        // A wall collision can already have happened in simulation while
+        // the displayed bag is still waiting for the sole to reach it.
+        public bool ShowStun(CombatTarget target) => target.StunRemaining > 0 && !pads[target].Moving;
+
         private void Animate(FighterMove move, ArenaPoint origin, ArenaPoint direction, bool enhanced)
         {
-            if (move != FighterMove.Drag) facing = true;
-            effects.Cast(move, origin, direction, enhanced);
-            audio.Cast(move);
-            if (move == FighterMove.Release) return;
-            if (!poses.TryGetValue(move, out pose))
+            character.Perform(move, enhanced);
+            delay = character.ContactDelay;
+            sway = move is FighterMove.LowKick or FighterMove.Elbow ? -15 : 0;
+            teep = move == FighterMove.Teep;
+            teepPush = teep && enhanced;
+            if (move == FighterMove.Clinch) clinchTarget = state.ClinchTarget;
+            if (clinchTarget != null && move is FighterMove.Pressure or FighterMove.Throw or FighterMove.Finish)
+                pads[clinchTarget].PullTime = delay;
+            if (move == FighterMove.Throw && clinchTarget != null)
             {
-                // Identical topology to the idle body. Only the authored joints
-                // vary. The selection ring is a separate tail in the base mesh.
-                var mesh = new ArenaMesh();
-                ArenaTraveller.Build(mesh, move);
-                pose = mesh.PoseVertices();
-                for (int i = 0; i < pose.Length; i++)
-                    pose[i].y -= .35f / Arena.Scale;
-                poses.Add(move, pose);
+                var opponent = pads[clinchTarget];
+                opponent.PressLeft = 0;
+                opponent.Hold = delay;
+                opponent.Speed = MuayThaiFighterConfig.ThrowSpeed * 1.65f;
             }
-            bool quick = move == FighterMove.Jab || move == FighterMove.Straight || move == FighterMove.Pressure;
-            poseDuration = poseLeft = quick ? .16f : .34f;
-            twist = move == FighterMove.Elbow ? 42 : move == FighterMove.Throw ? 100 :
-                move == FighterMove.LowKick ? -30 : move == FighterMove.Jab ? -12 : 12;
+            Transform pad = character.Contact != null && state.AttackTarget != null
+                ? pads[state.AttackTarget].Body.transform : null;
+            effects.Cast(move, origin, direction, enhanced, pad);
+            audio.Cast(move);
         }
 
         private void Impact(CombatTarget victim, HitKind kind, float amount)
         {
-            effects.Hit(victim?.Position ?? state.Position, kind);
-            audio.Hit(kind);
-            for (int i = 0; i < targets.Length; i++)
-                if (state.Targets[i] == victim) hitTimes[i] = .2f;
+            if (kind != HitKind.Immune) character.RenewGuard();
+            var cue = new HitCue { Target = victim, Kind = kind, Damage = amount, Wait = delay, Sway = sway };
+            if (victim == null)
+            {
+                Show(cue);
+                return;
+            }
+            if (teep && kind is not (HitKind.Wall or HitKind.Clash))
+            {
+                var pad = pads[victim];
+                var delta = pad.Body.transform.position - ArenaProjection.ToWorld(state.Position, 0);
+                float gap = delta.magnitude - .76f * Arena.Scale;
+                cue.Wait = character.TeepContact(gap, out cue.PressTime, out float travel);
+                // A fixed pad rotates around its base. At the contact height
+                // (~2.24 units), ten degrees absorb about .40 units of travel.
+                cue.PressAngle = teepPush ? 3 : Mathf.Clamp(25 * travel / Arena.Scale, 3, 21);
+                if (teepPush)
+                {
+                    pad.Hold = cue.Wait;
+                    pad.PressLeft = cue.PressTime;
+                    // Three degrees of tilt contribute about .11 units.
+                    pad.PressScale = Mathf.Max(0, travel - .11f * Arena.Scale) / (cue.PressTime * cue.PressTime);
+                    pad.Speed = MuayThaiFighterConfig.PushSpeed * 1.8f;
+                }
+            }
+            cues.Add(cue);
+        }
+
+        private void Show(HitCue cue)
+        {
+            effects.Hit(cue.Target != null ? DisplayPosition(cue.Target) : state.Position, cue.Kind);
+            audio.Hit(cue.Kind);
+            if (cue.Target != null) pads[cue.Target].React(cue);
+            ImpactShown?.Invoke(cue.Target, cue.Kind, cue.Damage);
+        }
+
+        private void Reactions(float dt)
+        {
+            delay = sway = 0;
+            teep = teepPush = false;
+            for (int i = 0; i < cues.Count;)
+            {
+                var cue = cues[i];
+                cue.Wait -= dt;
+                bool collision = cue.Kind is HitKind.Wall or HitKind.Clash;
+                if (cue.Wait > .00001f || (collision && pads[cue.Target].Moving))
+                {
+                    cues[i++] = cue;
+                    continue;
+                }
+                Show(cue);
+                cues.RemoveAt(i);
+            }
         }
 
         public void Order(ArenaPoint point, bool attack, CombatTarget focus) => effects.Order(point, attack, focus);
 
         public void Step(float dt, CombatTarget hover, ArenaPoint? cursor, Command? preview)
         {
-            if (lastPosition.X != state.Position.X || lastPosition.Z != state.Position.Z) facing = true;
-            lastPosition = state.Position;
-            UpdateBody(dt);
-            for (int i = 0; i < targets.Length; i++)
-            {
-                var target = state.Targets[i];
-                var renderer = targets[i];
-                var p = ArenaProjection.ToWorld(target.Position, 0);
-                var delta = ArenaProjection.ToWorld(state.Position, 0) - p;
-                hitTimes[i] = Mathf.Max(0, hitTimes[i] - dt);
-                float lean = target.Health <= 0 ? -68 : -13 * Mathf.Sin(hitTimes[i] * Mathf.PI / .2f);
-                var yaw = Quaternion.LookRotation(delta.sqrMagnitude < .001f ? Vector3.back : delta);
-                renderer.transform.SetPositionAndRotation(p, yaw * Quaternion.Euler(lean, 0, 0));
-                renderer.sharedMaterial = target.Clinched ? ghost : normal;
-            }
-            effects.Draw(dt, hover, cursor, preview);
-        }
-
-        private void UpdateBody(float dt)
-        {
-            player.sharedMaterial = state.Clinched ? ghost : normal;
-            if (hot != state.Heated)
+            player.transform.position = ArenaProjection.ToWorld(state.Position, .35f);
+            character.Sample(dt);
+            if (hot != state.Heated || clinched != state.Clinched)
             {
                 hot = state.Heated;
+                clinched = state.Clinched;
+                player.sharedMaterial = clinched ? ghost : normal;
                 player.GetPropertyBlock(tint);
                 tint.SetColor("_BaseColor", hot ? new Color(2.4f, 1.05f, .08f) : normal.GetColor("_BaseColor"));
                 player.SetPropertyBlock(tint);
+                character.Appearance();
             }
-            int fire = state.InCombat ? hot ? 2 : 1 : 0;
-            if (ember != fire)
+            foreach (var pair in pads)
+                pair.Value.Follow(ArenaProjection.ToWorld(pair.Key.Position, 0), dt);
+            Reactions(dt);
+            foreach (var pair in pads)
             {
-                ember = fire;
-                // The ember is the only fully emissive piece of the traveller.
-                for (int i = 0; i < colors.Length; i++)
-                    if (colors[i].a >= 5)
-                        colors[i] = fire == 0 ? new Color(.008f, .005f, .004f, 5) :
-                            fire == 1 ? new Color(1, .1f, .01f, 7) : new Color(1, .44f, .04f, 18);
-                body.colors = colors;
-            }
-            float weight = 0;
-            bool held = state.Dashing || state.Clinched;
-            if (pose != null)
-            {
-                poseLeft = Mathf.Max(0, poseLeft - dt);
-                weight = held ? 1 : Mathf.Sin((1 - poseLeft / poseDuration) * Mathf.PI);
-                if (poseLeft <= 0 && !held) weight = 0;
-                float rise = state.Dashing ? Mathf.Sin(state.DashProgress * Mathf.PI) * 1.5f : 0;
-                for (int i = 0; i < pose.Length; i++)
+                var target = pair.Key;
+                var pad = pair.Value;
+                var renderer = pad.Body;
+                var delta = ArenaProjection.ToWorld(state.Position, 0) - renderer.transform.position;
+                float tug = pad.PullTime > 0 ? 9 : 0;
+                if (target.Clinched)
                 {
-                    vertices[i] = Vector3.LerpUnclamped(rest[i], pose[i], weight);
-                    vertices[i].y += rise;
+                    float seconds = MuayThaiFighterConfig.ClinchDuration - state.ClinchLeft;
+                    tug = 5.5f + .72f * Mathf.Cos((seconds - .32f) * Mathf.PI * 4);
                 }
-                body.vertices = vertices;
-                body.RecalculateNormals();
-                body.RecalculateBounds();
-                if (weight <= 0 && poseLeft <= 0) pose = null;
+                pad.PullTime = Mathf.Max(0, pad.PullTime - dt);
+                pad.Pull = Mathf.MoveTowards(pad.Pull, tug, 95 * dt);
+                float lean = target.Health <= 0 ? -68 : pad.Pull;
+                float pulse = pad.Deflection();
+                float response = pad.Sway == 0 ? Mathf.Lerp(pad.RecoilAngle, 5, pad.Pull / 5.5f) : 5;
+                lean -= response * pulse;
+                pad.Recoil = Mathf.Max(0, pad.Recoil - dt);
+                var yaw = Quaternion.LookRotation(delta.sqrMagnitude < .001f ? Vector3.back : delta);
+                renderer.transform.rotation = yaw * Quaternion.Euler(lean, 0, pad.Sway * pulse);
+                renderer.sharedMaterial = target.Clinched ? ghost : normal;
             }
-            if (!facing) return;
-            float turn = held ? 0 : twist * weight;
-            var yaw = Quaternion.LookRotation(ArenaProjection.ToWorld(state.Facing, 0));
-            player.transform.rotation = yaw * Quaternion.Euler(0, turn, 0) * Quaternion.Inverse(ArenaTraveller.Forward);
+            effects.Draw(dt, hover, cursor, preview);
         }
 
         private static Mesh BuildDummy()

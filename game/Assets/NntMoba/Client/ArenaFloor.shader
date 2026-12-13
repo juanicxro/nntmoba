@@ -6,7 +6,6 @@ Shader "NntMoba/ArenaFloor"
         _Ground ("Use terrain", Float) = 0
         _BankHeight ("Bank height", Float) = 0
         _Contact ("Ground contact", 2D) = "black" {}
-        _ShowSilhouette ("Tracked player", Float) = 0
         _LaneRadius ("Lane half width", Float) = 5
         _WorldScale ("World scale", Float) = 1
     }
@@ -21,7 +20,6 @@ Shader "NntMoba/ArenaFloor"
             float4 _MapExtents;
             float _Ground;
             float _BankHeight;
-            float _ShowSilhouette;
             float _LaneRadius;
             float _WorldScale;
         CBUFFER_END
@@ -56,27 +54,6 @@ Shader "NntMoba/ArenaFloor"
 
         half4 SurfaceNormals(Pixel i) : SV_Target { return half4(normalize(i.normalWS), 0); }
         ENDHLSL
-
-        // The player draws after scenery. Paint only hidden fragments first,
-        // then let the normal lit pass cover every visible surface.
-        Pass
-        {
-            Name "Occluded"
-            Tags { "LightMode"="SRPDefaultUnlit" }
-            ZTest Greater
-            ZWrite Off
-            HLSLPROGRAM
-            #pragma vertex Silhouette
-            #pragma fragment Tint
-            float4 Silhouette(Vertex v) : SV_POSITION
-            {
-                if (_ShowSilhouette < .5)
-                    return float4(0, 0, 0, 1);
-                return TransformWorldToHClip(UprightPosition(TransformObjectToWorld(v.positionOS.xyz)));
-            }
-            half4 Tint() : SV_Target { return half4(_BaseColor.rgb * .8, 1); }
-            ENDHLSL
-        }
 
         Pass
         {

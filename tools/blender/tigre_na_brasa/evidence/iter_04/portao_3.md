@@ -1,0 +1,7 @@
+# Portão 3 · PASS
+
+- PASS em 08_stress_poses.png. À esquerda as faixas estão à altura do queixo e a guarda fecha perto do rosto. À direita a coxa sobe 106,51° em relação à vertical para baixo. Não há rasgo, ombro colapsado, tecido atravessado pela coxa nem colapso do cós. O emblema encurta em perspectiva na flexão máxima.
+- PASS em 09_anim_idle_run.png. Idle_Combat f1 e Run f3 acima na câmera MOBA e abaixo em detalhe. Tronco na corrida entre 14,0° e 15,6° para a frente. Base em diagonal e apoio alternado.
+- PASS em 10_anim_jab_cross.png e 10b_movimento.png. Jab esquerdo f6–7, direto direito f13–15, recuperação f20. A faixa mantém espessura até a palma. Não há recorte visível na regata ou no emblema. A sobreposição das lapelas continua visível de perto.
+- PASS em rig.json e intersecoes.json. 59 ossos de deformação, 7.004 vértices, 1 a 3 influências, desvio de soma de pesos até 2,99e-8, Root sempre em (0,0,0). A 24 fps os intervalos NLA são 1–25, 1–17 e 1–20. Diferenças nulas de vértices entre os extremos dos clipes e na entrada do ataque em relação ao idle. A checagem BVH das pernas com os respectivos painéis do shorts não detectou interseção nos 62 frames ou nas duas poses de estresse. O teste não mede todos os pares de superfícies do personagem.
+- Os arquivos calibracao.json e folga.json são medições auxiliares antes da amostragem definitiva. Os dados da versão efetiva estão em rig.json, intersecoes.json e velocidade.json. As fontes geométrica e de cor permanecem as aprovadas na iter_02.

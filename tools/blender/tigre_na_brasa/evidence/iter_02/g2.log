@@ -1,0 +1,13 @@
+C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\materiais.py:13: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes=True
+00:02.985  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:12.656  render           | Saved: 'C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\evidence\iter_02\05_moba56_cold.png'
+00:22.047  render           | Saved: 'C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\evidence\iter_02\06_moba56_hot.png'
+00:25.219  render           | Saved: 'C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\evidence\iter_02\06b_hot_detalhe.png'
+00:28.313  render           | Saved: 'C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\evidence\iter_02\05b_cold_detalhe.png'
+C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\materiais.py:115: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes=True
+00:28.860  render           | Saved: 'C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\evidence\iter_02\07_textures_sheet.png'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

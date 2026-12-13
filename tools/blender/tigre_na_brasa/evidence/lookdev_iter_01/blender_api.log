@@ -1,0 +1,10 @@
+Rig Tigre_Rig 0.0022168063524577574 <IDPropertyGroupViewKeys "user_properties"> Cam_MOBA_56
+lights [('Key', 420.0), ('Fill', 245.0), ('Rim', 480.0), ('Edge', 130.0)]
+[('Clavicula_Regata.001', 'Tigre_Rig', [0.0, 0.0, 0.0], (0.0, 0.0, 0.0)), ('Jaqueta.001', 'Tigre_Rig', [0.0, 0.0, 0.0], (0.0, 0.0, 0.0)), ('Lapela.R.001', 'Tigre_Rig', [0.0, 0.0, 0.0], (0.0, 0.0, 0.0))]
+Compositor ['compositor_effects', 'compositing_node_group'] Standard
+Glare [('Image', '<bpy_float[4], NodeSocketColor.default_value>'), ('Type', 'Fog Glow'), ('Quality', 'Medium'), ('Threshold', '1.0'), ('Smoothness', '0.10000000149011612'), ('Clamp', 'False'), ('Maximum', '10.0'), ('Strength', '1.0'), ('Saturation', '1.0'), ('Tint', '<bpy_float[4], NodeSocketColor.default_value>'), ('Size', '0.5'), ('Streaks', '4'), ('Streaks Angle', '0.0'), ('Iterations', '3'), ('Fade', '0.8999999761581421'), ('Color Modulation', '0.25'), ('Diagonal', 'True'), ('Sun Position', '<bpy_float[2], NodeSocketVectorFactor2D.default_value>'), ('Jitter', '0.0'), ('Kernel Data Type', 'Float'), ('Kernel', '0.0'), ('Kernel', '<bpy_float[4], NodeSocketColor.default_value>')] ['Image', 'Glare', 'Highlights'] ['rna_type', 'type', 'location', 'location_absolute', 'width', 'height', 'dimensions', 'name', 'label', 'inputs', 'outputs', 'panel_states', 'internal_links', 'parent', 'warning_propagation', 'use_custom_color', 'color', 'color_tag', 'select', 'show_options', 'show_preview', 'hide', 'mute', 'show_texture', 'bl_idname', 'bl_label', 'bl_description', 'bl_icon', 'bl_static_type', 'bl_width_default', 'bl_width_min', 'bl_width_max', 'bl_height_default', 'bl_height_min', 'bl_height_max']
+render PNG 100
+Bake opts ['rna_type', 'type', 'pass_filter', 'filepath', 'width', 'height', 'margin', 'margin_type', 'use_selected_to_active', 'max_ray_distance', 'cage_extrusion', 'cage_object', 'normal_space', 'normal_r', 'normal_g', 'normal_b', 'target', 'save_mode', 'use_clear', 'use_cage', 'use_split_materials', 'use_automatic_name', 'uv_layer']
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

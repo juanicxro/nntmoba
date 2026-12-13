@@ -1,0 +1,1187 @@
+{
+  "actions": {
+    "AA1_JabCross": {
+      "cross_hold_m": 0.0,
+      "first_last_vertex_delta_m": 0.0,
+      "frames": 20,
+      "interval": [
+        0,
+        19
+      ],
+      "jab_hold_m": 0.0,
+      "max_bidirectional_nearest_vertex_error_m": 8.47749015520094e-06,
+      "max_joint_head_error_m": 4.037529020696186e-06,
+      "max_root_m": 0.0,
+      "max_socket_error_m": 3.0090246905436244e-06,
+      "max_socket_error_vs_v0_m": 3.435810421723261e-06,
+      "nla_source": [
+        1,
+        20
+      ],
+      "nonfinite": 0
+    },
+    "Idle_Combat": {
+      "first_last_vertex_delta_m": 0.0,
+      "frames": 25,
+      "interval": [
+        0,
+        24
+      ],
+      "max_bidirectional_nearest_vertex_error_m": 4.936351615469903e-06,
+      "max_joint_head_error_m": 3.1274782746006182e-06,
+      "max_root_m": 0.0,
+      "max_socket_error_m": 3.0715668001198825e-06,
+      "max_socket_error_vs_v0_m": 2.231259195650599e-06,
+      "nla_source": [
+        1,
+        25
+      ],
+      "nonfinite": 0
+    },
+    "Run": {
+      "first_last_vertex_delta_m": 0.0,
+      "frames": 17,
+      "interval": [
+        0,
+        16
+      ],
+      "max_bidirectional_nearest_vertex_error_m": 1.2122120097046718e-05,
+      "max_joint_head_error_m": 4.7753978907532476e-06,
+      "max_root_m": 0.0,
+      "max_socket_error_m": 4.745241968629471e-06,
+      "max_socket_error_vs_v0_m": 5.617283206985072e-06,
+      "nla_source": [
+        1,
+        17
+      ],
+      "nonfinite": 0
+    }
+  },
+  "bbox": {
+    "height": 1.900001049041748,
+    "max": [
+      0.7270370125770569,
+      0.29670119285583496,
+      1.9000000953674316
+    ],
+    "max_z": 1.9000000953674316,
+    "min": [
+      -0.7270368337631226,
+      -0.3078354001045227,
+      -9.081688290279999e-07
+    ],
+    "min_z": -9.081688290279999e-07,
+    "size": [
+      1.4540739059448242,
+      0.6045365929603577,
+      1.900001049041748
+    ]
+  },
+  "bbox_y_up_glb": {
+    "height": 1.899999976158142,
+    "max": [
+      0.7270371913909912,
+      1.899999976158142,
+      0.3078346252441406
+    ],
+    "min": [
+      -0.7270370721817017,
+      0.0,
+      -0.29670122265815735
+    ]
+  },
+  "blend": {
+    "bbox": {
+      "height": 1.9000000953674316,
+      "max": [
+        0.7270371913909912,
+        0.2967012822628021,
+        1.9000000953674316
+      ],
+      "max_z": 1.9000000953674316,
+      "min": [
+        -0.7270370721817017,
+        -0.3078346252441406,
+        1.2477200606042516e-08
+      ],
+      "min_z": 1.2477200606042516e-08,
+      "size": [
+        1.4540742635726929,
+        0.6045359373092651,
+        1.9000000953674316
+      ]
+    },
+    "driver": {
+      "0.0": 0.0,
+      "0.01": 0.0,
+      "0.49": 0.0,
+      "0.5": 6.650000095367432,
+      "1.0": 6.650000095367432
+    },
+    "fps": 24,
+    "nla": {
+      "AA1_JabCross": [
+        1,
+        20
+      ],
+      "Idle_Combat": [
+        1,
+        25
+      ],
+      "Run": [
+        1,
+        17
+      ]
+    },
+    "scale": 1.0,
+    "sha256": "68aca86611c2303965dae8323ee44784ad1174890db71b6ef9a263dfcb21866a",
+    "units": "METRIC",
+    "uv": [
+      "UV_Tigre"
+    ]
+  },
+  "blender": [
+    5,
+    3,
+    1
+  ],
+  "bone_names": [
+    "Chest",
+    "Clavicle.L",
+    "Clavicle.R",
+    "Elbow.L",
+    "Elbow.R",
+    "Finger0.L",
+    "Finger0.R",
+    "Finger1.L",
+    "Finger1.R",
+    "Finger2.L",
+    "Finger2.R",
+    "Finger3.L",
+    "Finger3.R",
+    "Foot.L",
+    "Foot.R",
+    "Forearm.L",
+    "Forearm.R",
+    "Hand.L",
+    "Hand.R",
+    "Head",
+    "Hem.L",
+    "Hem.R",
+    "Hips",
+    "Knee.L",
+    "Knee.R",
+    "Liner.L",
+    "Liner.R",
+    "Neck",
+    "PonyBase",
+    "PonyTip",
+    "Root",
+    "Shin.L",
+    "Shin.R",
+    "Shorts.L",
+    "Shorts.R",
+    "Spine",
+    "Spine2",
+    "Thigh.L",
+    "Thigh.R",
+    "Thumb.L",
+    "Thumb.R",
+    "ThumbTip.L",
+    "ThumbTip.R",
+    "Tip0.L",
+    "Tip0.R",
+    "Tip1.L",
+    "Tip1.R",
+    "Tip2.L",
+    "Tip2.R",
+    "Tip3.L",
+    "Tip3.R",
+    "Toe.L",
+    "Toe.R",
+    "TwistA.L",
+    "TwistA.R",
+    "TwistB.L",
+    "TwistB.R",
+    "UpperArm.L",
+    "UpperArm.R"
+  ],
+  "bones": 59,
+  "bytes": 8076512,
+  "embedded_channels": {
+    "Albedo": {
+      "channel": "RGB",
+      "disk_sha256": "b20be399269728002dcd5dc723a31a5aa051d019a86c71c147d73ed1d05d2272",
+      "embedded_pixels": "e2e9350ce239be585b7bf5acd522eea240cfa60ae56b032a763df173972c692c",
+      "image": "T_Tigre_Albedo",
+      "pixel_errors": 0,
+      "size": [
+        2048,
+        2048,
+        3
+      ]
+    },
+    "EmissiveMask": {
+      "channel": "R",
+      "disk_sha256": "cb77434458c9f23c6e7066f6a7aa9fec0fbe97e8a64e2b85b8a5fe3b128839e2",
+      "embedded_pixels": "0477c5cc121b8957580a1cdea6b04d771698159d04d012403431c7e876af5436",
+      "image": "T_Tigre_MaskRoughnessMetallic",
+      "pixel_errors": 0,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "Metallic": {
+      "channel": "B",
+      "disk_sha256": "e52e0e467a35cb847894a2288091907624e9473ae05cd5d9c490991f027c894b",
+      "embedded_pixels": "bf73cd5abb2c8cad8cbe841d956a86c62f00515dfd0327d818a1edfe72b280e9",
+      "image": "T_Tigre_MaskRoughnessMetallic",
+      "pixel_errors": 0,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "Normal": {
+      "channel": "RGB",
+      "disk_sha256": "ad9bd7183f8655a7f5e53cd7439053cf2ef1d298e3bb383ab79f75f36e539fcf",
+      "embedded_pixels": "dd8ad145d931b5cae1cb89e38f506d10bff1fefec1e7fbf75cb478f76dee1be1",
+      "image": "T_Tigre_Normal",
+      "pixel_errors": 0,
+      "size": [
+        2048,
+        2048,
+        3
+      ]
+    },
+    "Roughness": {
+      "channel": "G",
+      "disk_sha256": "6b2a2e6a39d16466eb412452ef7940fb9e46a935d869a4f1d757d9f90b1e1b6b",
+      "embedded_pixels": "71c5f6f05f9a1ba53f6da5128816fb3d9271728fb101f043f97dc17919a4121d",
+      "image": "T_Tigre_MaskRoughnessMetallic",
+      "pixel_errors": 0,
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "emission": {
+    "doubleSided": true,
+    "emissiveFactor": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "emissiveTexture": {
+      "index": 3
+    },
+    "extensions": {
+      "KHR_materials_emissive_strength": {
+        "emissiveStrength": 0.0
+      }
+    },
+    "extras": {
+      "ColdStrength": 0.0,
+      "EmissiveMaskChannel": "r",
+      "EmissiveMaskTexture": 2,
+      "HotStrength": 6.65,
+      "LombraThreshold": 0.5,
+      "ThermalRampLinear": [
+        [
+          0.0,
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          0.15000000596046448,
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          0.25,
+          [
+            1.0,
+            0.04373503103852272,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          0.44999998807907104,
+          [
+            1.0,
+            0.04373503103852272,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          0.6000000238418579,
+          [
+            1.0,
+            0.34191441535949707,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          0.800000011920929,
+          [
+            1.0,
+            0.34191441535949707,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          0.8999999761581421,
+          [
+            1.0,
+            0.9046611785888672,
+            0.4793201684951782,
+            1.0
+          ]
+        ],
+        [
+          1.0,
+          [
+            1.0,
+            0.9046611785888672,
+            0.4793201684951782,
+            1.0
+          ]
+        ]
+      ]
+    },
+    "name": "Tigre_Lombra",
+    "normalTexture": {
+      "index": 0,
+      "scale": 1.0
+    },
+    "pbrMetallicRoughness": {
+      "baseColorTexture": {
+        "index": 1
+      },
+      "metallicFactor": 1.0,
+      "metallicRoughnessTexture": {
+        "index": 2
+      },
+      "roughnessFactor": 1.0
+    }
+  },
+  "empty_scene_before_import": {
+    "actions": 0,
+    "armatures": 0,
+    "cameras": 0,
+    "images": 0,
+    "lights": 0,
+    "materials": 0,
+    "meshes": 0,
+    "objects": 0
+  },
+  "external_glb_uris": [],
+  "fps": 24,
+  "glb": "tigre_na_brasa.glb",
+  "idle_bbox": {
+    "height": 1.8083727359771729,
+    "max": [
+      0.5472410321235657,
+      0.36951878666877747,
+      1.8083713054656982
+    ],
+    "max_z": 1.8083713054656982,
+    "min": [
+      -0.6176493167877197,
+      -0.5034159421920776,
+      -1.419354475729051e-06
+    ],
+    "min_z": -1.419354475729051e-06,
+    "size": [
+      1.1648902893066406,
+      0.8729346990585327,
+      1.8083727359771729
+    ]
+  },
+  "images": {
+    "T_Tigre_Albedo": {
+      "embedded": true,
+      "sha256": "b20be399269728002dcd5dc723a31a5aa051d019a86c71c147d73ed1d05d2272",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "sRGB"
+    },
+    "T_Tigre_Emissive": {
+      "embedded": true,
+      "sha256": "ef72e4cbdadc2e85a5cbe9d474acfcf8bde671bf4289d3547fa696cadee1c45a",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "sRGB"
+    },
+    "T_Tigre_MaskRoughnessMetallic": {
+      "embedded": true,
+      "sha256": "a791411cf3614b08c9506e38a8c38f24c8c5abb0afab06d1a600fc81337f7783",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "Non-Color"
+    },
+    "T_Tigre_Normal": {
+      "embedded": true,
+      "sha256": "ad9bd7183f8655a7f5e53cd7439053cf2ef1d298e3bb383ab79f75f36e539fcf",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "Non-Color"
+    }
+  },
+  "import_settings": {
+    "disable_bone_shape": true,
+    "import_pack_images": true,
+    "import_shading": "NORMALS",
+    "merge_vertices": false
+  },
+  "khronos": {
+    "messages": [
+      {
+        "code": "NODE_EMPTY",
+        "message": "Empty node encountered.",
+        "pointer": "/nodes/15",
+        "severity": 2
+      },
+      {
+        "code": "NODE_EMPTY",
+        "message": "Empty node encountered.",
+        "pointer": "/nodes/33",
+        "severity": 2
+      },
+      {
+        "code": "NODE_EMPTY",
+        "message": "Empty node encountered.",
+        "pointer": "/nodes/37",
+        "severity": 2
+      },
+      {
+        "code": "NODE_EMPTY",
+        "message": "Empty node encountered.",
+        "pointer": "/nodes/43",
+        "severity": 2
+      },
+      {
+        "code": "NODE_EMPTY",
+        "message": "Empty node encountered.",
+        "pointer": "/nodes/58",
+        "severity": 2
+      },
+      {
+        "code": "NODE_EMPTY",
+        "message": "Empty node encountered.",
+        "pointer": "/nodes/60",
+        "severity": 2
+      }
+    ],
+    "numErrors": 0,
+    "numHints": 0,
+    "numInfos": 6,
+    "numWarnings": 0,
+    "truncated": false
+  },
+  "material_graph": {
+    "Tigre_Lombra": {
+      "Base Color": {
+        "image": "T_Tigre_Albedo",
+        "output": "Color",
+        "space": "sRGB",
+        "type": "TEX_IMAGE"
+      },
+      "Emission Color": {
+        "image": "T_Tigre_Emissive",
+        "output": "Color",
+        "space": "sRGB",
+        "type": "TEX_IMAGE"
+      },
+      "Metallic": {
+        "output": "Blue",
+        "type": "SEPARATE_COLOR",
+        "upstream": [
+          {
+            "image": "T_Tigre_MaskRoughnessMetallic",
+            "output": "Color",
+            "space": "Non-Color",
+            "type": "TEX_IMAGE"
+          }
+        ]
+      },
+      "Normal": {
+        "output": "Normal",
+        "space": "TANGENT",
+        "strength": 1.0,
+        "type": "NORMAL_MAP",
+        "upstream": [
+          {
+            "image": "T_Tigre_Normal",
+            "output": "Color",
+            "space": "Non-Color",
+            "type": "TEX_IMAGE"
+          }
+        ]
+      },
+      "Roughness": {
+        "output": "Green",
+        "type": "SEPARATE_COLOR",
+        "upstream": [
+          {
+            "image": "T_Tigre_MaskRoughnessMetallic",
+            "output": "Color",
+            "space": "Non-Color",
+            "type": "TEX_IMAGE"
+          }
+        ]
+      },
+      "emission_strength_as_imported": 0.0
+    },
+    "Tigre_Ouro": {
+      "Base Color": {
+        "image": "T_Tigre_Albedo",
+        "output": "Color",
+        "space": "sRGB",
+        "type": "TEX_IMAGE"
+      },
+      "Metallic": {
+        "output": "Blue",
+        "type": "SEPARATE_COLOR",
+        "upstream": [
+          {
+            "image": "T_Tigre_MaskRoughnessMetallic",
+            "output": "Color",
+            "space": "Non-Color",
+            "type": "TEX_IMAGE"
+          }
+        ]
+      },
+      "Normal": {
+        "output": "Normal",
+        "space": "TANGENT",
+        "strength": 1.0,
+        "type": "NORMAL_MAP",
+        "upstream": [
+          {
+            "image": "T_Tigre_Normal",
+            "output": "Color",
+            "space": "Non-Color",
+            "type": "TEX_IMAGE"
+          }
+        ]
+      },
+      "Roughness": {
+        "output": "Green",
+        "type": "SEPARATE_COLOR",
+        "upstream": [
+          {
+            "image": "T_Tigre_MaskRoughnessMetallic",
+            "output": "Color",
+            "space": "Non-Color",
+            "type": "TEX_IMAGE"
+          }
+        ]
+      },
+      "emission_strength_as_imported": 0.0
+    },
+    "Tigre_Pele": {
+      "Base Color": {
+        "image": "T_Tigre_Albedo",
+        "output": "Color",
+        "space": "sRGB",
+        "type": "TEX_IMAGE"
+      },
+      "Metallic": {
+        "output": "Blue",
+        "type": "SEPARATE_COLOR",
+        "upstream": [
+          {
+            "image": "T_Tigre_MaskRoughnessMetallic",
+            "output": "Color",
+            "space": "Non-Color",
+            "type": "TEX_IMAGE"
+          }
+        ]
+      },
+      "Normal": {
+        "output": "Normal",
+        "space": "TANGENT",
+        "strength": 1.0,
+        "type": "NORMAL_MAP",
+        "upstream": [
+          {
+            "image": "T_Tigre_Normal",
+            "output": "Color",
+            "space": "Non-Color",
+            "type": "TEX_IMAGE"
+          }
+        ]
+      },
+      "Roughness": {
+        "output": "Green",
+        "type": "SEPARATE_COLOR",
+        "upstream": [
+          {
+            "image": "T_Tigre_MaskRoughnessMetallic",
+            "output": "Color",
+            "space": "Non-Color",
+            "type": "TEX_IMAGE"
+          }
+        ]
+      },
+      "emission_strength_as_imported": 0.0
+    },
+    "Tigre_Tecido": {
+      "Base Color": {
+        "image": "T_Tigre_Albedo",
+        "output": "Color",
+        "space": "sRGB",
+        "type": "TEX_IMAGE"
+      },
+      "Metallic": {
+        "output": "Blue",
+        "type": "SEPARATE_COLOR",
+        "upstream": [
+          {
+            "image": "T_Tigre_MaskRoughnessMetallic",
+            "output": "Color",
+            "space": "Non-Color",
+            "type": "TEX_IMAGE"
+          }
+        ]
+      },
+      "Normal": {
+        "output": "Normal",
+        "space": "TANGENT",
+        "strength": 1.0,
+        "type": "NORMAL_MAP",
+        "upstream": [
+          {
+            "image": "T_Tigre_Normal",
+            "output": "Color",
+            "space": "Non-Color",
+            "type": "TEX_IMAGE"
+          }
+        ]
+      },
+      "Roughness": {
+        "output": "Green",
+        "type": "SEPARATE_COLOR",
+        "upstream": [
+          {
+            "image": "T_Tigre_MaskRoughnessMetallic",
+            "output": "Color",
+            "space": "Non-Color",
+            "type": "TEX_IMAGE"
+          }
+        ]
+      },
+      "emission_strength_as_imported": 0.0
+    }
+  },
+  "materials": [
+    "Tigre_Lombra",
+    "Tigre_Ouro",
+    "Tigre_Pele",
+    "Tigre_Tecido"
+  ],
+  "meshes": {
+    "Cigarro": {
+      "boundaries": 58,
+      "faces": 92,
+      "multi_face": 0,
+      "quads": 0,
+      "triangles": 92,
+      "vertices": 79,
+      "zero_area": 0
+    },
+    "Tigre_Body": {
+      "boundaries": 6222,
+      "faces": 15374,
+      "multi_face": 0,
+      "quads": 0,
+      "triangles": 15374,
+      "vertices": 11138,
+      "zero_area": 0
+    }
+  },
+  "normal_tangent_glb": {
+    "degenerate_triangles": 0,
+    "indices": 46398,
+    "max_normal_len_error": 1.1920928955078125e-07,
+    "max_nt_dot": 0.00013765692710876465,
+    "max_tangent_len_error": 7.784366607666016e-05,
+    "min_area_m2": 4.791600005660257e-08,
+    "tangent_w": [
+      -1.0,
+      1.0
+    ],
+    "uv_max": [
+      0.99755859375,
+      0.9945409893989563
+    ],
+    "uv_min": [
+      0.00244140625,
+      0.00244140625
+    ],
+    "vertices": 11217
+  },
+  "normals": {
+    "Cigarro": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.0000001266598622,
+      "min_normal_length": 0.9999999105930288,
+      "min_triangle_area_m2": 3.673972742035403e-06,
+      "nonmanifold_over_two": 0
+    },
+    "Tigre_Body": {
+      "closed_signed_volume_m3": null,
+      "inconsistent_manifold_edges": 0,
+      "max_normal_length": 1.000000171363339,
+      "min_normal_length": 0.999999809078854,
+      "min_triangle_area_m2": 4.791600005660257e-08,
+      "nonmanifold_over_two": 0
+    }
+  },
+  "proof": {
+    "engine": "CYCLES",
+    "file": "C1_reimport_proof_34_and_56.png",
+    "setup": "Studio, cameras and Fog Glow recreated. Only Emission Strength changed on imported character materials. Cold at left, hot at right.",
+    "sha256": "eed11615707b25cfd7fed427a812f3d338290fdaca85e7399057abdd5a0dca79",
+    "views": {
+      "hero": {
+        "action": "Idle_Combat",
+        "camera": {
+          "bounds_xy": [
+            [
+              0.09763269126415253,
+              0.026809120550751686
+            ],
+            [
+              0.8251612782478333,
+              0.9615010023117065
+            ]
+          ],
+          "camera": "Cam_Hero",
+          "coverage": 0.9346919059753418,
+          "lens_mm": 78.0,
+          "location": [
+            0.9395509362220764,
+            -4.868570327758789,
+            1.7632408142089844
+          ],
+          "pitch": 9.999994851305313
+        },
+        "cold": {
+          "linear": {
+            "over_1": 224,
+            "over_4": 0,
+            "peak": 1.0390625,
+            "percentile_99_99": 0.98046875
+          },
+          "lombra": 0.49,
+          "min_rgb": 0.0,
+          "nonfinite": 0,
+          "strength": 0.0
+        },
+        "frame": 0,
+        "hot": {
+          "linear": {
+            "over_1": 21848,
+            "over_4": 0,
+            "peak": 2.06640625,
+            "percentile_99_99": 1.9208984375
+          },
+          "lombra": 0.5,
+          "min_rgb": 9.912252426147461e-05,
+          "nonfinite": 0,
+          "strength": 6.650000095367432
+        },
+        "resolution": [
+          912,
+          1248
+        ],
+        "samples": 96
+      },
+      "moba": {
+        "action": "Idle_Combat",
+        "camera": {
+          "bounds_xy": [
+            [
+              0.4311175048351288,
+              0.420143187046051
+            ],
+            [
+              0.5564245581626892,
+              0.5605717301368713
+            ]
+          ],
+          "camera": "Cam_MOBA_56",
+          "coverage": 0.1404285430908203,
+          "lens_mm": 78.0,
+          "location": [
+            2.8211419582366943,
+            -20.073469161987305,
+            30.91761016845703
+          ],
+          "pitch": 56.000003500201366
+        },
+        "cold": {
+          "linear": {
+            "over_1": 0,
+            "over_4": 0,
+            "peak": 0.85595703125,
+            "percentile_99_99": 0.685546875
+          },
+          "lombra": 0.49,
+          "min_rgb": 0.0025691986083984375,
+          "nonfinite": 0,
+          "strength": 0.0
+        },
+        "frame": 0,
+        "hot": {
+          "linear": {
+            "over_1": 767,
+            "over_4": 0,
+            "peak": 1.9189453125,
+            "percentile_99_99": 1.439453125
+          },
+          "lombra": 0.5,
+          "min_rgb": 0.00382232666015625,
+          "nonfinite": 0,
+          "strength": 6.650000095367432
+        },
+        "resolution": [
+          912,
+          1180
+        ],
+        "samples": 80
+      }
+    }
+  },
+  "reference_pose": "REST",
+  "rest_vertex_error_m": 3.4548929761513136e-06,
+  "rig": "Tigre_Rig",
+  "sha256": "14b7a7afece9d09f5f87502380053c34687df47d4b379f5a174f60466416d869",
+  "sockets": {
+    "Socket_Cigarette": {
+      "cross_frame_12": [
+        0.22073405981063843,
+        -0.4169195592403412,
+        1.4525814056396484
+      ],
+      "jab_frame_5": [
+        0.04001753777265549,
+        -0.3396989107131958,
+        1.4770586490631104
+      ],
+      "object_type": "EMPTY",
+      "parent_bone": "Head",
+      "parent_type": "BONE",
+      "start_frame_0": [
+        0.03194264695048332,
+        -0.2688824534416199,
+        1.5054490566253662
+      ],
+      "start_to_cross_m": 0.24566678444034837,
+      "start_to_jab_m": 0.07672150621486161
+    },
+    "Socket_ElbowR": {
+      "cross_frame_12": [
+        -0.004772447049617767,
+        -0.6019954681396484,
+        1.3435508012771606
+      ],
+      "jab_frame_5": [
+        -0.24454271793365479,
+        -0.16746622323989868,
+        1.302829623222351
+      ],
+      "object_type": "EMPTY",
+      "parent_bone": "Forearm.R",
+      "parent_type": "BONE",
+      "start_frame_0": [
+        -0.3267417252063751,
+        -0.14944955706596375,
+        1.2420470714569092
+      ],
+      "start_to_cross_m": 0.5645927946079764,
+      "start_to_jab_m": 0.1038065305677065
+    },
+    "Socket_FootR": {
+      "cross_frame_12": [
+        -0.2975367307662964,
+        0.04881765693426132,
+        0.055615320801734924
+      ],
+      "jab_frame_5": [
+        -0.48016655445098877,
+        0.04924972727894783,
+        0.04876718297600746
+      ],
+      "object_type": "EMPTY",
+      "parent_bone": "Foot.R",
+      "parent_type": "BONE",
+      "start_frame_0": [
+        -0.45779648423194885,
+        0.0566304475069046,
+        0.04876763001084328
+      ],
+      "start_to_cross_m": 0.16059613748986343,
+      "start_to_jab_m": 0.023556211139346434
+    },
+    "Socket_HandL": {
+      "cross_frame_12": [
+        0.25805798172950745,
+        -0.5669956803321838,
+        1.4589065313339233
+      ],
+      "jab_frame_5": [
+        -0.05646181106567383,
+        -0.8993862271308899,
+        1.4056293964385986
+      ],
+      "object_type": "EMPTY",
+      "parent_bone": "Hand.L",
+      "parent_type": "BONE",
+      "start_frame_0": [
+        0.1327419877052307,
+        -0.42567843198776245,
+        1.4604756832122803
+      ],
+      "start_to_cross_m": 0.18888389422683963,
+      "start_to_jab_m": 0.5130353463043593
+    },
+    "Socket_HandR": {
+      "cross_frame_12": [
+        0.1196451485157013,
+        -0.9527427554130554,
+        1.4196947813034058
+      ],
+      "jab_frame_5": [
+        -0.14932070672512054,
+        -0.44034793972969055,
+        1.5252904891967773
+      ],
+      "object_type": "EMPTY",
+      "parent_bone": "Hand.R",
+      "parent_type": "BONE",
+      "start_frame_0": [
+        -0.1484937071800232,
+        -0.3503069281578064,
+        1.5048120021820068
+      ],
+      "start_to_cross_m": 0.6648851883931352,
+      "start_to_jab_m": 0.09234411788128155
+    },
+    "Socket_KneeR": {
+      "cross_frame_12": [
+        -0.22824430465698242,
+        -0.059838443994522095,
+        0.5555542707443237
+      ],
+      "jab_frame_5": [
+        -0.2572416663169861,
+        0.012216717004776001,
+        0.558844804763794
+      ],
+      "object_type": "EMPTY",
+      "parent_bone": "Shin.R",
+      "parent_type": "BONE",
+      "start_frame_0": [
+        -0.2834126353263855,
+        0.017258360981941223,
+        0.5633823871612549
+      ],
+      "start_to_cross_m": 0.09512487227527194,
+      "start_to_jab_m": 0.027035669412664592
+    }
+  },
+  "textures_on_disk": {
+    "T_Tigre_Albedo.png": {
+      "embedded": "b20be399269728002dcd5dc723a31a5aa051d019a86c71c147d73ed1d05d2272",
+      "file": "b20be399269728002dcd5dc723a31a5aa051d019a86c71c147d73ed1d05d2272",
+      "path": "assets/characters/tigre_na_brasa/T_Tigre_Albedo.png"
+    },
+    "T_Tigre_EmissiveMask.png": {
+      "embedded": "cb77434458c9f23c6e7066f6a7aa9fec0fbe97e8a64e2b85b8a5fe3b128839e2",
+      "file": "cb77434458c9f23c6e7066f6a7aa9fec0fbe97e8a64e2b85b8a5fe3b128839e2",
+      "path": "assets/characters/tigre_na_brasa/T_Tigre_EmissiveMask.png"
+    },
+    "T_Tigre_Metallic.png": {
+      "embedded": "e52e0e467a35cb847894a2288091907624e9473ae05cd5d9c490991f027c894b",
+      "file": "e52e0e467a35cb847894a2288091907624e9473ae05cd5d9c490991f027c894b",
+      "path": "assets/characters/tigre_na_brasa/T_Tigre_Metallic.png"
+    },
+    "T_Tigre_Normal.png": {
+      "embedded": "ad9bd7183f8655a7f5e53cd7439053cf2ef1d298e3bb383ab79f75f36e539fcf",
+      "file": "ad9bd7183f8655a7f5e53cd7439053cf2ef1d298e3bb383ab79f75f36e539fcf",
+      "path": "assets/characters/tigre_na_brasa/T_Tigre_Normal.png"
+    },
+    "T_Tigre_Roughness.png": {
+      "embedded": "6b2a2e6a39d16466eb412452ef7940fb9e46a935d869a4f1d757d9f90b1e1b6b",
+      "file": "6b2a2e6a39d16466eb412452ef7940fb9e46a935d869a4f1d757d9f90b1e1b6b",
+      "path": "assets/characters/tigre_na_brasa/T_Tigre_Roughness.png"
+    }
+  },
+  "thermal_pixel_errors": 0,
+  "transforms": {
+    "Cigarro": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Tigre_Body": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Tigre_Rig": {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "triangles": 15466,
+  "units": "m",
+  "vertices": 11217,
+  "weights": {
+    "max_bone_influences": 3,
+    "max_weight_sum_error": 8.195638656616211e-08,
+    "min_bone_influences": 1,
+    "vertices": 11217
+  }
+}

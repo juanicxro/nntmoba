@@ -1,0 +1,395 @@
+{
+  "actions": {
+    "AA1_JabCross": {
+      "cross_hold_m": 0.0,
+      "first_last_vertex_delta_m": 0.0,
+      "frames": 20,
+      "interval": [
+        0,
+        19
+      ],
+      "jab_hold_m": 0.0,
+      "max_nearest_vertex_error_m": 5.483199856826104e-06,
+      "max_root_m": 0,
+      "max_socket_error_m": 1.8438832276607584e-06
+    },
+    "Idle_Combat": {
+      "first_last_vertex_delta_m": 0.0,
+      "frames": 25,
+      "interval": [
+        0,
+        24
+      ],
+      "max_nearest_vertex_error_m": 4.970775080437306e-06,
+      "max_root_m": 0,
+      "max_socket_error_m": 1.747728985755856e-06
+    },
+    "Run": {
+      "first_last_vertex_delta_m": 0.0,
+      "frames": 17,
+      "interval": [
+        0,
+        16
+      ],
+      "max_nearest_vertex_error_m": 5.750270247517619e-06,
+      "max_root_m": 0,
+      "max_socket_error_m": 5.0608695980920625e-06
+    }
+  },
+  "bbox": {
+    "height": 1.900001049041748,
+    "max": [
+      0.728672206401825,
+      0.29799503087997437,
+      1.899999976158142
+    ],
+    "max_z": 1.899999976158142,
+    "min": [
+      -0.7286720871925354,
+      -0.30591994524002075,
+      -1.0659607596608112e-06
+    ],
+    "min_z": -1.0659607596608112e-06,
+    "size": [
+      1.4573442935943604,
+      0.6039149761199951,
+      1.900001049041748
+    ]
+  },
+  "blender": [
+    5,
+    3,
+    1
+  ],
+  "bone_names": [
+    "Chest",
+    "Clavicle.L",
+    "Clavicle.R",
+    "Elbow.L",
+    "Elbow.R",
+    "Finger0.L",
+    "Finger0.R",
+    "Finger1.L",
+    "Finger1.R",
+    "Finger2.L",
+    "Finger2.R",
+    "Finger3.L",
+    "Finger3.R",
+    "Foot.L",
+    "Foot.R",
+    "Forearm.L",
+    "Forearm.R",
+    "Hand.L",
+    "Hand.R",
+    "Head",
+    "Hem.L",
+    "Hem.R",
+    "Hips",
+    "Knee.L",
+    "Knee.R",
+    "Liner.L",
+    "Liner.R",
+    "Neck",
+    "PonyBase",
+    "PonyTip",
+    "Root",
+    "Shin.L",
+    "Shin.R",
+    "Shorts.L",
+    "Shorts.R",
+    "Spine",
+    "Spine2",
+    "Thigh.L",
+    "Thigh.R",
+    "Thumb.L",
+    "Thumb.R",
+    "ThumbTip.L",
+    "ThumbTip.R",
+    "Tip0.L",
+    "Tip0.R",
+    "Tip1.L",
+    "Tip1.R",
+    "Tip2.L",
+    "Tip2.R",
+    "Tip3.L",
+    "Tip3.R",
+    "Toe.L",
+    "Toe.R",
+    "TwistA.L",
+    "TwistA.R",
+    "TwistB.L",
+    "TwistB.R",
+    "UpperArm.L",
+    "UpperArm.R"
+  ],
+  "bones": 59,
+  "emission": {
+    "doubleSided": true,
+    "emissiveFactor": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "emissiveTexture": {
+      "index": 0
+    },
+    "extensions": {
+      "KHR_materials_emissive_strength": {
+        "emissiveStrength": 2.25
+      }
+    },
+    "extras": {
+      "ColdEmissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "HotEmissiveFactor": [
+        1.0,
+        0.315,
+        0.016
+      ],
+      "HotStrength": 2.25,
+      "LombraThreshold": 0.5
+    },
+    "name": "Tigre_Lombra",
+    "pbrMetallicRoughness": {
+      "baseColorTexture": {
+        "index": 1
+      },
+      "metallicFactor": 0,
+      "roughnessFactor": 0.8399999737739563
+    }
+  },
+  "empty_scene_before_import": {
+    "actions": 0,
+    "armatures": 0,
+    "meshes": 0,
+    "objects": 0
+  },
+  "fps": 24,
+  "glb": "tigre_na_brasa.glb",
+  "idle_bbox": {
+    "height": 1.8083875179290771,
+    "max": [
+      0.5457925200462341,
+      0.3676695227622986,
+      1.808387279510498
+    ],
+    "max_z": 1.808387279510498,
+    "min": [
+      -0.6159663796424866,
+      -0.49770045280456543,
+      -1.8058108253171667e-07
+    ],
+    "min_z": -1.8058108253171667e-07,
+    "size": [
+      1.1617588996887207,
+      0.865369975566864,
+      1.8083875179290771
+    ]
+  },
+  "images": {
+    "T_Tigre_Albedo": [
+      2048,
+      2048
+    ],
+    "T_Tigre_EmissiveMask": [
+      2048,
+      2048
+    ]
+  },
+  "materials": [
+    "Tigre_Lombra",
+    "Tigre_Ouro",
+    "Tigre_Pele",
+    "Tigre_Tecido"
+  ],
+  "meshes": {
+    "Cigarro": {
+      "boundaries": 58,
+      "faces": 92,
+      "multi_face": 0,
+      "quads": 0,
+      "triangles": 92,
+      "vertices": 79,
+      "zero_area": 0
+    },
+    "Tigre_Body": {
+      "boundaries": 5704,
+      "faces": 13150,
+      "multi_face": 0,
+      "quads": 0,
+      "triangles": 13150,
+      "vertices": 9750,
+      "zero_area": 0
+    }
+  },
+  "proof": {
+    "action": "Idle_Combat",
+    "bounds_xy": [
+      [
+        0.4701426923274994,
+        0.42020148038864136
+      ],
+      [
+        0.5244641900062561,
+        0.5606316328048706
+      ]
+    ],
+    "camera": "Cam_MOBA_56",
+    "coverage": 0.14043015241622925,
+    "frame": 0,
+    "lens_mm": 78.0,
+    "location": [
+      2.821157217025757,
+      -20.073577880859375,
+      30.91777229309082
+    ],
+    "pitch": 56.000003500201366
+  },
+  "reference_pose": "REST",
+  "sha256": "375fa870a2f61f1f8babdb3cc1418e0d958df4b180683f7a3c937571ae018264",
+  "sockets": {
+    "Socket_Cigarette": {
+      "cross_frame_12": [
+        0.22073404490947723,
+        -0.4169195890426636,
+        1.4525814056396484
+      ],
+      "jab_frame_5": [
+        0.04001753404736519,
+        -0.3396989107131958,
+        1.4770587682724
+      ],
+      "object_type": "EMPTY",
+      "parent_bone": "Head",
+      "parent_type": "BONE",
+      "start_frame_0": [
+        0.03194265067577362,
+        -0.2688824534416199,
+        1.5054489374160767
+      ],
+      "start_to_cross_m": 0.24566677022410108,
+      "start_to_jab_m": 0.07672141740093465
+    },
+    "Socket_ElbowR": {
+      "cross_frame_12": [
+        -0.004772573709487915,
+        -0.6019952893257141,
+        1.3435509204864502
+      ],
+      "jab_frame_5": [
+        -0.24454273283481598,
+        -0.1674659699201584,
+        1.3028297424316406
+      ],
+      "object_type": "EMPTY",
+      "parent_bone": "Forearm.R",
+      "parent_type": "BONE",
+      "start_frame_0": [
+        -0.32674187421798706,
+        -0.14944937825202942,
+        1.2420469522476196
+      ],
+      "start_to_cross_m": 0.5645928506925851,
+      "start_to_jab_m": 0.10380676214983346
+    },
+    "Socket_FootR": {
+      "cross_frame_12": [
+        -0.2975388467311859,
+        0.048816993832588196,
+        0.055616576224565506
+      ],
+      "jab_frame_5": [
+        -0.48016926646232605,
+        0.049250390380620956,
+        0.04876921698451042
+      ],
+      "object_type": "EMPTY",
+      "parent_bone": "Foot.R",
+      "parent_type": "BONE",
+      "start_frame_0": [
+        -0.45779868960380554,
+        0.056630656123161316,
+        0.0487695150077343
+      ],
+      "start_to_cross_m": 0.16059624003980677,
+      "start_to_jab_m": 0.023556549276998167
+    },
+    "Socket_HandL": {
+      "cross_frame_12": [
+        0.25805798172950745,
+        -0.5669956207275391,
+        1.4589064121246338
+      ],
+      "jab_frame_5": [
+        -0.0564618855714798,
+        -0.8993861675262451,
+        1.4056296348571777
+      ],
+      "object_type": "EMPTY",
+      "parent_bone": "Hand.L",
+      "parent_type": "BONE",
+      "start_frame_0": [
+        0.13274209201335907,
+        -0.42567840218544006,
+        1.4604755640029907
+      ],
+      "start_to_cross_m": 0.18888380547490896,
+      "start_to_jab_m": 0.5130353444890408
+    },
+    "Socket_HandR": {
+      "cross_frame_12": [
+        0.11964517831802368,
+        -0.9527426958084106,
+        1.4196949005126953
+      ],
+      "jab_frame_5": [
+        -0.14932067692279816,
+        -0.4403477907180786,
+        1.5252904891967773
+      ],
+      "object_type": "EMPTY",
+      "parent_bone": "Hand.R",
+      "parent_type": "BONE",
+      "start_frame_0": [
+        -0.14849376678466797,
+        -0.35030677914619446,
+        1.5048118829727173
+      ],
+      "start_to_cross_m": 0.6648853036029134,
+      "start_to_jab_m": 0.09234414339719643
+    },
+    "Socket_KneeR": {
+      "cross_frame_12": [
+        -0.22824549674987793,
+        -0.05983924865722656,
+        0.5555551052093506
+      ],
+      "jab_frame_5": [
+        -0.2572426199913025,
+        0.012216925621032715,
+        0.5588456392288208
+      ],
+      "object_type": "EMPTY",
+      "parent_bone": "Shin.R",
+      "parent_type": "BONE",
+      "start_frame_0": [
+        -0.2834133803844452,
+        0.017258435487747192,
+        0.5633832216262817
+      ],
+      "start_to_cross_m": 0.09512532508604085,
+      "start_to_jab_m": 0.02703544311175924
+    }
+  },
+  "triangles": 13242,
+  "units": "m",
+  "weights": {
+    "max_bone_influences": 3,
+    "max_weight_sum_error": 2.9802322387695312e-08,
+    "min_bone_influences": 1,
+    "vertices": 9829
+  }
+}

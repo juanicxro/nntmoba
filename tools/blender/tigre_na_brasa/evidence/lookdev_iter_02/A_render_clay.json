@@ -1,0 +1,14 @@
+{
+  "blend": "cc5c2f63424c59547e1a1c105c649eb78a5ab66cca074605c88ee9ce890546f7",
+  "captures": {
+    "A1_closeup_face_hands_clay.png": "74325bb0c85e2425e1aa5877ae7067fe3b0fa42749539e249b04908328f1d7a9",
+    "A2_fullbody_clay_compare.png": "7148765710400434923b3b3e3096902df54fca5784138d0249e02ac3fe724349"
+  },
+  "device": "GPU",
+  "frame": 1,
+  "render": "CYCLES",
+  "samples": 36,
+  "tracks": [
+    "Idle_Combat"
+  ]
+}

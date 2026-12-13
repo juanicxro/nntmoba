@@ -42,7 +42,7 @@ namespace NntMoba.Networking.Tests
             match.TryMove(1, target, 0);
             match.Step(0.5f);
             var moving = MarkerSnapshot.From(match.Left);
-            Assert.That(moving.X, Is.EqualTo(-Arena.SpawnOffset + 2f));
+            Assert.That(moving.X, Is.EqualTo(-Arena.SpawnOffset + MarkerState.MovementSpeed * .5f));
             Assert.That(moving.AtDestination, Is.False);
             match.Step(1f);
             var stopped = MarkerSnapshot.From(match.Left);

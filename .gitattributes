@@ -19,6 +19,22 @@
 *.[tT][gG][aA] filter=lfs diff=lfs merge=lfs -text
 *.[wW][aA][vV] filter=lfs diff=lfs merge=lfs -text
 *.[mM][pP]4 filter=lfs diff=lfs merge=lfs -text
+game/Assets/NntMoba/Client/Tigre/*.png filter=lfs diff=lfs merge=lfs -text
+assets/characters/tigre_na_brasa/*.glb filter=lfs diff=lfs merge=lfs -text
+assets/characters/tigre_na_brasa/*.png filter=lfs diff=lfs merge=lfs -text
+
+# The Blender audit hashes the original bytes, including mixed line endings.
+tools/blender/tigre_na_brasa/** -text whitespace=cr-at-eol,-blank-at-eof
+tools/blender/tigre_na_brasa/**/look_seam.py whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+tools/blender/tigre_na_brasa/evidence/**/bridge_*.txt whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+tools/blender/tigre_na_brasa/evidence/** linguist-generated=true
+tools/blender/tigre_na_brasa/evidence/**/*.json -diff
+tools/blender/tigre_na_brasa/evidence/**/scripts/** -diff
+tools/blender/tigre_na_brasa/**/*.glb filter=lfs diff=lfs merge=lfs -text
+tools/blender/tigre_na_brasa/**/*.png filter=lfs diff=lfs merge=lfs -text
+tools/blender/tigre_na_brasa/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+tools/blender/tigre_na_brasa/**/*.npy filter=lfs diff=lfs merge=lfs -text
+tools/blender/tigre_na_brasa/**/*.npz filter=lfs diff=lfs merge=lfs -text
 
 # Unity rewrites empty serialized values as a key followed by a space on PlayMode runs.
 game/ProjectSettings/ProjectSettings.asset whitespace=-blank-at-eol

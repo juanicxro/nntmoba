@@ -1,0 +1,286 @@
+{
+  "animations": {
+    "AA1_JabCross": {
+      "channels": 177,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "max_root_translation": 0.0,
+      "samples": 20,
+      "seconds": [
+        0.0,
+        0.7916666865348816
+      ]
+    },
+    "Idle_Combat": {
+      "channels": 177,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "max_root_translation": 0.0,
+      "samples": 25,
+      "seconds": [
+        0.0,
+        1.0
+      ]
+    },
+    "Run": {
+      "channels": 177,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "max_root_translation": 0.0,
+      "samples": 17,
+      "seconds": [
+        0.0,
+        0.6666666865348816
+      ]
+    }
+  },
+  "bytes": 2981160,
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "images": {
+    "T_Tigre_Albedo": "366fa4867ac4083e141734aefb0a55c2bb7463c1116ddcff90b781ab697741b1",
+    "T_Tigre_EmissiveMask": "b17570e134033d5d1e38a0a0be6e6d50191be41498b972dcde93d40f71a80bfb"
+  },
+  "joints": [
+    "Root",
+    "Hips",
+    "Shorts.L",
+    "Shorts.R",
+    "Spine",
+    "Hem.L",
+    "Hem.R",
+    "Spine2",
+    "Chest",
+    "Clavicle.L",
+    "UpperArm.L",
+    "Elbow.L",
+    "Forearm.L",
+    "Hand.L",
+    "Finger0.L",
+    "Tip0.L",
+    "Finger1.L",
+    "Tip1.L",
+    "Finger2.L",
+    "Tip2.L",
+    "Finger3.L",
+    "Tip3.L",
+    "Thumb.L",
+    "ThumbTip.L",
+    "TwistA.L",
+    "TwistB.L",
+    "Clavicle.R",
+    "UpperArm.R",
+    "Elbow.R",
+    "Forearm.R",
+    "Hand.R",
+    "Finger0.R",
+    "Tip0.R",
+    "Finger1.R",
+    "Tip1.R",
+    "Finger2.R",
+    "Tip2.R",
+    "Finger3.R",
+    "Tip3.R",
+    "Thumb.R",
+    "ThumbTip.R",
+    "TwistA.R",
+    "TwistB.R",
+    "Neck",
+    "Head",
+    "PonyBase",
+    "PonyTip",
+    "Thigh.L",
+    "Knee.L",
+    "Liner.L",
+    "Shin.L",
+    "Foot.L",
+    "Toe.L",
+    "Thigh.R",
+    "Knee.R",
+    "Liner.R",
+    "Shin.R",
+    "Foot.R",
+    "Toe.R"
+  ],
+  "materials": [
+    {
+      "doubleSided": true,
+      "emissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissiveTexture": {
+        "index": 0
+      },
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 2.25
+        }
+      },
+      "extras": {
+        "ColdEmissiveFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "HotEmissiveFactor": [
+          1.0,
+          0.315,
+          0.016
+        ],
+        "HotStrength": 2.25,
+        "LombraThreshold": 0.5
+      },
+      "name": "Tigre_Lombra",
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicFactor": 0,
+        "roughnessFactor": 0.8399999737739563
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Tigre_Tecido",
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicFactor": 0,
+        "roughnessFactor": 0.8600000143051147
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Tigre_Ouro",
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicFactor": 0.46000000834465027,
+        "roughnessFactor": 0.4000000059604645
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Tigre_Pele",
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicFactor": 0,
+        "roughnessFactor": 0.8199999928474426
+      }
+    }
+  ],
+  "max_influences": 3,
+  "meshes": {
+    "Cigarro": [
+      {
+        "influences": 1,
+        "material": "Tigre_Lombra",
+        "max_weight_sum_error": 0.0,
+        "triangles": 92
+      }
+    ],
+    "Tigre_Body": [
+      {
+        "influences": 3,
+        "material": "Tigre_Tecido",
+        "max_weight_sum_error": 0.0,
+        "triangles": 8118
+      },
+      {
+        "influences": 3,
+        "material": "Tigre_Ouro",
+        "max_weight_sum_error": 0.0,
+        "triangles": 684
+      },
+      {
+        "influences": 2,
+        "material": "Tigre_Pele",
+        "max_weight_sum_error": 0.0,
+        "triangles": 2628
+      },
+      {
+        "influences": 2,
+        "material": "Tigre_Lombra",
+        "max_weight_sum_error": 0.0,
+        "triangles": 1720
+      }
+    ]
+  },
+  "skin_count": 1,
+  "sockets": {
+    "Socket_Cigarette": "Head",
+    "Socket_ElbowR": "Forearm.R",
+    "Socket_FootR": "Foot.R",
+    "Socket_HandL": "Hand.L",
+    "Socket_HandR": "Hand.R",
+    "Socket_KneeR": "Shin.R"
+  },
+  "triangles": 13242
+}

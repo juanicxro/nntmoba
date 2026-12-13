@@ -1,0 +1,235 @@
+{
+  "before": {
+    "file": "C:\\Users\\juanp\\Documents\\ChatGPT\\moba\\tools\\blender\\tigre_na_brasa\\evidence\\iter_04\\11c_idle_lombra.png",
+    "sha256": "b08c4a3705d51be0cfe18a2e6d836d20956fff24104065052df3d8753ab149d1"
+  },
+  "camera": {
+    "bounds_xy": [
+      [
+        0.1013483926653862,
+        0.018503904342651367
+      ],
+      [
+        0.8132221102714539,
+        0.964335560798645
+      ]
+    ],
+    "camera": "Retrato",
+    "coverage": 0.9458316564559937,
+    "lens_mm": 78.0,
+    "location": [
+      1.1831766366958618,
+      -4.780462265014648,
+      1.934558391571045
+    ],
+    "pitch": 11.99998482720661
+  },
+  "clip": "Idle_Combat",
+  "color": [
+    "Standard",
+    "None",
+    0.0
+  ],
+  "engine": "CYCLES",
+  "frame": 1,
+  "image_sha256": "fa4657fc42b070b470151c2960b58c2e1b83f54a7273d67cb1ba5ff7426fe8ee",
+  "levels": {
+    "0.0": 0.0,
+    "0.01": 0.0,
+    "0.49": 0.0,
+    "0.5": 6.650000095367432,
+    "1.0": 6.650000095367432
+  },
+  "materials": {
+    "Tigre_Lombra": {
+      "Base Color": [
+        "Albedo"
+      ],
+      "Emission Color": [
+        "Brasa_HDR"
+      ],
+      "Metallic": [
+        "Metallic"
+      ],
+      "Normal": [
+        "Normal Map"
+      ],
+      "Roughness": [
+        "Roughness"
+      ]
+    },
+    "Tigre_Ouro": {
+      "Base Color": [
+        "Albedo"
+      ],
+      "Metallic": [
+        "Metallic"
+      ],
+      "Normal": [
+        "Normal Map"
+      ],
+      "Roughness": [
+        "Roughness"
+      ]
+    },
+    "Tigre_Pele": {
+      "Base Color": [
+        "Albedo"
+      ],
+      "Metallic": [
+        "Metallic"
+      ],
+      "Normal": [
+        "Normal Map"
+      ],
+      "Roughness": [
+        "Roughness"
+      ]
+    },
+    "Tigre_Tecido": {
+      "Base Color": [
+        "Albedo"
+      ],
+      "Metallic": [
+        "Metallic"
+      ],
+      "Normal": [
+        "Normal Map"
+      ],
+      "Roughness": [
+        "Roughness"
+      ]
+    }
+  },
+  "params": {
+    "Quality": "High",
+    "Saturation": 1.0,
+    "Size": 0.28999999165534973,
+    "Smoothness": 0.10000000149011612,
+    "Strength": 0.7200000286102295,
+    "Threshold": 0.699999988079071,
+    "Type": "Fog Glow"
+  },
+  "ramp": [
+    [
+      0.0,
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      0.15000000596046448,
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      0.25,
+      [
+        1.0,
+        0.04373503103852272,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      0.44999998807907104,
+      [
+        1.0,
+        0.04373503103852272,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      0.6000000238418579,
+      [
+        1.0,
+        0.34191441535949707,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      0.800000011920929,
+      [
+        1.0,
+        0.34191441535949707,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      0.8999999761581421,
+      [
+        1.0,
+        0.9046611785888672,
+        0.4793201684951782,
+        1.0
+      ]
+    ],
+    [
+      1.0,
+      [
+        1.0,
+        0.9046611785888672,
+        0.4793201684951782,
+        1.0
+      ]
+    ]
+  ],
+  "source": "f748ff4f602f21833f3351c5285911ce1762429c02e0489bbbb3059af105ab0c",
+  "textures": {
+    "T_Tigre_Albedo.png": {
+      "packed": "3cb55bf39d9291a5c1670115e3a3691d0cfd3e8331b2b4966b80628440e60456",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "sRGB"
+    },
+    "T_Tigre_EmissiveMask.png": {
+      "packed": "cb77434458c9f23c6e7066f6a7aa9fec0fbe97e8a64e2b85b8a5fe3b128839e2",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "Non-Color"
+    },
+    "T_Tigre_Metallic.png": {
+      "packed": "9dac8ece45858cedd48f5c1988ab9d053f1cc9264cc4efab3da3b26d505be162",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "Non-Color"
+    },
+    "T_Tigre_Normal.png": {
+      "packed": "76e60064576b1e5ee397a74d70d50893b72ec60f11dbcc17de99e641b5e80da1",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "Non-Color"
+    },
+    "T_Tigre_Roughness.png": {
+      "packed": "fd32c919f92ca5605178a7e3b07c7e344f902147d152a9d24df4cae83bdf47db",
+      "size": [
+        2048,
+        2048
+      ],
+      "space": "Non-Color"
+    }
+  },
+  "version": [
+    5,
+    3,
+    1
+  ]
+}

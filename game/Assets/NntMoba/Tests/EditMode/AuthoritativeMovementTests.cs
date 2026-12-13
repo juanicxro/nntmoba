@@ -47,8 +47,9 @@ namespace NntMoba.Simulation.Tests
             match.TryMove(12, -Arena.SpawnOffset + 5, 0);
             match.TryMove(45, Arena.SpawnOffset - 3, 0);
             match.Step(0.5f);
-            Assert.That(match.Left.Marker.Position.X, Is.EqualTo(-Arena.SpawnOffset + 2));
-            Assert.That(match.Right.Marker.Position.X, Is.EqualTo(Arena.SpawnOffset - 2));
+            const float travel = MarkerState.MovementSpeed * .5f;
+            Assert.That(match.Left.Marker.Position.X, Is.EqualTo(-Arena.SpawnOffset + travel));
+            Assert.That(match.Right.Marker.Position.X, Is.EqualTo(Arena.SpawnOffset - travel));
             Assert.That(match.Step(1), Is.True);
             Assert.That(match.Left.Marker.Position.X, Is.EqualTo(-Arena.SpawnOffset + 5));
             Assert.That(match.Right.Marker.Position.X, Is.EqualTo(Arena.SpawnOffset - 3));

@@ -1,0 +1,12 @@
+21:58:31 | INFO: Data are loaded, start creating Blender stuff
+21:58:31 | INFO: Blender create Mesh node Cigarro
+21:58:31 | INFO: Blender create Mesh node Tigre_Body
+21:58:31 | INFO: glTF import finished in 0.15s
+00:02.625  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:05.531  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpjdcl3wtp\quadro.exr'
+00:08.718  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpfi3gmfch\quadro.exr'
+00:12.593  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp_7rr8j0s\quadro.exr'
+00:16.281  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpzljgftuv\quadro.exr'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

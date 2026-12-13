@@ -1,0 +1,21 @@
+{
+  "relief_mm": [
+    -3.734257936477661,
+    3.8036770820617676
+  ],
+  "islands_padding_overlap": 0,
+  "coverage": 3711656,
+  "active": [
+    "Cigarro",
+    "Deltoide_Biceps_Ulna.L",
+    "Deltoide_Biceps_Ulna.R",
+    "Perna.L",
+    "Perna.R"
+  ],
+  "gradation": {
+    "Solado.L": 0.8204444050788879,
+    "Perna.L": 0.9626408219337463,
+    "Bandagens.R": 1.0059019327163696,
+    "Dread_00": 1.0439999103546143
+  }
+}

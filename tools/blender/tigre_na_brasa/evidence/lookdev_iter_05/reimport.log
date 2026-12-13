@@ -1,0 +1,14 @@
+00:00.515  blend            | Read blend: "C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\tigre_na_brasa.blend"
+21:57:46 | INFO: Data are loaded, start creating Blender stuff
+21:57:46 | INFO: Blender create Mesh node Cigarro
+21:57:46 | INFO: Blender create Mesh node Tigre_Body
+21:57:46 | INFO: glTF import finished in 0.13s
+MOTION {'AA1_JabCross': {'interval': [0, 19], 'frames': 20, 'nla_source': [1, 20], 'max_root_m': 0.0, 'max_socket_error_m': 3.0090246905436244e-06, 'max_socket_error_vs_v0_m': 3.435810421723261e-06, 'max_joint_head_error_m': 4.037529020696186e-06, 'max_bidirectional_nearest_vertex_error_m': 8.47749015520094e-06, 'first_last_vertex_delta_m': 0.0, 'nonfinite': 0, 'jab_hold_m': 0.0, 'cross_hold_m': 0.0}, 'Idle_Combat': {'interval': [0, 24], 'frames': 25, 'nla_source': [1, 25], 'max_root_m': 0.0, 'max_socket_error_m': 3.0715668001198825e-06, 'max_socket_error_vs_v0_m': 2.231259195650599e-06, 'max_joint_head_error_m': 3.1274782746006182e-06, 'max_bidirectional_nearest_vertex_error_m': 4.936351615469903e-06, 'first_last_vertex_delta_m': 0.0, 'nonfinite': 0}, 'Run': {'interval': [0, 16], 'frames': 17, 'nla_source': [1, 17], 'max_root_m': 0.0, 'max_socket_error_m': 4.745241968629471e-06, 'max_socket_error_vs_v0_m': 5.617283206985072e-06, 'max_joint_head_error_m': 4.7753978907532476e-06, 'max_bidirectional_nearest_vertex_error_m': 1.2122120097046718e-05, 'first_last_vertex_delta_m': 0.0, 'nonfinite': 0}} bbox {'min': [-0.7270368337631226, -0.3078354001045227, -9.081688290279999e-07], 'max': [0.7270370125770569, 0.29670119285583496, 1.9000000953674316], 'min_z': -9.081688290279999e-07, 'max_z': 1.9000000953674316, 'height': 1.900001049041748, 'size': [1.4540739059448242, 0.6045365929603577, 1.900001049041748]}
+00:08.562  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:13.484  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmptyqoa5k6\quadro.exr'
+00:18.656  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpszpom_f0\quadro.exr'
+00:22.953  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmpx3zzbfnh\quadro.exr'
+00:27.140  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp_g21b25v\quadro.exr'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

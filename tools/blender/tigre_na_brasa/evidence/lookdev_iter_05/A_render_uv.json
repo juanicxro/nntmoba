@@ -1,0 +1,13 @@
+{
+  "blend": "e7ea9dfde51acd3f724dd0546f500336605788f15e29a20a176a51a3543f1633",
+  "captures": {
+    "A3_shorts_uv_check.png": "0d03505ad36bf88ffe77729d7b7931bace2916d564c26bf2fbcd63c4b2246aba"
+  },
+  "device": "GPU",
+  "frame": 1,
+  "render": "CYCLES",
+  "samples": 36,
+  "tracks": [
+    "Idle_Combat"
+  ]
+}

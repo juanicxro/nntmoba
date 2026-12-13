@@ -1,0 +1,149 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UpperBody
+  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+  m_Elements:
+  - m_Path:
+    m_Weight: 0
+  - m_Path: Cigarro
+    m_Weight: 0
+  - m_Path: Tigre_Body
+    m_Weight: 0
+  - m_Path: Tigre_Rig
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Shorts.L
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Shorts.R
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Spine
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Hem.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Hem.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Elbow.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L/Hand.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L/Hand.L/Finger0.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L/Hand.L/Finger0.L/Tip0.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L/Hand.L/Finger1.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L/Hand.L/Finger1.L/Tip1.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L/Hand.L/Finger2.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L/Hand.L/Finger2.L/Tip2.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L/Hand.L/Finger3.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L/Hand.L/Finger3.L/Tip3.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L/Hand.L/Socket_HandL
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L/Hand.L/Thumb.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L/Hand.L/Thumb.L/ThumbTip.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L/TwistA.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.L/UpperArm.L/Forearm.L/TwistB.L
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Elbow.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/Hand.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/Hand.R/Finger0.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/Hand.R/Finger0.R/Tip0.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/Hand.R/Finger1.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/Hand.R/Finger1.R/Tip1.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/Hand.R/Finger2.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/Hand.R/Finger2.R/Tip2.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/Hand.R/Finger3.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/Hand.R/Finger3.R/Tip3.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/Hand.R/Socket_HandR
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/Hand.R/Thumb.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/Hand.R/Thumb.R/ThumbTip.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/Socket_ElbowR
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/TwistA.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Clavicle.R/UpperArm.R/Forearm.R/TwistB.R
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Neck
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Neck/Head
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Neck/Head/PonyBase
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Neck/Head/PonyBase/PonyTip
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Spine/Spine2/Chest/Neck/Head/Socket_Cigarette
+    m_Weight: 1
+  - m_Path: Tigre_Rig/Root/Hips/Thigh.L
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Thigh.L/Knee.L
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Thigh.L/Liner.L
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Thigh.L/Shin.L
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Thigh.L/Shin.L/Foot.L
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Thigh.L/Shin.L/Foot.L/Toe.L
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Thigh.R
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Thigh.R/Knee.R
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Thigh.R/Liner.R
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Thigh.R/Shin.R
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Thigh.R/Shin.R/Foot.R
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Thigh.R/Shin.R/Foot.R/Socket_FootR
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Thigh.R/Shin.R/Foot.R/Toe.R
+    m_Weight: 0
+  - m_Path: Tigre_Rig/Root/Hips/Thigh.R/Shin.R/Socket_KneeR
+    m_Weight: 0

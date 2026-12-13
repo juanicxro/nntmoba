@@ -16,13 +16,13 @@ namespace NntMoba.Client
         private readonly FighterView view;
         private readonly FighterControls controls;
 
-        public TrainingArena(LocalMarker player, MarkerState body, ArenaInput input, Mesh traveller)
+        public TrainingArena(LocalMarker player, MarkerState body, ArenaInput input)
         {
             this.input = input;
             camera = input.GetComponent<Camera>();
             State = new FighterState(body, TrainingTargets());
-            hud = new FighterHud(State, camera);
-            view = new FighterView(player, traveller, State);
+            view = new FighterView(player, State);
+            hud = new FighterHud(State, camera, view);
             controls = new FighterControls(input, State, hud, view, Pick);
             input.OverTrainingHud = p => hud.Contains(p, controls.Aim.HasValue);
         }
@@ -66,7 +66,7 @@ namespace NntMoba.Client
             {
                 var target = State.Targets[i];
                 if (!target.Targetable) continue;
-                var foot = ArenaProjection.ToWorld(target.Position, 0);
+                var foot = ArenaProjection.ToWorld(view.DisplayPosition(target), 0);
                 var bottom = camera.WorldToScreenPoint(foot);
                 if (bottom.z <= 0) continue;
                 float top = camera.WorldToScreenPoint(foot + Vector3.up * FighterView.DummyHeight).y;

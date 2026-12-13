@@ -18,6 +18,9 @@ namespace NntMoba.Client
         }
 
         private readonly FighterState fighter;
+        private readonly TigreAvatar avatar;
+        private readonly FighterView presentation;
+        private Transform strikeTarget;
         private readonly Material ink;
         private readonly Mesh mesh;
         private readonly List<Vector3> points = new List<Vector3>(2048);
@@ -40,9 +43,12 @@ namespace NntMoba.Client
         private const float S = Arena.Scale;
         public Vector3? ThrowTip { get; private set; }
 
-        public TrainingEffects(GameObject root, Shader shader, FighterState state)
+        public TrainingEffects(GameObject root, Shader shader, FighterState state, TigreAvatar character,
+            FighterView presentation)
         {
             fighter = state;
+            avatar = character;
+            this.presentation = presentation;
             ink = new Material(shader) { name = "Indicadores", renderQueue = 3010 };
             mesh = new Mesh { name = "Indicadores de treino" };
             mesh.MarkDynamic();
@@ -55,15 +61,16 @@ namespace NntMoba.Client
 
         private static Vector3 Floor(ArenaPoint p) => ArenaProjection.ToWorld(p, .14f * S);
 
-        public void Cast(FighterMove move, ArenaPoint start, ArenaPoint direction, bool hot)
+        public void Cast(FighterMove move, ArenaPoint start, ArenaPoint direction, bool hot, Transform pad)
         {
+            if (move != FighterMove.Drag) strikeTarget = pad;
             if (move != FighterMove.Teep && move != FighterMove.Elbow &&
                 move != FighterMove.Dash && move != FighterMove.Throw) return;
             cast = move;
             origin = Floor(start);
             axis = ArenaProjection.ToWorld(direction, 0);
             tint = hot ? Gold : Cyan;
-            remaining = .38f;
+            remaining = move == FighterMove.Teep ? .52f : .38f;
         }
 
         public void Hit(ArenaPoint position, HitKind kind)
@@ -89,13 +96,15 @@ namespace NntMoba.Client
             colors.Clear();
             indices.Clear();
             var center = Floor(fighter.Position);
+            if (strikeTarget != null && avatar.Contact != null && avatar.ContactWeight > 0)
+                DrawContact(avatar.Contact.position, avatar.ContactWeight);
             for (int i = 0; i < fighter.Targets.Count; i++)
             {
                 var target = fighter.Targets[i];
-                var p = Floor(target.Position);
+                var p = Floor(presentation.DisplayPosition(target));
                 bool active = target == fighter.AttackTarget || target == hover;
                 Ring(p, Arena.MarkerRadius, active ? .12f : .055f, Alpha(Scarlet, active ? .96f : .5f));
-                if (target.StunRemaining + target.MiniRemaining > 0)
+                if (presentation.ShowStun(target) || target.MiniRemaining > 0)
                 {
                     var above = p + Vector3.up * FighterView.DummyHeight;
                     Ring(above, .82f * S, .065f, Gold);
@@ -135,7 +144,7 @@ namespace NntMoba.Client
             }
             if (fighter.Clinched)
             {
-                var from = Floor(fighter.ClinchTarget.Position);
+                var from = Floor(presentation.DisplayPosition(fighter.ClinchTarget));
                 Ring((center + from) * .5f, 2.7f * S, .09f, Gold);
                 if (preview == Command.Q && cursor.HasValue)
                     ThrowTip = Arrow(from, AimAxis(from, cursor.Value), ThrowRange, Gold);
@@ -201,6 +210,28 @@ namespace NntMoba.Client
             mesh.SetTriangles(indices, 0);
         }
 
+        // The simulation's melee range extends beyond the fist. A short,
+        // tapered accent on the frame of full extension bridges that gap.
+        private void DrawContact(Vector3 socket, float weight)
+        {
+            // Aim at the moving face of the bag, including its recoil.
+            float height = Mathf.Clamp(socket.y / S, 1.1f, 3.25f);
+            float radius = height > 2.6f ? .53f : .75f;
+            var end = strikeTarget.TransformPoint(0, height, radius);
+            var reach = end - socket;
+            if (reach.sqrMagnitude < .12f * S * S || Vector3.Dot(reach, avatar.transform.forward) < .24f * S) return;
+            var side = Vector3.Cross(Vector3.up, reach).normalized;
+            var color = fighter.Heated ? Gold : new Color(1.9f, 1.64f, 1.21f);
+            for (int i = -1; i <= 1; i++)
+            {
+                var from = socket + side * (i * .12f * S);
+                var tip = end + side * (i * .32f * S);
+                var span = side * ((i == 0 ? .14f : .065f) * weight * S);
+                Quad(from - span, from + span, tip + span * .14f, tip - span * .14f,
+                    Alpha(color, weight * (i == 0 ? .87f : .62f)));
+            }
+        }
+
         private Vector3 AimAxis(Vector3 from, ArenaPoint cursor)
         {
             var aim = Floor(cursor) - from;
@@ -209,7 +240,7 @@ namespace NntMoba.Client
 
         private void DrawOrder()
         {
-            var p = orderFocus == null ? orderPoint : Floor(orderFocus.Position);
+            var p = orderFocus == null ? orderPoint : Floor(presentation.DisplayPosition(orderFocus));
             float fade = Mathf.Clamp01(orderLeft * 6);
             var color = Alpha(attackOrder ? Scarlet : Cyan, fade);
             float size = orderFocus == null ? .6f : 1.4f;

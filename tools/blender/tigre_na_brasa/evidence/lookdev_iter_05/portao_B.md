@@ -1,0 +1,17 @@
+# Portão B · PASS · quinta rodada
+
+Abri B1 a B4 e os cinco PNGs dos mapas gerados nesta rodada. Usei a folha 2 como alvo da guarda e da brasa. Na ausência de um anexo de imagem separado para a terceira referência, a metade esquerda de B3 reproduz a [metade quente do render v0](../iter_04/11c_idle_lombra.png), com 0 pixels alterados. O estúdio foi ajustado entre a v0 e a entrega.
+
+| Prova | O que aparece no arquivo |
+|---|---|
+| [B1 · 49% e 50%, Idle_Combat](B1_hero_34_cold_vs_hot.png) | PASS. A pele tem tons mais vivos na face, nos dedos e nos joelhos. As faixas formam diagonais com sombra entre as tiras. Há canelado na regata, costura na barra e luz nas bordas do zíper. A sola escura dá peso ao tênis. Os dois tigres dourados têm a orelha livre e o focinho voltado para dentro. |
+| [B1 · brasa](B1_hero_34_cold_vs_hot.png) | PASS. Na direita, uma linha branco-dourada percorre o centro das listras e cede ao laranja-âmbar nas bordas. O halo ultrapassa o contorno dos braços, a pele recebe luz e a ponta do cigarro acende. O estúdio contém dois recortes quentes auxiliares. Desligar só o Fog Glow no mesmo quadro reduziu o pico da contribuição em até 0,644 em espaço linear. |
+| [B2 · leitura a 56°](B2_moba56_cold_vs_hot.png) | PASS. Câmera de 78 mm, ocupação vertical medida de 14,04%. A guarda, o rabo alto e a base aberta definem a direção. Distingo as áreas acesas nos antebraços e nas pernas. O ganho no vermelho acima de 60 níveis afetou 853 pixels, dos quais 506 classificados como âmbar e 88 como núcleo claro. Nenhum destes pixels saturou os três canais juntos. A ponta do cigarro é pequena demais para avaliar aqui. |
+| [B3 · v0 e passe atual](B3_before_vs_after.png) | PASS. Vejo a mudança do perfil do capuz, dos dedos e das mechas, da articulação do joelho, do calçado e dos desenhos nos shorts. A estampa deixou de cruzar a frente do tecido em direção à virilha. A silhueta ainda exibe segmentos mais angulares que os da ilustração, sobretudo nas extremidades. |
+| [B4 · mapas](B4_maps_sheet.png) | PASS. Na primeira linha ficam albedo e normal. A linha inferior mostra rugosidade e máscara. Conferi também o [metálico](T_Tigre_Metallic.png) individualmente. As estampas têm correspondência entre mapas, sem emissão. |
+
+O [bake do Cycles](B_bake.json) transferiu os planos da [cópia de 961.536 triângulos](Versions/B_highpoly.blend) para o atlas de 2048 × 2048. O mapa de normais e os canais de oclusão e curvatura cobrem 3.346.585 texels, incluindo a margem. O [gradiente](B_fields.json) multiplica o albedo da sola por 0,820 em média e o de uma mecha superior por 1,044. A [rugosidade medida](B_mapas.json) fica entre 0,624 e 0,718 na pele, 0,824 e 0,918 no tecido, 0,282 e 0,376 no metal e 0,667 e 0,796 na área de tênis sem metal. A mediana do canal metálico é 0,784. Os pixels de transição das estampas recebem valores intermediários.
+
+A máscara tem 157 níveis, com 4.195 texels brancos e 53.892 intermediários. Os únicos donos de texels ativos são os dois braços, as duas pernas e o cigarro. O controle do [shader reaberto](B_shader.json) dá 0 em 0,49 e 6,65 a partir de 0,50. O render bruto chegou a 29,09 antes da curva de exibição. O par composto não contém valores negativos ou não finitos.
+
+[Pixels e controle de halo](B_pixels.json) · [Câmera próxima](B1_prova.json) · [Câmera MOBA](B2_prova.json) · [Origem de B3](B3_prova.json) · [Mapas usados em B4](B4_prova.json).

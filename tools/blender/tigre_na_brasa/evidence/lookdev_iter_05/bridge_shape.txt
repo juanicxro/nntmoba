@@ -1,0 +1,10 @@
+Blender code executed successfully. Request: bb_mcp_1797123190428_2bb0fe.
+Output:
+BB_DIGEST_BEFORE:f2214946db5b34d197025730260fddd0fc32760b
+BB_DIGEST_TEST_RESULT:{"ok": true, "skipped": true, "reason": "explicit_diagnostic_only"}
+BB_DIGEST_AFTER:f2214946db5b34d197025730260fddd0fc32760b
+MOLDE {"blend": "123282c97ee3bb40f165db5030dc9697b9dd5f1a320db520eba898af39400f4a", "input": "de8006aed5e8ec3f62c54057d391c5f0fcb1797a49e45855287239df31f79791", "measures": {"Cal\u00e7ao.L": {"art": [429.81822613527146, 562.8628087379628, 64.88310057065759, 63.32500756279694, -10.145935863459298], "changed": 52, "corte": "corte4", "max_rest_mm": 21.277191162109375, "mean_rest_mm": 1.0539886951446533, "tris": 400, "vertices": 220}, "Cal\u00e7ao.R": {"art": [293.4870016124954, 578.9566810927872, 65.8046368784993, 62.404390009444825, -20.698704016265165], "changed": 54, "corte": "corte4", "max_rest_mm": 19.707294464111328, "mean_rest_mm": 0.8891485333442688, "tris": 400, "vertices": 220}}, "scene": "Tigre \u2022 lookdev_iter_05", "source": "6eabc2a9c08c846baeb0cebdee3c166c9fdfd88b501575e112e96c6a67a58597", "version": [5, 3, 1]}
+PRESERVADA True Tigre na Brasa • v0 122
+
+BB_DELTA_ALWAYS:ok
+BB_SCENE_CHECKS:{"issue_counts": {"surface_intersection": 20}, "skipped_checks": ["collision_object_limit", "issue_limit"], "details": "result.scene_checks"}

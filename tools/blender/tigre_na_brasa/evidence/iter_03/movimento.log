@@ -1,0 +1,6 @@
+Idle_Combat [(2, 'PonyTip', 17), (2, 'PonyTip', 16), (2, 'PonyTip', 15), (2, 'PonyTip', 14), (2, 'PonyTip', 5), (2, 'PonyTip', 4), (2, 'PonyTip', 3), (2, 'PonyTip', 2), (1, 'UpperArm.R', 18), (1, 'UpperArm.R', 17), (1, 'UpperArm.R', 16), (1, 'UpperArm.R', 15)]
+Run [(33, 'Shin.R', 5), (33, 'Shin.L', 13), (28, 'Thigh.R', 4), (28, 'Thigh.L', 12), (28, 'Liner.R', 4), (28, 'Liner.L', 12), (27, 'Shin.R', 6), (27, 'Shin.L', 14), (27, 'Knee.R', 5), (27, 'Knee.L', 13), (23, 'Knee.R', 4), (23, 'Knee.L', 12)]
+AA1_JabCross [(36, 'UpperArm.L', 8), (36, 'Hand.L', 9), (36, 'Hand.L', 5), (36, 'Clavicle.R', 12), (35, 'UpperArm.L', 6), (35, 'Hand.R', 12), (33, 'UpperArm.R', 13), (32, 'TwistB.R', 13), (31, 'TwistA.R', 13), (31, 'Forearm.R', 13), (30, 'TwistB.L', 12), (30, 'TwistB.L', 8)]
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -1,0 +1,10 @@
+Blender code executed successfully. Request: bb_mcp_1797121473701_26f870.
+Output:
+BB_DIGEST_BEFORE:c2e5bb5cdfc3eb9a11ee6d03205a9a58c1ebc21d
+BB_DIGEST_TEST_RESULT:{"ok": true, "skipped": true, "reason": "explicit_diagnostic_only"}
+BB_DIGEST_AFTER:f2214946db5b34d197025730260fddd0fc32760b
+AUDITORIA {"armature_bones": 59, "cameras": ["Cam_Hero", "Cam_MOBA_56"], "control": 0.0, "engine": "CYCLES", "glow": "Fog Glow", "images": {"T_Tigre_Albedo.png": [2048, 2048, "684fb0c95a317fe29b7e0d07abb67f893107facb684a1cb22bb6fedb3116cc9b"], "T_Tigre_EmissiveMask.png": [2048, 2048, "cb77434458c9f23c6e7066f6a7aa9fec0fbe97e8a64e2b85b8a5fe3b128839e2"], "T_Tigre_Metallic.png": [2048, 2048, "9dac8ece45858cedd48f5c1988ab9d053f1cc9264cc4efab3da3b26d505be162"], "T_Tigre_Normal.png": [2048, 2048, "76e60064576b1e5ee397a74d70d50893b72ec60f11dbcc17de99e641b5e80da1"], "T_Tigre_Roughness.png": [2048, 2048, "fd32c919f92ca5605178a7e3b07c7e344f902147d152a9d24df4cae83bdf47db"]}, "materials": ["Tigre_Lombra", "Tigre_Ouro", "Tigre_Pele", "Tigre_Tecido"], "max_influences": 3, "parts": 120, "rig": "Tigre_Rig", "scale": 1.0, "scene": "Tigre na Brasa \u2022 Lookdev", "sha256": "c0e5f5a5bd3e1856f67760efabfc2bd5b2541ab896de08e5ec9cda3f2db34013", "sockets": {"Socket_Cigarette": "Head", "Socket_ElbowR": "Forearm.R", "Socket_FootR": "Foot.R", "Socket_HandL": "Hand.L", "Socket_HandR": "Hand.R", "Socket_KneeR": "Shin.R"}, "source": "tigre_na_brasa.blend", "tracks": {"AA1_JabCross": ["AA1_JabCross", 1.0, 20.0], "Idle_Combat": ["Idle_Combat", 1.0, 25.0], "Run": ["Run", 1.0, 17.0]}, "triangles": 15466, "units": "METRIC", "uv": ["UV_Tigre"], "version": [5, 3, 1], "vertices": 8198}
+CENA_PRESERVADA {"active": "Tigre na Brasa \u2022 v0", "same": true, "objects": 122, "scenes": ["Scene", "Tigre na Brasa \u2022 v0", "Tigre_v0_iter_01", "Tigre_v0_iter_02", "Tigre na Brasa \u2022 Lookdev"]}
+
+BB_DELTA_ALWAYS:ok
+BB_SCENE_CHECKS:{"issue_counts": {"surface_intersection": 20}, "skipped_checks": ["collision_object_limit", "issue_limit"], "details": "result.scene_checks"}

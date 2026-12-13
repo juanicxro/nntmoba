@@ -1,0 +1,16 @@
+C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\estudio.py:57: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes=True
+00:02.375  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\estudio.py:75: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes=True
+00:06.391  render           | Saved: 'C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\evidence\iter_02\01_front_apose.png'
+00:10.094  render           | Saved: 'C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\evidence\iter_02\02_side_apose.png'
+00:13.797  render           | Saved: 'C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\evidence\iter_02\03_back_apose.png'
+C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\estudio.py:106: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=bpy.data.materials.new('Aresta');mat.use_nodes=True
+C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\estudio.py:120: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  white=bpy.data.materials.new('Clay');white.use_nodes=True
+00:18.219  render           | Saved: 'C:\Users\juanp\Documents\ChatGPT\moba\tools\blender\tigre_na_brasa\evidence\iter_02\04_wireframe_joints.png'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

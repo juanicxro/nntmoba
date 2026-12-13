@@ -36,7 +36,7 @@ Em uma cópia limpa, o último comando não exibe arquivos.
    [ProjectVersion.txt](game/ProjectSettings/ProjectVersion.txt).
 2. No Unity Hub, abra a pasta `game/` e aguarde a importação dos pacotes.
 3. Abra `Assets/Scenes/SampleScene.unity` e entre em Play Mode. Na janela Game,
-   alterne entre 1920 × 1080 e 2400 × 1080. Confira o aventureiro na base azul.
+   alterne entre 1920 × 1080 e 2400 × 1080. Confira o Tigre na Brasa na base azul.
    Pressione **F2** para conferir os quatro cantos do piso,
    as bases azul e vermelha, as duas rotas claras e o centro roxo.
    Verifique se não há erros no Console.
@@ -54,8 +54,10 @@ Support (Mono)** e **Linux Dedicated Server Build Support** no editor.
 ## Treinar com o Tigre na Brasa
 
 Inicie o cliente Windows sem parâmetros de rede ou use Play na cena inicial.
-O treino é local. O servidor e os clientes conectados continuam usando o
-protocolo de movimentação existente.
+No treino local, o Tigre alterna entre guarda, caminhada e golpes. A partir
+de 50 de Lombra, as listras e a brasa acendem. Em rede, os clientes exibem
+o mesmo modelo em guarda ou andando, conforme os dados de movimento do
+servidor. O combate e a Lombra continuam exclusivos do treino.
 
 ### Controles no PC
 
@@ -191,9 +193,11 @@ iniciar. Para testar em rede, compile cliente e servidor com o mesmo mapa.
 | Objetivos | `ResourceX`, `ResourceZ` e `ResourceRadius` definem as quatro zonas âmbar. `Neutral` e `NeutralRadius` definem a reserva central. |
 | Corredores | Em `BuildBlocks()`, cada chamada a `Wall(x0, z0, x1, z1)` descreve um retângulo no quadrante superior direito e gera os espelhos nos demais. |
 
-Com a velocidade de 4 unidades/s, a linha central da rota fica a 5 s do
-centro do recurso mais próximo. Da base até o ponto da rota em frente à
-torre externa são cerca de 14,4 s seguindo os nós. Para medir o tempo de
+O treino e o servidor usam a velocidade base de **4,8 unidades/s**, definida em
+[MarkerState.MovementSpeed](game/Assets/NntMoba/Simulation/MarkerState.cs).
+Sem o bônus do W, o percurso da linha central da rota ao centro do recurso
+mais próximo leva cerca de 4,2 s. Da base até o ponto da rota em frente à
+torre externa são cerca de 12 s seguindo os nós. Para medir o tempo de
 rota, clique primeiro na curva. Um clique direto pode cortar pela selva.
 
 Paredes, limites, torres e núcleos usam `BoxCollider` sólido na camada
@@ -206,7 +210,7 @@ são apenas referências espaciais.
 ## Ajustar o visual da arena
 
 Em `ArenaGreybox.cs`, `PlayerHeight` vale 4 unidades antes de `Arena.Scale`.
-O aventureiro mede 5,2 cabeças, incluindo barba e cabelo. `TowerHeight` e
+O modelo de 1,90 m usa essa altura de referência e flexiona os joelhos na guarda. `TowerHeight` e
 `WallHeight` valem respectivamente 1,92 e 0,76 vezes a altura do personagem.
 Cada torre tem 7,68 unidades de altura e base octogonal de 4 unidades
 entre faces opostas. Essas medidas afetam as malhas. As posições e os volumes de
@@ -217,13 +221,50 @@ colisão continuam vindo de `Arena.Blocks`, inclusive a altura usada pelos raios
 | Terra e grama | `ArenaTerrain.hlsl` suaviza a borda pela distância aos segmentos das rotas. O limite atual é de 32 segmentos nas duas rotas somadas. |
 | Paredes | `ArenaRuins.cs` define o talude e os cortes dos cantos. `ArenaFloor.cs` calcula a sombra de contato das estruturas ao carregar. |
 | Estruturas e objetivos | `ArenaMonuments.cs` modela as peças. `ArenaGlow.shader` limita o brilho volumétrico à parte visível de cada cristal. |
-| Aventureiro e seleção | `ArenaTraveller.cs` modela o personagem. `LocalMarker.cs` posiciona o anel sem alterar o ponto de referência da simulação. |
+| Lutador e seleção | [Tigre.prefab](game/Assets/NntMoba/Client/Tigre/Tigre.prefab) reúne o modelo, os clipes e a máscara do tronco. `LocalMarker.cs` posiciona o corpo e o anel com o mesmo pivô da simulação. |
 | Luz e atmosfera | `SampleScene.unity` define o sol a 68°, a luz ambiente e a névoa. Em `Assets/Settings/`, `PC_RPAsset` controla o alcance das sombras, `PC_Renderer` controla o SSAO e `SampleSceneProfile` controla o Bloom. |
 
 Para verificar no Windows, caminhe da base até uma torre e observe a sombra
 acompanhar os pés para baixo e à direita. Use **Y** para conferir os cantos
 das ruínas e as quatro plataformas douradas. Com **F2**, confira se as
 sombras continuam visíveis no extremo oposto da arena.
+
+### Atualizar o modelo do Tigre
+
+A Unity importa o FBX e os quatro mapas de [Client/Tigre](game/Assets/NntMoba/Client/Tigre/)
+diretamente. Para regenerá-los depois de editar o [GLB](assets/characters/tigre_na_brasa/tigre_na_brasa.glb),
+execute na raiz do repositório com o Blender 5.3.1 e os scripts de rig disponíveis.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 --python tools/unity/export_tigre.py
+```
+
+Conserve os arquivos `.meta` para manter os vínculos do prefab. O conversor
+reutiliza a malha, os pesos e os mapas do GLB. Na cópia de jogo, gera 15
+clipes a 60 Hz com as poses e os apoios de [tigre_motion.py](tools/unity/tigre_motion.py).
+As [notas de animação](tools/unity/MOVIMENTO.md) descrevem as referências
+de movimento, os pontos de contato e os testes.
+
+Para conferir o modelo e as provas de produção, rode
+`python -B tools/blender/tigre_na_brasa/look_verify.py --decode` com NumPy,
+Pillow e PyAV. O [relatório da versão atual](tools/blender/tigre_na_brasa/LOOKDEV.md)
+inclui o histórico da v0. Os inventários SHA-256 dependem dos bytes originais
+das capturas, scripts e registros do Blender, preservados pelo Git.
+
+No [TigreAvatar.cs](game/Assets/NntMoba/Client/Tigre/TigreAvatar.cs), o Tigre
+parte da guarda alta de `Idle_Combat`. Ao se mover em duelo, solta o braço
+de trás e mantém a mão da frente alta em `GuardMove`. Entre 1,5 e 2 s de
+movimento contínuo, passa para a caminhada livre de `Run`. Novos cliques
+mantêm a contagem. Parar e voltar a andar em combate ou trocar outro golpe
+reinicia o intervalo. O impulso de W usa a corrida `Rush` e deixa os braços
+livres. Os três ciclos compartilham a fase dos passos.
+
+Na aproximação de um alvo, o Tigre levanta a guarda antes do ataque.
+O quadro 10 de `AA1_JabCross` liga o jab ao direto se
+a simulação confirmar o segundo golpe. O R usa `FlyingKnee` antes do clinche.
+O R+W usa uma sequência contínua em `ClinchKnees`. A máscara `UpperBody`
+permite usar W em movimento. O anel, a câmera e as colisões do lutador
+continuam na posição calculada pela simulação.
 
 ## Assemblies e testes
 

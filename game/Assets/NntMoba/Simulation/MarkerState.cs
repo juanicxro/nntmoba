@@ -5,7 +5,7 @@ namespace NntMoba.Simulation
 {
     public sealed class MarkerState
     {
-        public const float MovementSpeed = 4f;
+        public const float MovementSpeed = 4.8f;
         private readonly Stack<ArenaPoint> turns = new Stack<ArenaPoint>();
 
         public ArenaPoint Position { get; private set; }

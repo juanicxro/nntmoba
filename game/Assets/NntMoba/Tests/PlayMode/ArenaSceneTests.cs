@@ -9,9 +9,6 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
-#if UNITY_EDITOR
-using Unity.Collections;
-#endif
 
 namespace NntMoba.PlayMode.Tests
 {
@@ -31,10 +28,13 @@ namespace NntMoba.PlayMode.Tests
             Assert.That(sun.transform.forward.x, Is.Positive);
             Assert.That(sun.transform.forward.z, Is.Negative);
             Assert.That(floor.GetComponent<MeshRenderer>().receiveShadows, Is.True);
-            Assert.That(marker.GetComponent<MeshRenderer>().shadowCastingMode, Is.EqualTo(ShadowCastingMode.On));
-            var body = marker.GetComponent<MeshRenderer>().bounds;
+            Assert.That(marker.GetComponent<MeshRenderer>().shadowCastingMode, Is.EqualTo(ShadowCastingMode.Off));
+            var points = CharacterVertices(marker);
+            var body = new Bounds(points[0], Vector3.zero);
+            foreach (var point in points) body.Encapsulate(point);
             Assert.That(body.min.y, Is.EqualTo(0).Within(.001f));
-            Assert.That(body.size.y, Is.EqualTo(4 * Arena.Scale).Within(.001f));
+            // The four-unit fighter bends both knees in guard.
+            Assert.That(body.size.y / Arena.Scale, Is.InRange(3.74f, 3.83f));
             Assert.That(body.size.x / body.size.y, Is.InRange(.5f, .8f));
 
             Physics.SyncTransforms();
@@ -94,9 +94,7 @@ namespace NntMoba.PlayMode.Tests
                 {
                     camera.aspect = aspect;
                     yield return null;
-#if UNITY_EDITOR
                     AssertBodyFraming(camera, player);
-#endif
                     AssertGroundAccuracy(camera);
                     foreach (var tower in towers)
                     {
@@ -114,30 +112,31 @@ namespace NntMoba.PlayMode.Tests
             }
         }
 
-#if UNITY_EDITOR
+        private static Vector3[] CharacterVertices(LocalMarker player)
+        {
+            var skin = player.GetComponentsInChildren<SkinnedMeshRenderer>().Single(s => s.name == "Tigre_Body");
+            Assert.That(skin.shadowCastingMode, Is.EqualTo(ShadowCastingMode.On));
+            var pose = new Mesh();
+            // TransformPoint below applies the parent scale once.
+            skin.BakeMesh(pose, useScale: true);
+            var points = pose.vertices;
+            Object.Destroy(pose);
+            for (int i = 0; i < points.Length; ++i)
+                points[i] = skin.transform.TransformPoint(points[i]);
+            return points;
+        }
+
         private static void AssertBodyFraming(Camera camera, LocalMarker player)
         {
-            // Project actual vertices, including the stance and cape, excluding
-            // the flat selection ring. A vertical line misses their depth.
-            var mesh = player.GetComponent<MeshFilter>().sharedMesh;
-            using var data = UnityEditor.MeshUtility.AcquireReadOnlyMeshData(mesh);
-            using var points = new NativeArray<Vector3>(mesh.vertexCount, Allocator.Temp);
-            using var colors = new NativeArray<Color>(mesh.vertexCount, Allocator.Temp);
-            data[0].GetVertices(points);
-            data[0].GetColors(colors);
             float low = 1, high = 0;
-            for (int i = 0; i < points.Length; ++i)
+            foreach (var world in CharacterVertices(player))
             {
-                if (colors[i].a < -1.5f)
-                    continue;
-                var world = player.transform.TransformPoint(points[i]);
                 float y = camera.WorldToViewportPoint(world).y;
                 low = Mathf.Min(low, y);
                 high = Mathf.Max(high, y);
             }
             Assert.That(high - low, Is.InRange(.08f, .10f));
         }
-#endif
 
         [UnityTest]
         public IEnumerator RenderedVerticalsStayOverTheirFeetAtBothScreenEdges()
@@ -241,9 +240,7 @@ namespace NntMoba.PlayMode.Tests
                 Assert.That(camera.fieldOfView, Is.InRange(25f, 30f));
                 Assert.That(camera.transform.eulerAngles.x, Is.InRange(55f, 58f));
                 Assert.That(camera.transform.eulerAngles.y, Is.EqualTo(ArenaFraming.Yaw).Within(.01f));
-#if UNITY_EDITOR
                 AssertBodyFraming(camera, Object.FindFirstObjectByType<LocalMarker>());
-#endif
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F2));
                 yield return null;
                 yield return null;

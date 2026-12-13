@@ -9,8 +9,8 @@ namespace NntMoba.Networking
     public sealed partial class DirectSession
     {
         private Match match;
-        private GameObject leftView;
-        private GameObject rightView;
+        private LocalMarker leftView;
+        private LocalMarker rightView;
         private ArenaCamera arenaCamera;
 
         private void InitializeRoster(SessionRole role)
@@ -31,7 +31,7 @@ namespace NntMoba.Networking
 
             if (template == null)
                 throw new System.InvalidOperationException("A cena do cliente precisa de um marcador local.");
-            leftView = template.gameObject;
+            leftView = template;
             rightView = Instantiate(leftView);
             arenaCamera = FindFirstObjectByType<ArenaCamera>();
             var colors = new MaterialPropertyBlock();
@@ -93,26 +93,31 @@ namespace NntMoba.Networking
                 arenaCamera.Follow(rightView.transform);
         }
 
-        private static void Apply(GameObject view, MarkerSnapshot marker)
+        private static void Apply(LocalMarker view, MarkerSnapshot marker)
         {
+            var player = view.gameObject;
             if (marker.ConnectionId < 0)
             {
-                view.SetActive(false);
+                player.SetActive(false);
                 return;
             }
-            if (!view.activeSelf)
-                view.name = $"Player {marker.ConnectionId}";
-            view.transform.position = new Vector3(marker.X, 0.35f, marker.Z);
-            if (!view.activeSelf)
-                view.SetActive(true);
+            var position = new Vector3(marker.X, 0.35f, marker.Z);
+            var delta = player.activeSelf ? position - view.transform.position : Vector3.zero;
+            view.transform.position = position;
+            if (!player.activeSelf)
+            {
+                player.name = $"Player {marker.ConnectionId}";
+                player.SetActive(true);
+            }
+            view.PresentSnapshot(delta, marker.AtDestination);
         }
 
         private void ClearViews()
         {
             if (leftView != null)
-                leftView.SetActive(false);
+                leftView.gameObject.SetActive(false);
             if (rightView != null)
-                rightView.SetActive(false);
+                rightView.gameObject.SetActive(false);
         }
 
         private void ReleaseRoster()

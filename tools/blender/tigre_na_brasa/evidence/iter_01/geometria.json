@@ -1,0 +1,1174 @@
+{
+  "bbox": {
+    "height": 1.899999976158142,
+    "max": [
+      0.7297468781471252,
+      0.3211708962917328,
+      1.899999976158142
+    ],
+    "max_z": 1.899999976158142,
+    "min": [
+      -0.7297468781471252,
+      -0.3063703775405884,
+      0.0
+    ],
+    "min_z": 0.0,
+    "size": [
+      1.4594937562942505,
+      0.6275413036346436,
+      1.899999976158142
+    ]
+  },
+  "device": "GPU",
+  "engine": "CYCLES",
+  "head": {
+    "height": 0.33484697341918945,
+    "max": [
+      0.15865063667297363,
+      0.2952960431575775,
+      1.899999976158142
+    ],
+    "max_z": 1.899999976158142,
+    "min": [
+      -0.16432952880859375,
+      -0.1531851887702942,
+      1.5651530027389526
+    ],
+    "min_z": 1.5651530027389526,
+    "size": [
+      0.3229801654815674,
+      0.4484812319278717,
+      0.33484697341918945
+    ]
+  },
+  "head_ratio": 5.674233685784471,
+  "meshes": {
+    "Argola.L": {
+      "boundaries": 0,
+      "faces": 60,
+      "multi_face": 0,
+      "quads": 60,
+      "triangles": 120,
+      "vertices": 60,
+      "zero_area": 0
+    },
+    "Argola.R": {
+      "boundaries": 0,
+      "faces": 60,
+      "multi_face": 0,
+      "quads": 60,
+      "triangles": 120,
+      "vertices": 60,
+      "zero_area": 0
+    },
+    "Asa.L": {
+      "boundaries": 0,
+      "faces": 23,
+      "multi_face": 0,
+      "quads": 21,
+      "triangles": 52,
+      "vertices": 28,
+      "zero_area": 0
+    },
+    "Asa.R": {
+      "boundaries": 0,
+      "faces": 23,
+      "multi_face": 0,
+      "quads": 21,
+      "triangles": 52,
+      "vertices": 28,
+      "zero_area": 0
+    },
+    "Bandagens.L": {
+      "boundaries": 0,
+      "faces": 146,
+      "multi_face": 0,
+      "quads": 144,
+      "triangles": 308,
+      "vertices": 156,
+      "zero_area": 0
+    },
+    "Bandagens.R": {
+      "boundaries": 0,
+      "faces": 146,
+      "multi_face": 0,
+      "quads": 144,
+      "triangles": 308,
+      "vertices": 156,
+      "zero_area": 0
+    },
+    "Boca": {
+      "boundaries": 8,
+      "faces": 3,
+      "multi_face": 0,
+      "quads": 3,
+      "triangles": 6,
+      "vertices": 8,
+      "zero_area": 0
+    },
+    "Cabedal.L": {
+      "boundaries": 0,
+      "faces": 130,
+      "multi_face": 0,
+      "quads": 128,
+      "triangles": 284,
+      "vertices": 144,
+      "zero_area": 0
+    },
+    "Cabedal.R": {
+      "boundaries": 0,
+      "faces": 130,
+      "multi_face": 0,
+      "quads": 128,
+      "triangles": 284,
+      "vertices": 144,
+      "zero_area": 0
+    },
+    "Calçao.L": {
+      "boundaries": 40,
+      "faces": 200,
+      "multi_face": 0,
+      "quads": 200,
+      "triangles": 400,
+      "vertices": 220,
+      "zero_area": 0
+    },
+    "Calçao.R": {
+      "boundaries": 40,
+      "faces": 200,
+      "multi_face": 0,
+      "quads": 200,
+      "triangles": 400,
+      "vertices": 220,
+      "zero_area": 0
+    },
+    "Capuz": {
+      "boundaries": 48,
+      "faces": 140,
+      "multi_face": 0,
+      "quads": 140,
+      "triangles": 280,
+      "vertices": 165,
+      "zero_area": 0
+    },
+    "Cavanhaque": {
+      "boundaries": 28,
+      "faces": 40,
+      "multi_face": 0,
+      "quads": 40,
+      "triangles": 80,
+      "vertices": 55,
+      "zero_area": 0
+    },
+    "Cigarro": {
+      "boundaries": 0,
+      "faces": 42,
+      "multi_face": 0,
+      "quads": 40,
+      "triangles": 92,
+      "vertices": 48,
+      "zero_area": 0
+    },
+    "Cilio.L": {
+      "boundaries": 10,
+      "faces": 4,
+      "multi_face": 0,
+      "quads": 4,
+      "triangles": 8,
+      "vertices": 10,
+      "zero_area": 0
+    },
+    "Cilio.R": {
+      "boundaries": 10,
+      "faces": 4,
+      "multi_face": 0,
+      "quads": 4,
+      "triangles": 8,
+      "vertices": 10,
+      "zero_area": 0
+    },
+    "Clavicula_Regata": {
+      "boundaries": 0,
+      "faces": 338,
+      "multi_face": 0,
+      "quads": 336,
+      "triangles": 716,
+      "vertices": 360,
+      "zero_area": 0
+    },
+    "Concha.L": {
+      "boundaries": 0,
+      "faces": 26,
+      "multi_face": 0,
+      "quads": 24,
+      "triangles": 60,
+      "vertices": 32,
+      "zero_area": 0
+    },
+    "Concha.R": {
+      "boundaries": 0,
+      "faces": 26,
+      "multi_face": 0,
+      "quads": 24,
+      "triangles": 60,
+      "vertices": 32,
+      "zero_area": 0
+    },
+    "Cos_elastico": {
+      "boundaries": 0,
+      "faces": 226,
+      "multi_face": 0,
+      "quads": 224,
+      "triangles": 508,
+      "vertices": 256,
+      "zero_area": 0
+    },
+    "Costeleta.L": {
+      "boundaries": 0,
+      "faces": 20,
+      "multi_face": 0,
+      "quads": 18,
+      "triangles": 44,
+      "vertices": 24,
+      "zero_area": 0
+    },
+    "Costeleta.R": {
+      "boundaries": 0,
+      "faces": 20,
+      "multi_face": 0,
+      "quads": 18,
+      "triangles": 44,
+      "vertices": 24,
+      "zero_area": 0
+    },
+    "Couro-1.L": {
+      "boundaries": 0,
+      "faces": 17,
+      "multi_face": 0,
+      "quads": 15,
+      "triangles": 36,
+      "vertices": 20,
+      "zero_area": 0
+    },
+    "Couro-1.R": {
+      "boundaries": 0,
+      "faces": 17,
+      "multi_face": 0,
+      "quads": 15,
+      "triangles": 36,
+      "vertices": 20,
+      "zero_area": 0
+    },
+    "Couro1.L": {
+      "boundaries": 0,
+      "faces": 17,
+      "multi_face": 0,
+      "quads": 15,
+      "triangles": 36,
+      "vertices": 20,
+      "zero_area": 0
+    },
+    "Couro1.R": {
+      "boundaries": 0,
+      "faces": 17,
+      "multi_face": 0,
+      "quads": 15,
+      "triangles": 36,
+      "vertices": 20,
+      "zero_area": 0
+    },
+    "Cursor.L": {
+      "boundaries": 0,
+      "faces": 12,
+      "multi_face": 0,
+      "quads": 10,
+      "triangles": 26,
+      "vertices": 15,
+      "zero_area": 0
+    },
+    "Cursor.R": {
+      "boundaries": 0,
+      "faces": 12,
+      "multi_face": 0,
+      "quads": 10,
+      "triangles": 26,
+      "vertices": 15,
+      "zero_area": 0
+    },
+    "Dedo0.L": {
+      "boundaries": 0,
+      "faces": 44,
+      "multi_face": 0,
+      "quads": 42,
+      "triangles": 94,
+      "vertices": 49,
+      "zero_area": 0
+    },
+    "Dedo0.R": {
+      "boundaries": 0,
+      "faces": 44,
+      "multi_face": 0,
+      "quads": 42,
+      "triangles": 94,
+      "vertices": 49,
+      "zero_area": 0
+    },
+    "Dedo1.L": {
+      "boundaries": 0,
+      "faces": 44,
+      "multi_face": 0,
+      "quads": 42,
+      "triangles": 94,
+      "vertices": 49,
+      "zero_area": 0
+    },
+    "Dedo1.R": {
+      "boundaries": 0,
+      "faces": 44,
+      "multi_face": 0,
+      "quads": 42,
+      "triangles": 94,
+      "vertices": 49,
+      "zero_area": 0
+    },
+    "Dedo2.L": {
+      "boundaries": 0,
+      "faces": 44,
+      "multi_face": 0,
+      "quads": 42,
+      "triangles": 94,
+      "vertices": 49,
+      "zero_area": 0
+    },
+    "Dedo2.R": {
+      "boundaries": 0,
+      "faces": 44,
+      "multi_face": 0,
+      "quads": 42,
+      "triangles": 94,
+      "vertices": 49,
+      "zero_area": 0
+    },
+    "Dedo3.L": {
+      "boundaries": 0,
+      "faces": 44,
+      "multi_face": 0,
+      "quads": 42,
+      "triangles": 94,
+      "vertices": 49,
+      "zero_area": 0
+    },
+    "Dedo3.R": {
+      "boundaries": 0,
+      "faces": 44,
+      "multi_face": 0,
+      "quads": 42,
+      "triangles": 94,
+      "vertices": 49,
+      "zero_area": 0
+    },
+    "Deltoide_Biceps_Ulna.L": {
+      "boundaries": 0,
+      "faces": 212,
+      "multi_face": 0,
+      "quads": 210,
+      "triangles": 444,
+      "vertices": 224,
+      "zero_area": 0
+    },
+    "Deltoide_Biceps_Ulna.R": {
+      "boundaries": 0,
+      "faces": 212,
+      "multi_face": 0,
+      "quads": 210,
+      "triangles": 444,
+      "vertices": 224,
+      "zero_area": 0
+    },
+    "Dread_00": {
+      "boundaries": 0,
+      "faces": 42,
+      "multi_face": 0,
+      "quads": 40,
+      "triangles": 92,
+      "vertices": 48,
+      "zero_area": 0
+    },
+    "Dread_01": {
+      "boundaries": 0,
+      "faces": 42,
+      "multi_face": 0,
+      "quads": 40,
+      "triangles": 92,
+      "vertices": 48,
+      "zero_area": 0
+    },
+    "Dread_02": {
+      "boundaries": 0,
+      "faces": 42,
+      "multi_face": 0,
+      "quads": 40,
+      "triangles": 92,
+      "vertices": 48,
+      "zero_area": 0
+    },
+    "Dread_03": {
+      "boundaries": 0,
+      "faces": 42,
+      "multi_face": 0,
+      "quads": 40,
+      "triangles": 92,
+      "vertices": 48,
+      "zero_area": 0
+    },
+    "Dread_04": {
+      "boundaries": 0,
+      "faces": 42,
+      "multi_face": 0,
+      "quads": 40,
+      "triangles": 92,
+      "vertices": 48,
+      "zero_area": 0
+    },
+    "Dread_05": {
+      "boundaries": 0,
+      "faces": 42,
+      "multi_face": 0,
+      "quads": 40,
+      "triangles": 92,
+      "vertices": 48,
+      "zero_area": 0
+    },
+    "Dread_06": {
+      "boundaries": 0,
+      "faces": 42,
+      "multi_face": 0,
+      "quads": 40,
+      "triangles": 92,
+      "vertices": 48,
+      "zero_area": 0
+    },
+    "Dread_07": {
+      "boundaries": 0,
+      "faces": 42,
+      "multi_face": 0,
+      "quads": 40,
+      "triangles": 92,
+      "vertices": 48,
+      "zero_area": 0
+    },
+    "Dread_08": {
+      "boundaries": 0,
+      "faces": 42,
+      "multi_face": 0,
+      "quads": 40,
+      "triangles": 92,
+      "vertices": 48,
+      "zero_area": 0
+    },
+    "Dread_09": {
+      "boundaries": 0,
+      "faces": 42,
+      "multi_face": 0,
+      "quads": 40,
+      "triangles": 92,
+      "vertices": 48,
+      "zero_area": 0
+    },
+    "Fita_0.L": {
+      "boundaries": 0,
+      "faces": 22,
+      "multi_face": 0,
+      "quads": 20,
+      "triangles": 46,
+      "vertices": 25,
+      "zero_area": 0
+    },
+    "Fita_0.R": {
+      "boundaries": 0,
+      "faces": 22,
+      "multi_face": 0,
+      "quads": 20,
+      "triangles": 46,
+      "vertices": 25,
+      "zero_area": 0
+    },
+    "Fita_1.L": {
+      "boundaries": 0,
+      "faces": 22,
+      "multi_face": 0,
+      "quads": 20,
+      "triangles": 46,
+      "vertices": 25,
+      "zero_area": 0
+    },
+    "Fita_1.R": {
+      "boundaries": 0,
+      "faces": 22,
+      "multi_face": 0,
+      "quads": 20,
+      "triangles": 46,
+      "vertices": 25,
+      "zero_area": 0
+    },
+    "Franja.L": {
+      "boundaries": 0,
+      "faces": 30,
+      "multi_face": 0,
+      "quads": 28,
+      "triangles": 66,
+      "vertices": 35,
+      "zero_area": 0
+    },
+    "Franja.R": {
+      "boundaries": 0,
+      "faces": 30,
+      "multi_face": 0,
+      "quads": 28,
+      "triangles": 66,
+      "vertices": 35,
+      "zero_area": 0
+    },
+    "Helice.L": {
+      "boundaries": 0,
+      "faces": 22,
+      "multi_face": 0,
+      "quads": 20,
+      "triangles": 46,
+      "vertices": 25,
+      "zero_area": 0
+    },
+    "Helice.R": {
+      "boundaries": 0,
+      "faces": 22,
+      "multi_face": 0,
+      "quads": 20,
+      "triangles": 46,
+      "vertices": 25,
+      "zero_area": 0
+    },
+    "Iris0.L": {
+      "boundaries": 0,
+      "faces": 29,
+      "multi_face": 0,
+      "quads": 27,
+      "triangles": 68,
+      "vertices": 36,
+      "zero_area": 0
+    },
+    "Iris0.R": {
+      "boundaries": 0,
+      "faces": 29,
+      "multi_face": 0,
+      "quads": 27,
+      "triangles": 68,
+      "vertices": 36,
+      "zero_area": 0
+    },
+    "Iris1.L": {
+      "boundaries": 0,
+      "faces": 23,
+      "multi_face": 0,
+      "quads": 21,
+      "triangles": 52,
+      "vertices": 28,
+      "zero_area": 0
+    },
+    "Iris1.R": {
+      "boundaries": 0,
+      "faces": 23,
+      "multi_face": 0,
+      "quads": 21,
+      "triangles": 52,
+      "vertices": 28,
+      "zero_area": 0
+    },
+    "Iris2.L": {
+      "boundaries": 0,
+      "faces": 23,
+      "multi_face": 0,
+      "quads": 21,
+      "triangles": 52,
+      "vertices": 28,
+      "zero_area": 0
+    },
+    "Iris2.R": {
+      "boundaries": 0,
+      "faces": 23,
+      "multi_face": 0,
+      "quads": 21,
+      "triangles": 52,
+      "vertices": 28,
+      "zero_area": 0
+    },
+    "Jaqueta": {
+      "boundaries": 78,
+      "faces": 308,
+      "multi_face": 0,
+      "quads": 308,
+      "triangles": 616,
+      "vertices": 348,
+      "zero_area": 0
+    },
+    "Labio": {
+      "boundaries": 0,
+      "faces": 17,
+      "multi_face": 0,
+      "quads": 15,
+      "triangles": 36,
+      "vertices": 20,
+      "zero_area": 0
+    },
+    "Laco0.L": {
+      "boundaries": 0,
+      "faces": 22,
+      "multi_face": 0,
+      "quads": 20,
+      "triangles": 46,
+      "vertices": 25,
+      "zero_area": 0
+    },
+    "Laco0.R": {
+      "boundaries": 0,
+      "faces": 22,
+      "multi_face": 0,
+      "quads": 20,
+      "triangles": 46,
+      "vertices": 25,
+      "zero_area": 0
+    },
+    "Laco1.L": {
+      "boundaries": 0,
+      "faces": 22,
+      "multi_face": 0,
+      "quads": 20,
+      "triangles": 46,
+      "vertices": 25,
+      "zero_area": 0
+    },
+    "Laco1.R": {
+      "boundaries": 0,
+      "faces": 22,
+      "multi_face": 0,
+      "quads": 20,
+      "triangles": 46,
+      "vertices": 25,
+      "zero_area": 0
+    },
+    "Laco2.L": {
+      "boundaries": 0,
+      "faces": 22,
+      "multi_face": 0,
+      "quads": 20,
+      "triangles": 46,
+      "vertices": 25,
+      "zero_area": 0
+    },
+    "Laco2.R": {
+      "boundaries": 0,
+      "faces": 22,
+      "multi_face": 0,
+      "quads": 20,
+      "triangles": 46,
+      "vertices": 25,
+      "zero_area": 0
+    },
+    "Laco3.L": {
+      "boundaries": 0,
+      "faces": 22,
+      "multi_face": 0,
+      "quads": 20,
+      "triangles": 46,
+      "vertices": 25,
+      "zero_area": 0
+    },
+    "Laco3.R": {
+      "boundaries": 0,
+      "faces": 22,
+      "multi_face": 0,
+      "quads": 20,
+      "triangles": 46,
+      "vertices": 25,
+      "zero_area": 0
+    },
+    "Lapela.L": {
+      "boundaries": 14,
+      "faces": 12,
+      "multi_face": 0,
+      "quads": 12,
+      "triangles": 24,
+      "vertices": 20,
+      "zero_area": 0
+    },
+    "Lapela.R": {
+      "boundaries": 14,
+      "faces": 12,
+      "multi_face": 0,
+      "quads": 12,
+      "triangles": 24,
+      "vertices": 20,
+      "zero_area": 0
+    },
+    "Lingueta.L": {
+      "boundaries": 0,
+      "faces": 34,
+      "multi_face": 0,
+      "quads": 32,
+      "triangles": 76,
+      "vertices": 40,
+      "zero_area": 0
+    },
+    "Lingueta.R": {
+      "boundaries": 0,
+      "faces": 34,
+      "multi_face": 0,
+      "quads": 32,
+      "triangles": 76,
+      "vertices": 40,
+      "zero_area": 0
+    },
+    "Meia.L": {
+      "boundaries": 0,
+      "faces": 62,
+      "multi_face": 0,
+      "quads": 60,
+      "triangles": 140,
+      "vertices": 72,
+      "zero_area": 0
+    },
+    "Meia.R": {
+      "boundaries": 0,
+      "faces": 62,
+      "multi_face": 0,
+      "quads": 60,
+      "triangles": 140,
+      "vertices": 72,
+      "zero_area": 0
+    },
+    "Narina.L": {
+      "boundaries": 0,
+      "faces": 14,
+      "multi_face": 0,
+      "quads": 12,
+      "triangles": 32,
+      "vertices": 18,
+      "zero_area": 0
+    },
+    "Narina.R": {
+      "boundaries": 0,
+      "faces": 14,
+      "multi_face": 0,
+      "quads": 12,
+      "triangles": 32,
+      "vertices": 18,
+      "zero_area": 0
+    },
+    "Nariz": {
+      "boundaries": 0,
+      "faces": 52,
+      "multi_face": 0,
+      "quads": 50,
+      "triangles": 116,
+      "vertices": 60,
+      "zero_area": 0
+    },
+    "No": {
+      "boundaries": 0,
+      "faces": 44,
+      "multi_face": 0,
+      "quads": 42,
+      "triangles": 108,
+      "vertices": 56,
+      "zero_area": 0
+    },
+    "Olho.L": {
+      "boundaries": 12,
+      "faces": 8,
+      "multi_face": 0,
+      "quads": 8,
+      "triangles": 16,
+      "vertices": 15,
+      "zero_area": 0
+    },
+    "Olho.R": {
+      "boundaries": 12,
+      "faces": 8,
+      "multi_face": 0,
+      "quads": 8,
+      "triangles": 16,
+      "vertices": 15,
+      "zero_area": 0
+    },
+    "Orelha.L": {
+      "boundaries": 0,
+      "faces": 47,
+      "multi_face": 0,
+      "quads": 45,
+      "triangles": 104,
+      "vertices": 54,
+      "zero_area": 0
+    },
+    "Orelha.R": {
+      "boundaries": 0,
+      "faces": 47,
+      "multi_face": 0,
+      "quads": 45,
+      "triangles": 104,
+      "vertices": 54,
+      "zero_area": 0
+    },
+    "Palpebra.L": {
+      "boundaries": 8,
+      "faces": 3,
+      "multi_face": 0,
+      "quads": 3,
+      "triangles": 6,
+      "vertices": 8,
+      "zero_area": 0
+    },
+    "Palpebra.R": {
+      "boundaries": 8,
+      "faces": 3,
+      "multi_face": 0,
+      "quads": 3,
+      "triangles": 6,
+      "vertices": 8,
+      "zero_area": 0
+    },
+    "Perna.L": {
+      "boundaries": 0,
+      "faces": 198,
+      "multi_face": 0,
+      "quads": 196,
+      "triangles": 416,
+      "vertices": 210,
+      "zero_area": 0
+    },
+    "Perna.R": {
+      "boundaries": 0,
+      "faces": 198,
+      "multi_face": 0,
+      "quads": 196,
+      "triangles": 416,
+      "vertices": 210,
+      "zero_area": 0
+    },
+    "Piercing": {
+      "boundaries": 0,
+      "faces": 14,
+      "multi_face": 0,
+      "quads": 12,
+      "triangles": 32,
+      "vertices": 18,
+      "zero_area": 0
+    },
+    "Polegar.L": {
+      "boundaries": 0,
+      "faces": 50,
+      "multi_face": 0,
+      "quads": 48,
+      "triangles": 108,
+      "vertices": 56,
+      "zero_area": 0
+    },
+    "Polegar.R": {
+      "boundaries": 0,
+      "faces": 50,
+      "multi_face": 0,
+      "quads": 48,
+      "triangles": 108,
+      "vertices": 56,
+      "zero_area": 0
+    },
+    "Raiz": {
+      "boundaries": 0,
+      "faces": 102,
+      "multi_face": 0,
+      "quads": 100,
+      "triangles": 236,
+      "vertices": 120,
+      "zero_area": 0
+    },
+    "Rosto": {
+      "boundaries": 0,
+      "faces": 386,
+      "multi_face": 0,
+      "quads": 384,
+      "triangles": 812,
+      "vertices": 408,
+      "zero_area": 0
+    },
+    "Sobrancelha.L": {
+      "boundaries": 14,
+      "faces": 10,
+      "multi_face": 0,
+      "quads": 10,
+      "triangles": 20,
+      "vertices": 18,
+      "zero_area": 0
+    },
+    "Sobrancelha.R": {
+      "boundaries": 14,
+      "faces": 10,
+      "multi_face": 0,
+      "quads": 10,
+      "triangles": 20,
+      "vertices": 18,
+      "zero_area": 0
+    },
+    "Solado.L": {
+      "boundaries": 0,
+      "faces": 98,
+      "multi_face": 0,
+      "quads": 96,
+      "triangles": 220,
+      "vertices": 112,
+      "zero_area": 0
+    },
+    "Solado.R": {
+      "boundaries": 0,
+      "faces": 98,
+      "multi_face": 0,
+      "quads": 96,
+      "triangles": 220,
+      "vertices": 112,
+      "zero_area": 0
+    },
+    "Sorriso": {
+      "boundaries": 18,
+      "faces": 14,
+      "multi_face": 0,
+      "quads": 14,
+      "triangles": 28,
+      "vertices": 24,
+      "zero_area": 0
+    },
+    "Tranca0.L": {
+      "boundaries": 0,
+      "faces": 37,
+      "multi_face": 0,
+      "quads": 35,
+      "triangles": 80,
+      "vertices": 42,
+      "zero_area": 0
+    },
+    "Tranca1.L": {
+      "boundaries": 0,
+      "faces": 37,
+      "multi_face": 0,
+      "quads": 35,
+      "triangles": 80,
+      "vertices": 42,
+      "zero_area": 0
+    },
+    "Tranca1.R": {
+      "boundaries": 0,
+      "faces": 37,
+      "multi_face": 0,
+      "quads": 35,
+      "triangles": 80,
+      "vertices": 42,
+      "zero_area": 0
+    },
+    "Tranca2.L": {
+      "boundaries": 0,
+      "faces": 37,
+      "multi_face": 0,
+      "quads": 35,
+      "triangles": 80,
+      "vertices": 42,
+      "zero_area": 0
+    },
+    "Tranca2.R": {
+      "boundaries": 0,
+      "faces": 37,
+      "multi_face": 0,
+      "quads": 35,
+      "triangles": 80,
+      "vertices": 42,
+      "zero_area": 0
+    },
+    "Tranca3.L": {
+      "boundaries": 0,
+      "faces": 30,
+      "multi_face": 0,
+      "quads": 28,
+      "triangles": 66,
+      "vertices": 35,
+      "zero_area": 0
+    },
+    "Tranca3.R": {
+      "boundaries": 0,
+      "faces": 30,
+      "multi_face": 0,
+      "quads": 28,
+      "triangles": 66,
+      "vertices": 35,
+      "zero_area": 0
+    },
+    "Tranca4.L": {
+      "boundaries": 0,
+      "faces": 30,
+      "multi_face": 0,
+      "quads": 28,
+      "triangles": 66,
+      "vertices": 35,
+      "zero_area": 0
+    },
+    "Tranca4.R": {
+      "boundaries": 0,
+      "faces": 30,
+      "multi_face": 0,
+      "quads": 28,
+      "triangles": 66,
+      "vertices": 35,
+      "zero_area": 0
+    }
+  },
+  "metric": [
+    "METRIC",
+    1.0
+  ],
+  "ponytail": {
+    "height": 0.3092968463897705,
+    "max": [
+      0.15865063667297363,
+      0.2952960431575775,
+      1.899999976158142
+    ],
+    "max_z": 1.899999976158142,
+    "min": [
+      -0.16432952880859375,
+      0.09102728962898254,
+      1.5907031297683716
+    ],
+    "min_z": 1.5907031297683716,
+    "size": [
+      0.3229801654815674,
+      0.20426875352859497,
+      0.3092968463897705
+    ]
+  },
+  "soles": {
+    "L": {
+      "height": 0.09546323865652084,
+      "max": [
+        0.3570151925086975,
+        0.17316587269306183,
+        0.09546323865652084
+      ],
+      "max_z": 0.09546323865652084,
+      "min": [
+        0.06835632026195526,
+        -0.3063703775405884,
+        0.0
+      ],
+      "min_z": 0.0,
+      "size": [
+        0.28865885734558105,
+        0.479536235332489,
+        0.09546323865652084
+      ]
+    },
+    "R": {
+      "height": 0.09546323865652084,
+      "max": [
+        -0.06835632026195526,
+        0.17316587269306183,
+        0.09546323865652084
+      ],
+      "max_z": 0.09546323865652084,
+      "min": [
+        -0.3570151925086975,
+        -0.3063703775405884,
+        0.0
+      ],
+      "min_z": 0.0,
+      "size": [
+        0.28865885734558105,
+        0.479536235332489,
+        0.09546323865652084
+      ]
+    }
+  },
+  "source_sha256": "5ae24e5ea61d51b9656dfebe5c322f036b713b517b27eeeec048a7980ad8e86c",
+  "totals": {
+    "boundaries": 376,
+    "faces": 6127,
+    "multi_face": 0,
+    "quads": 5947,
+    "triangles": 13082,
+    "vertices": 6924,
+    "zero_area": 0
+  },
+  "version": [
+    5,
+    3,
+    1
+  ],
+  "views": {
+    "01_front_apose": {
+      "bounds_xy": [
+        [
+          0.0755193904042244,
+          0.04106238856911659
+        ],
+        [
+          0.9244806170463562,
+          0.9589367508888245
+        ]
+      ],
+      "camera": "Orto",
+      "coverage": 0.9178743362426758,
+      "lens_mm": 78.0,
+      "location": [
+        0.0,
+        -5.0,
+        0.949999988079071
+      ],
+      "pitch": -2.049056751003869e-05
+    },
+    "02_side_apose": {
+      "bounds_xy": [
+        [
+          0.3217899799346924,
+          0.04106267914175987
+        ],
+        [
+          0.6868194341659546,
+          0.9589371085166931
+        ]
+      ],
+      "camera": "Orto",
+      "coverage": 0.9178744554519653,
+      "lens_mm": 78.0,
+      "location": [
+        5.0,
+        -3.0616169991140216e-16,
+        0.949999988079071
+      ],
+      "pitch": 0.0
+    },
+    "03_back_apose": {
+      "bounds_xy": [
+        [
+          0.0755193904042244,
+          0.04106258973479271
+        ],
+        [
+          0.9244806170463562,
+          0.9589370489120483
+        ]
+      ],
+      "camera": "Orto",
+      "coverage": 0.9178744554519653,
+      "lens_mm": 78.0,
+      "location": [
+        6.123233998228043e-16,
+        5.0,
+        0.949999988079071
+      ],
+      "pitch": -1.632910367112147e-13
+    }
+  }
+}

@@ -1,0 +1,10 @@
+Blender code executed successfully. Request: bb_mcp_1797116561679_69a83e.
+Output:
+BB_DIGEST_BEFORE:8e8e7eee2ca95a5bdeb90e37d5720c70d1f4e610
+BB_DIGEST_TEST_RESULT:{"ok": true, "skipped": true, "reason": "explicit_diagnostic_only"}
+BB_DIGEST_AFTER:3e5ad72e201b4531675ad7ed99a15d87421cf21c
+Tigre Tigre_v0_iter_01 109 geometria_iter_01.blend
+[local path hidden]
+
+BB_DELTA_ALWAYS:ok
+BB_SCENE_CHECKS:{"issue_counts": {"surface_intersection": 20}, "skipped_checks": ["collision_object_limit", "issue_limit"], "details": "result.scene_checks"}

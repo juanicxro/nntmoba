@@ -1,0 +1,6 @@
+00:02.312  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:06.156  render           | Saved: 'C:\Users\juanp\AppData\Local\Temp\tmp04vszdvp\quadro.exr'
+B3 None {'pitch': 11.99998482720661, 'lens_mm': 78.0, 'coverage': 0.9458316564559937, 'location': [1.1831766366958618, -4.780462265014648, 1.934558391571045], 'camera': 'Retrato', 'bounds_xy': [[0.1013483926653862, 0.018503904342651367], [0.8132221102714539, 0.964335560798645]]} None
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

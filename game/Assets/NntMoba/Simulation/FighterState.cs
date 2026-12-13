@@ -38,6 +38,10 @@ namespace NntMoba.Simulation
         public bool Clinched => ClinchTarget != null;
         public bool Dashing => dashLeft > 0;
         public float DashProgress => 1 - dashLeft / DashRange;
+        // Prediction for presentation only. StepDash still resolves actual
+        // collisions against the current targets on every simulation tick.
+        public float RemainingDashTime => Dashing
+            ? Sweep(Position, Facing, dashLeft, Targets, null, out _, out _) / DashSpeed : 0;
         public bool Locked => Clinched || Dashing || StunLeft > 0;
         public CombatTarget Shooter { get; private set; }
         public ArenaPoint? Shot { get; private set; }

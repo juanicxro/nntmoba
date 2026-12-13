@@ -1,0 +1,56 @@
+{
+  "min_xyz": [
+    -0.7286723852157593,
+    0.0,
+    -0.29799512028694153
+  ],
+  "max_xyz": [
+    0.7286723852157593,
+    1.899999976158142,
+    0.3059192895889282
+  ],
+  "axis_up": "+Y",
+  "sole_vertices_y_zero": 36,
+  "mesh_nodes": [
+    {
+      "mesh": 0,
+      "name": "Cigarro",
+      "skin": 0
+    },
+    {
+      "mesh": 1,
+      "name": "Tigre_Body",
+      "skin": 0
+    }
+  ],
+  "container": {
+    "children": [
+      65,
+      66,
+      64
+    ],
+    "name": "Tigre_Rig"
+  },
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+20:21:29 | INFO: Data are loaded, start creating Blender stuff
+20:21:29 | INFO: Blender create Mesh node Cigarro
+20:21:29 | INFO: Blender create Mesh node Tigre_Body
+20:21:29 | INFO: glTF import finished in 0.13s
+[('AA1_JabCross', [0.0, 19.0], ['OBTigre_Rig']), ('Idle_Combat', [0.0, 24.0], ['OBTigre_Rig']), ('Run', [0.0, 16.0], ['OBTigre_Rig'])]
+[('Tigre_Rig', 'ARMATURE', 'OBJECT', ''), ('Cigarro', 'MESH', 'OBJECT', ''), ('Tigre_Body', 'MESH', 'OBJECT', ''), ('Socket_HandL', 'EMPTY', 'BONE', 'Hand.L'), ('Socket_HandR', 'EMPTY', 'BONE', 'Hand.R'), ('Socket_ElbowR', 'EMPTY', 'BONE', 'Forearm.R'), ('Socket_Cigarette', 'EMPTY', 'BONE', 'Head'), ('Socket_FootR', 'EMPTY', 'BONE', 'Foot.R'), ('Socket_KneeR', 'EMPTY', 'BONE', 'Shin.R'), ('Icosphere', 'MESH', 'OBJECT', '')]
+[('AA1_JabCross', True, 'AA1_JabCross'), ('Run', True, 'Run'), ('Idle_Combat', True, 'Idle_Combat')] <bpy_struct, Action("Idle_Combat") at 0x00000215DDD8CB88>
+[('BSDF_PRINCIPLED', 'Principled BSDF', [('Base Color', '(0.800000011920929, 0.800000011920929, 0.800000011920929, 1.0)'), ('Specular Tint', '(1.0, 1.0, 1.0, 1.0)'), ('Coat Tint', '(1.0, 1.0, 1.0, 1.0)'), ('Sheen Tint', '(1.0, 1.0, 1.0, 1.0)'), ('Emission Color', '(1.0, 1.0, 1.0, 1.0)')]), ('OUTPUT_MATERIAL', 'Material Output', []), ('TEX_IMAGE', 'Image Texture', []), ('TEX_IMAGE', 'Image Texture.001', [])]
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -1,0 +1,8 @@
+{'self_idle': {}, 'legs': {'.L': {}, '.R': {}}}
+{'Calçao.R': Counter({134: 25, 135: 24, 114: 16, 136: 14, 133: 11, 115: 8, 113: 6, 137: 5, 116: 1, 155: 1, 153: 1}), 'Piso_Auditoria': Counter({0: 36}), 'Perna.R': Counter({31: 7, 45: 7, 46: 6, 44: 4, 30: 2, 32: 1, 60: 1})}
+Calçao.R backfaces Counter()
+Piso_Auditoria backfaces Counter()
+Perna.R backfaces Counter()
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

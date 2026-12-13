@@ -1,0 +1,34 @@
+{
+  "files": {
+    "Albedo": {
+      "sha256": "3cb55bf39d9291a5c1670115e3a3691d0cfd3e8331b2b4966b80628440e60456",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "EmissiveMask": {
+      "sha256": "cb77434458c9f23c6e7066f6a7aa9fec0fbe97e8a64e2b85b8a5fe3b128839e2",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "Normal": {
+      "sha256": "76e60064576b1e5ee397a74d70d50893b72ec60f11dbcc17de99e641b5e80da1",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "Roughness": {
+      "sha256": "fd32c919f92ca5605178a7e3b07c7e344f902147d152a9d24df4cae83bdf47db",
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "png": "63e9a79fb2f868bb28050f53a5d345114b63010de2fc8beda16ec437d5724a9a",
+  "render": "CYCLES"
+}

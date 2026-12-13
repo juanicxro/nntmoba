@@ -1,0 +1,491 @@
+{
+  "platform": "Win64",
+  "source": "Unity Play Mode, 60 Hz. Model heights are normalized to 1.90 m, map translation is in game units.",
+  "tests": {
+    "edit03": {
+      "passed": 110,
+      "failed": 0,
+      "sha256": "9d06f3e88d6f454aeb1253e08a578300fde9eb094d0853de8bf77244fa40cdb9"
+    },
+    "play03": {
+      "passed": 51,
+      "failed": 0,
+      "sha256": "1f6412ec5b873a5689d64f9272effa18c3b5c2d1eb7039fc70b676d09d79735d"
+    },
+    "original": {
+      "passed": 11,
+      "failed": 0,
+      "sha256": "ce5a28c19a86eb2bf0d7a0730ff262565e30645df4e2a85a178ce465d9697cb7"
+    },
+    "arena02": {
+      "passed": 11,
+      "failed": 0,
+      "sha256": "7a6164cb7c099e0950e2fc7946d554803d9efb91acd9b0acb7bc5025f89659dc"
+    },
+    "arena03": {
+      "passed": 12,
+      "failed": 0,
+      "sha256": "a27951da8c783f338e3585ca6beb6eed3b8a33fed8b021dfc67363a47dc269c5"
+    }
+  },
+  "blend": {
+    "first_step_s": 0.2,
+    "open_at_s": 0.5,
+    "guard_release_from_s": 1.5,
+    "walk_at_s": 2,
+    "attack_lead_s": 0.2
+  },
+  "runs": {
+    "again": {
+      "origin": "0c141719b72b574371baed1ef3a561fca7beb62cb114523c80c31d46563287d1",
+      "prototype": "d806a90042e4647938b3e8d4be58b669312419be3eae42159aeae38229856300",
+      "frame_count": 240,
+      "motion_deltas": {
+        "time": 0.0,
+        "x": 0.0,
+        "z": 0.0,
+        "speed": 0.0,
+        "stopped": 0.0,
+        "marker_x": 0.0,
+        "center_x": 0.0,
+        "w": 0.0,
+        "duel": 0.0,
+        "root_y": 0.0
+      },
+      "leg_deltas": {
+        "L_x": 0.0,
+        "R_x": 0.0,
+        "L_y": 8.000000000230045e-07,
+        "R_y": 5.000000000143778e-07,
+        "foot_z": 0.0,
+        "hips_y": 1.000000000139778e-06,
+        "hips_z": 0.0
+      },
+      "baked_mesh_mm": {
+        "min": -0.0008776783,
+        "max": 0.0028029080000000002,
+        "frames_above_2mm": []
+      },
+      "step_window": [
+        31,
+        90
+      ],
+      "old": {
+        "shoulder_deg_ptp": 7.584,
+        "head_deg_ptp": 5.43,
+        "lean_deg_avg": 4.758,
+        "front_wrist_height_delta_cm": 4.7,
+        "rear_swing_cm": 3.53
+      },
+      "new": {
+        "shoulder_deg_ptp": 22.485,
+        "head_deg_ptp": 1.724,
+        "lean_deg_avg": 7.033,
+        "front_wrist_height_delta_cm": 8.18,
+        "rear_swing_cm": 24.73
+      }
+    },
+    "back": {
+      "origin": "ec50aac071afd12ae28408ccd0a24e5a71589385abf97b710eba787ff8adc971",
+      "prototype": "cb31ae894425c47752caa73c9a011eee728b63016f8df2bbfb54ca45d1f146ba",
+      "frame_count": 240,
+      "motion_deltas": {
+        "time": 0.0,
+        "x": 0.0,
+        "z": 0.0,
+        "speed": 0.0,
+        "stopped": 0.0,
+        "marker_x": 0.0,
+        "center_x": 0.0,
+        "w": 0.0,
+        "duel": 0.0,
+        "root_y": 0.0
+      },
+      "leg_deltas": {
+        "L_x": 0.0,
+        "R_x": 0.0,
+        "L_y": 7.99999999995249e-07,
+        "R_y": 5.000000000143778e-07,
+        "foot_z": 0.0,
+        "hips_y": 1.000000000139778e-06,
+        "hips_z": 0.0
+      }
+    },
+    "boost": {
+      "origin": "ec0896ad024477e054cb493c2a487af2448b392b96ec1c03dabfe34728e7e4d6",
+      "prototype": "abc06cea5882d4abfdfa9823ac26761a8d853502c89584b471152b0fccc837ec",
+      "frame_count": 240,
+      "motion_deltas": {
+        "time": 0.0,
+        "x": 0.0,
+        "z": 0.0,
+        "speed": 0.0,
+        "stopped": 0.0,
+        "marker_x": 0.0,
+        "center_x": 0.0,
+        "w": 0.0,
+        "duel": 0.0,
+        "root_y": 0.0
+      },
+      "baked_mesh_mm": {
+        "min": -0.34693769999999996,
+        "max": 13.168930000000001,
+        "frames_above_2mm": [
+          40.0,
+          59.0,
+          60.0,
+          80.0
+        ]
+      },
+      "step_window": [
+        57,
+        81
+      ],
+      "old": {
+        "shoulder_deg_ptp": 28.342,
+        "head_deg_ptp": 1.789,
+        "lean_deg_avg": 4.146,
+        "front_wrist_height_delta_cm": 3.32,
+        "rear_swing_cm": 50.56
+      },
+      "new": {
+        "shoulder_deg_ptp": 41.812,
+        "head_deg_ptp": 3.148,
+        "lean_deg_avg": 12.769,
+        "front_wrist_height_delta_cm": 17.36,
+        "rear_swing_cm": 53.98
+      }
+    },
+    "combo": {
+      "origin": "e458fdf5e055c0102b48ac66b523dd2b3cc67d6d2e86d763f9a7a872304a6daa",
+      "prototype": "ed923291fc3a9ea2cf7b236ae525183851d69f68579b6f1861c8a1e02585122c",
+      "frame_count": 270,
+      "motion_deltas": {
+        "time": 0.0,
+        "x": 0.0,
+        "z": 0.0,
+        "speed": 0.0,
+        "stopped": 0.0,
+        "marker_x": 0.0,
+        "center_x": 0.0,
+        "w": 0.0,
+        "duel": 0.0,
+        "root_y": 0.0
+      },
+      "leg_deltas": {
+        "L_x": 0.0,
+        "R_x": 0.0,
+        "L_y": 7.99999999995249e-07,
+        "R_y": 5.000000000143778e-07,
+        "foot_z": 0.0,
+        "hips_y": 1.000000000139778e-06,
+        "hips_z": 0.0
+      }
+    },
+    "front": {
+      "origin": "ec50aac071afd12ae28408ccd0a24e5a71589385abf97b710eba787ff8adc971",
+      "prototype": "cb31ae894425c47752caa73c9a011eee728b63016f8df2bbfb54ca45d1f146ba",
+      "frame_count": 240,
+      "motion_deltas": {
+        "time": 0.0,
+        "x": 0.0,
+        "z": 0.0,
+        "speed": 0.0,
+        "stopped": 0.0,
+        "marker_x": 0.0,
+        "center_x": 0.0,
+        "w": 0.0,
+        "duel": 0.0,
+        "root_y": 0.0
+      },
+      "leg_deltas": {
+        "L_x": 0.0,
+        "R_x": 0.0,
+        "L_y": 7.99999999995249e-07,
+        "R_y": 5.000000000143778e-07,
+        "foot_z": 0.0,
+        "hips_y": 1.000000000139778e-06,
+        "hips_z": 0.0
+      }
+    },
+    "high": {
+      "origin": "ec50aac071afd12ae28408ccd0a24e5a71589385abf97b710eba787ff8adc971",
+      "prototype": "cb31ae894425c47752caa73c9a011eee728b63016f8df2bbfb54ca45d1f146ba",
+      "frame_count": 240,
+      "motion_deltas": {
+        "time": 0.0,
+        "x": 0.0,
+        "z": 0.0,
+        "speed": 0.0,
+        "stopped": 0.0,
+        "marker_x": 0.0,
+        "center_x": 0.0,
+        "w": 0.0,
+        "duel": 0.0,
+        "root_y": 0.0
+      },
+      "leg_deltas": {
+        "L_x": 0.0,
+        "R_x": 0.0,
+        "L_y": 7.99999999995249e-07,
+        "R_y": 5.000000000143778e-07,
+        "foot_z": 0.0,
+        "hips_y": 1.000000000139778e-06,
+        "hips_z": 0.0
+      }
+    },
+    "march": {
+      "origin": "394ba4636549c89bb716c28ac436e5bcf5d0d188f23ddef15f611c33dfd7c12b",
+      "prototype": "a659fb7b9efc7604b3b2f95132c7888a045249daa3bebfddac368270603d5d70",
+      "frame_count": 240,
+      "motion_deltas": {
+        "time": 0.0,
+        "x": 0.0,
+        "z": 0.0,
+        "speed": 0.0,
+        "stopped": 0.0,
+        "marker_x": 0.0,
+        "center_x": 0.0,
+        "w": 0.0,
+        "duel": 0.0,
+        "root_y": 0.0
+      },
+      "leg_deltas": {
+        "L_x": 0.0,
+        "R_x": 0.0,
+        "L_y": 0.0,
+        "R_y": 0.0,
+        "foot_z": 0.0,
+        "hips_y": 0.0,
+        "hips_z": 0.0
+      }
+    },
+    "moba": {
+      "origin": "ec50aac071afd12ae28408ccd0a24e5a71589385abf97b710eba787ff8adc971",
+      "prototype": "cb31ae894425c47752caa73c9a011eee728b63016f8df2bbfb54ca45d1f146ba",
+      "frame_count": 240,
+      "motion_deltas": {
+        "time": 0.0,
+        "x": 0.0,
+        "z": 0.0,
+        "speed": 0.0,
+        "stopped": 0.0,
+        "marker_x": 0.0,
+        "center_x": 0.0,
+        "w": 0.0,
+        "duel": 0.0,
+        "root_y": 0.0
+      },
+      "leg_deltas": {
+        "L_x": 0.0,
+        "R_x": 0.0,
+        "L_y": 7.99999999995249e-07,
+        "R_y": 5.000000000143778e-07,
+        "foot_z": 0.0,
+        "hips_y": 1.000000000139778e-06,
+        "hips_z": 0.0
+      }
+    },
+    "quiet": {
+      "origin": "394ba4636549c89bb716c28ac436e5bcf5d0d188f23ddef15f611c33dfd7c12b",
+      "prototype": "a659fb7b9efc7604b3b2f95132c7888a045249daa3bebfddac368270603d5d70",
+      "frame_count": 240,
+      "motion_deltas": {
+        "time": 0.0,
+        "x": 0.0,
+        "z": 0.0,
+        "speed": 0.0,
+        "stopped": 0.0,
+        "marker_x": 0.0,
+        "center_x": 0.0,
+        "w": 0.0,
+        "duel": 0.0,
+        "root_y": 0.0
+      },
+      "leg_deltas": {
+        "L_x": 0.0,
+        "R_x": 0.0,
+        "L_y": 0.0,
+        "R_y": 0.0,
+        "foot_z": 0.0,
+        "hips_y": 0.0,
+        "hips_z": 0.0
+      },
+      "baked_mesh_mm": {
+        "min": -0.0008776783,
+        "max": 0.0028029080000000002,
+        "frames_above_2mm": []
+      },
+      "step_window": [
+        10,
+        160
+      ],
+      "old": {
+        "shoulder_deg_ptp": 28.829,
+        "head_deg_ptp": 1.807,
+        "lean_deg_avg": 4.194,
+        "front_wrist_height_delta_cm": 3.32,
+        "rear_swing_cm": 51.28
+      },
+      "new": {
+        "shoulder_deg_ptp": 32.819,
+        "head_deg_ptp": 2.539,
+        "lean_deg_avg": 4.044,
+        "front_wrist_height_delta_cm": 27.68,
+        "rear_swing_cm": 59.55
+      },
+      "distance_in_3s": 14.399999999999999
+    },
+    "side": {
+      "origin": "ec50aac071afd12ae28408ccd0a24e5a71589385abf97b710eba787ff8adc971",
+      "prototype": "cb31ae894425c47752caa73c9a011eee728b63016f8df2bbfb54ca45d1f146ba",
+      "frame_count": 240,
+      "motion_deltas": {
+        "time": 0.0,
+        "x": 0.0,
+        "z": 0.0,
+        "speed": 0.0,
+        "stopped": 0.0,
+        "marker_x": 0.0,
+        "center_x": 0.0,
+        "w": 0.0,
+        "duel": 0.0,
+        "root_y": 0.0
+      },
+      "leg_deltas": {
+        "L_x": 0.0,
+        "R_x": 0.0,
+        "L_y": 7.99999999995249e-07,
+        "R_y": 5.000000000143778e-07,
+        "foot_z": 0.0,
+        "hips_y": 1.000000000139778e-06,
+        "hips_z": 0.0
+      }
+    },
+    "three": {
+      "origin": "ec50aac071afd12ae28408ccd0a24e5a71589385abf97b710eba787ff8adc971",
+      "prototype": "cb31ae894425c47752caa73c9a011eee728b63016f8df2bbfb54ca45d1f146ba",
+      "frame_count": 240,
+      "motion_deltas": {
+        "time": 0.0,
+        "x": 0.0,
+        "z": 0.0,
+        "speed": 0.0,
+        "stopped": 0.0,
+        "marker_x": 0.0,
+        "center_x": 0.0,
+        "w": 0.0,
+        "duel": 0.0,
+        "root_y": 0.0
+      },
+      "leg_deltas": {
+        "L_x": 0.0,
+        "R_x": 0.0,
+        "L_y": 7.99999999995249e-07,
+        "R_y": 5.000000000143778e-07,
+        "foot_z": 0.0,
+        "hips_y": 1.000000000139778e-06,
+        "hips_z": 0.0
+      },
+      "baked_mesh_mm": {
+        "min": -0.0010050830000000001,
+        "max": 0.0028029080000000002,
+        "frames_above_2mm": []
+      },
+      "step_window": [
+        31,
+        90
+      ],
+      "old": {
+        "shoulder_deg_ptp": 7.584,
+        "head_deg_ptp": 5.43,
+        "lean_deg_avg": 4.758,
+        "front_wrist_height_delta_cm": 4.7,
+        "rear_swing_cm": 3.53
+      },
+      "new": {
+        "shoulder_deg_ptp": 22.485,
+        "head_deg_ptp": 1.724,
+        "lean_deg_avg": 7.033,
+        "front_wrist_height_delta_cm": 8.18,
+        "rear_swing_cm": 24.73
+      },
+      "distance_in_3s": 14.399999999999999
+    }
+  },
+  "geometry": {
+    "Run": {
+      "seam": 0.0,
+      "subframes": 193,
+      "sha256": "4fa141e68f088d75aa5f6e82f8de36d0c28ca8feb56c92511b9ec53d4567c2cb"
+    },
+    "GuardMove": {
+      "seam": 0.0,
+      "subframes": 193,
+      "sha256": "83fe0468d4b6f71b00c48591f53c231d68fb7a8f79c812db35f9bd3b4bbc609f"
+    },
+    "Rush": {
+      "seam": 0.0,
+      "subframes": 193,
+      "sha256": "c7b4b9328334945322325ffe059e4912654ee4abca32218698bf27593aaab73a"
+    }
+  },
+  "proof": {
+    "reimported_fbx": "34026ec99802bff88374d1ad8942e20a186e94f5a29059ee8331be0d40e44293",
+    "video": {
+      "decoded": 1620,
+      "sha256": "d2dfe6258eaffb6fd6fb69e56380840b5d01e15831d715ac3b50e1f4aa8856ac",
+      "fps": 60,
+      "width": 1920,
+      "height": 1080,
+      "chapters": 7,
+      "source": "Unity Play Mode",
+      "retimed": false
+    },
+    "jab_frame": 92,
+    "pre_jab_wrist_heights_m": [
+      1.3866504,
+      1.424717375
+    ],
+    "checked": "Previous build to prototype, matched Unity Class ID 74 names and compared byte spans. DLL paths vary by project. Compared names, signatures and IL for simulation and server.",
+    "clips": {
+      "changed": [
+        "Run"
+      ],
+      "added": [
+        "GuardMove",
+        "Rush"
+      ],
+      "identical": 12
+    },
+    "methods": {
+      "NntMoba.Simulation.dll": {
+        "count": 149,
+        "method_names_signatures_IL_equal": true,
+        "file_sha256": "695873B8D30182918BC5D6CA90CF343930FF25F22C071594431CF52240A01CAE"
+      },
+      "NntMoba.Server.dll": {
+        "count": 14,
+        "method_names_signatures_IL_equal": true,
+        "file_sha256": "DE161204B20BB173DC6305E8E26B5F91DF2550930EB695145FE9E9E1DDAE6EA6"
+      }
+    },
+    "windows": {
+      "file": "nntmoba-estudo-windows-x64.zip",
+      "bytes": 53360277,
+      "files": 173,
+      "sha256": "a7472e684e5b13a8cd9f4f8ac6a401d42a00333645b39926d6381299fca1113c",
+      "verified_after_extract": true
+    },
+    "startup": {
+      "BatchSeconds": 12.5070621,
+      "RunningAtEnd": true,
+      "GracefulExit": false,
+      "Loaded": true,
+      "Direct3D": true,
+      "Scene": true,
+      "Errors": 0,
+      "LogSha256": "A2C70C7492B7522B8E4C4AF3EE847ADD20D9F9568C23F0FF3A25B912CBDD17D5"
+    }
+  }
+}
