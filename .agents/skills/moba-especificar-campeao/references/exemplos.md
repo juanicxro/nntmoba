@@ -12,7 +12,7 @@ Origem dos exemplos: revisões do Git citadas abaixo. Não são pré-requisito; 
 ## Nascimento (`d1a8cf3`)
 
 - Duas formas (humano e Worgen) e kit próprio, sem Lombra. A ficha precisa aceitar "recurso diferente" e "mais de uma forma" sem mudar o modelo.
-- Trecho de ficha, só para mostrar o formato (valores ficam na ficha do campeão): **Recurso:** sem Lombra; decisão. **Troca de forma:** E alterna humano e Worgen. **Básico:** à distância no humano, corpo a corpo no Worgen, com alcance e intervalo por forma. **W:** no humano lança uma área no cursor; no Worgen é um giro com cargas. Cada linha tem cenário de aceite por forma; o estado do recurso aparece como n/a.
+- Trecho de ficha, só para mostrar o formato (valores ficam na ficha do campeão): **Recurso:** sem Lombra (decisão); a forma Worgen tem cargas como recurso próprio. **Troca de forma:** E alterna humano e Worgen. **Básico:** à distância no humano, corpo a corpo no Worgen, com alcance e intervalo por forma. **W:** no humano lança uma área no cursor; no Worgen é um giro que gera cargas ao acertar. **Cargas:** o básico do Worgen pode gastá-las para avançar até o alvo, e elas expiram. Cada linha tem cenário de aceite por forma; o estado do recurso é n/a só onde nenhum recurso existe (por exemplo, a forma humana).
 
 ## Teste de lacuna
 

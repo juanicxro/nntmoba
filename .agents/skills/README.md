@@ -13,5 +13,5 @@
 Em uma sessão do Codex isolada, aberta na raiz de uma cópia limpa e sem alterar o jogo:
 
 1. Liste as skills descobertas e confirme os cinco nomes únicos acima.
-2. Faça os dez pedidos da tabela. Cada pertinente deve ativar a skill da linha; cada fora de escopo não deve ativá-la (deve apontar a skill certa).
+2. Faça cada um dos dez pedidos da tabela em uma sessão nova e independente, para que uma ativação anterior não contamine o caso seguinte. Cada pertinente deve ativar a skill da linha; cada fora de escopo não deve ativá-la (deve apontar a skill certa).
 3. Confirme que cada link em `references/` resolve e percorra Tigre, Nascimento, ruínas e reconexão Windows–Linux pelos exemplos.
