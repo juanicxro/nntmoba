@@ -27,6 +27,27 @@ namespace NntMoba.Simulation
         public static bool Visible(ArenaPoint a, ArenaPoint b) =>
             double.IsInfinity(ArenaPath.FirstObstacle(a, b, 0, true));
 
+        // Distance to the first solid along a dash (body radius) or a beam (zero radius).
+        public static float ClearRange(ArenaPoint start, ArenaPoint axis, float range, float margin) =>
+            ClearRange(start, axis, range, margin, out _);
+
+        public static float ClearRange(ArenaPoint start, ArenaPoint axis, float range, float margin, out bool blocked)
+        {
+            double entry = ArenaPath.FirstObstacle(start, Offset(start, axis, range), margin);
+            blocked = entry <= 1;
+            return blocked ? Math.Max(0, (float)(entry * range) - Gap) : range;
+        }
+
+        public static float CircleEntry(ArenaPoint start, ArenaPoint axis, ArenaPoint center, float radius)
+        {
+            float x = center.X - start.X, z = center.Z - start.Z;
+            float along = x * axis.X + z * axis.Z, across = x * axis.Z - z * axis.X;
+            float square = radius * radius - across * across;
+            if (square < 0) return float.PositiveInfinity;
+            float half = (float)Math.Sqrt(square);
+            return along + half < 0 ? float.PositiveInfinity : Math.Max(0, along - half);
+        }
+
         // Swept disc: the first point of contact with a body, or with the near
         // face of a solid. Keep the endpoint just outside inclusive walk bounds.
         public static float Sweep(ArenaPoint from, ArenaPoint axis, float travel,

@@ -15,14 +15,26 @@ namespace NntMoba.Simulation
         public float StunRemaining { get; private set; }
         public float MiniRemaining { get; private set; }
         public float MiniImmunity { get; private set; }
-        public float Slow => Math.Max(LowSlow * lowTime, ElbowSlow * elbowTime) / SlowDuration;
+        public float Slow => Math.Max(InBreach ? NascimentoConfig.BreachSlow : 0,
+            Math.Max(LowSlow * lowTime, ElbowSlow * elbowTime) / SlowDuration);
+        public float BaseArmor { get; }
+        public float Armor => BaseArmor * (ExposedLeft > 0 ? 1 - NascimentoConfig.ArmorReduction : 1);
+        public float ExposedLeft { get; internal set; }
+        public float RootLeft { get; internal set; }
+        public float WoundsLeft { get; internal set; }
+        public bool Dragged { get; internal set; }
+        public bool InBreach { get; internal set; }
+        public bool Concealed { get; set; }
+        public bool Visible => !Concealed || InBreach || Dragged;
         public float Recovery { get; private set; }
         public bool RecoveryLocked { get; set; }
         public bool Clinched { get; internal set; }
-        public bool Targetable => !Clinched && Health > 0;
+        internal bool Damageable => !Clinched && Health > 0;
+        public bool Targetable => Damageable && Visible && !Dragged;
         public bool CanAct => Targetable && StunRemaining <= 0 && MiniRemaining <= 0 && PushLeft <= 0;
-        public float MovementMultiplier => CanAct ? 1 - Slow : 0;
-        public bool CanClinch => Kind == TargetKind.Dummy || Kind == TargetKind.Champion;
+        public float MovementMultiplier => CanAct && RootLeft <= 0 ? 1 - Slow : 0;
+        public bool IsChampion => Kind == TargetKind.Dummy || Kind == TargetKind.Champion;
+        public bool CanClinch => IsChampion;
         public bool CanKnee => CanClinch || Kind == TargetKind.LargeMonster;
         public float Efficiency => Kind == TargetKind.Minion ? MinionEfficiency : 1;
 
@@ -30,23 +42,34 @@ namespace NntMoba.Simulation
         internal ArenaPoint PushAxis;
         internal float PushLeft, PushSpeed, ImpactStun;
 
-        public CombatTarget(ArenaPoint home, TargetKind kind = TargetKind.Dummy, float health = DummyHealth)
+        public CombatTarget(ArenaPoint home, TargetKind kind = TargetKind.Dummy, float health = DummyHealth, float armor = 0)
         {
-            if (!Arena.IsWalkable(home.X, home.Z) || !(health > 0) || float.IsInfinity(health))
+            if (!Arena.IsWalkable(home.X, home.Z) || !(health > 0) || float.IsInfinity(health) ||
+                !(armor >= 0) || float.IsInfinity(armor))
                 throw new ArgumentOutOfRangeException();
             Position = Home = home;
             Kind = kind;
             Health = MaxHealth = health;
+            BaseArmor = armor;
         }
 
         public float TakeDamage(float damage)
         {
-            if (!Targetable || !(damage > 0))
+            if (!Damageable || !(damage > 0))
                 return 0;
-            float applied = Math.Min(Health, damage);
+            float applied = Math.Min(Health, damage * (100 / (100 + Armor)));
             Health -= applied;
             Recovery = DummyReset;
             return applied;
+        }
+
+        public float Heal(float amount)
+        {
+            if (!Damageable || !(amount > 0)) return 0;
+            if (WoundsLeft > 0) amount *= 1 - NascimentoConfig.HealingReduction;
+            float restored = Math.Min(MaxHealth - Health, amount);
+            Health += restored;
+            return restored;
         }
 
         public bool TryStun(float duration)
@@ -88,13 +111,18 @@ namespace NntMoba.Simulation
             MiniImmunity = Tick(MiniImmunity, seconds);
             lowTime = Tick(lowTime, seconds);
             elbowTime = Tick(elbowTime, seconds);
-            if (Kind != TargetKind.Dummy || Clinched || RecoveryLocked || Recovery <= 0)
+            RootLeft = Tick(RootLeft, seconds);
+            ExposedLeft = Tick(ExposedLeft, seconds);
+            WoundsLeft = Tick(WoundsLeft, seconds);
+            if (Kind != TargetKind.Dummy || Clinched || Dragged || RecoveryLocked || Recovery <= 0)
                 return;
             Recovery = Tick(Recovery, seconds);
             if (Recovery <= 0)
             {
                 Health = MaxHealth;
                 Position = Home;
+                ExposedLeft = WoundsLeft = RootLeft = 0;
+                InBreach = false;
                 PushLeft = StunRemaining = MiniRemaining = MiniImmunity = lowTime = elbowTime = 0;
             }
         }

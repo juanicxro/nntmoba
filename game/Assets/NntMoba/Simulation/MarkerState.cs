@@ -10,6 +10,7 @@ namespace NntMoba.Simulation
 
         public ArenaPoint Position { get; private set; }
         public ArenaPoint Destination { get; private set; }
+        internal ArenaPoint NextWaypoint => turns.Count == 0 ? Destination : turns.Peek();
         public bool AtDestination => Position.X == Destination.X && Position.Z == Destination.Z;
 
         public MarkerState(ArenaPoint spawn)
@@ -51,7 +52,7 @@ namespace NntMoba.Simulation
             double travel = MovementSpeed * (double)seconds;
             while (travel > 0 && !AtDestination)
             {
-                var next = turns.Count == 0 ? Destination : turns.Peek();
+                var next = NextWaypoint;
                 double dx = next.X - (double)Position.X;
                 double dz = next.Z - (double)Position.Z;
                 double distance = Math.Sqrt(dx * dx + dz * dz);

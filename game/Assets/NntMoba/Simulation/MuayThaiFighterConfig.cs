@@ -37,13 +37,13 @@ namespace NntMoba.Simulation
         public const float DummyHealth = 1800, DummyReset = 5, TestDamageRatio = .4f;
         public const float ShotDamage = 100, ShotInterval = 1.1f, ShotSpeed = 26 * Arena.Scale;
 
-        public static CombatTarget[] TrainingTargets() => new[]
+        public static CombatTarget[] TrainingTargets(float armor = 0) => new[]
         {
             // The first push cuts across the inner corner of the upper jungle.
-            Dummy(9.5f, 10.5f), Dummy(4.5f, -8.5f), Dummy(6.5f, -12.25f)
+            Dummy(9.5f, 10.5f, armor), Dummy(4.5f, -8.5f, armor), Dummy(6.5f, -12.25f, armor)
         };
 
-        private static CombatTarget Dummy(float x, float z) =>
-            new CombatTarget(new ArenaPoint(-Arena.SpawnOffset + x * Arena.Scale, z * Arena.Scale));
+        private static CombatTarget Dummy(float x, float z, float armor) =>
+            new CombatTarget(new ArenaPoint(-Arena.SpawnOffset + x * Arena.Scale, z * Arena.Scale), armor: armor);
     }
 }

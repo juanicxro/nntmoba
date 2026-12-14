@@ -7,9 +7,12 @@ using static NntMoba.Simulation.MuayThaiFighterConfig;
 namespace NntMoba.Simulation
 {
     public enum Skill { Q, W, E, R }
+    public enum FighterKind { Tigre, Nascimento }
     public enum FighterMove
     {
-        Jab, Straight, LowKick, Knee, Teep, Drag, Elbow, Dash, Clinch, Throw, Pressure, Finish, Release
+        Jab, Straight, LowKick, Knee, Teep, Drag, Elbow, Dash, Clinch, Throw, Pressure, Finish, Release,
+        RangedBasic, Charge, Pierce, Breach, Detonate, Advance, SlashLeft, SlashRight, Flash,
+        Jugular, Frenzy, Retreat, Roar, DragRush, Slam
     }
     public enum HitKind { Normal, Critical, Burst, Wall, Clash, Protected, Immune }
 
@@ -17,6 +20,10 @@ namespace NntMoba.Simulation
     // events for animations, impacts, damage numbers and audio.
     public sealed partial class FighterState
     {
+        public FighterKind Kind { get; }
+        public bool IsNascimento => Kind == FighterKind.Nascimento;
+        public float HealthCap => IsNascimento ? NascimentoConfig.Health : MaxHealth;
+        public float AttackRange => IsNascimento ? NascimentoReach : BasicRange;
         public MarkerState Body { get; }
         public IReadOnlyList<CombatTarget> Targets { get; }
         public ArenaPoint Position => Body.Position;
@@ -30,36 +37,39 @@ namespace NntMoba.Simulation
         public float Shield { get; private set; }
         public float SpeedLeft { get; private set; }
         public float StunLeft { get; private set; }
-        public float Speed => MoveSpeed * (1 + SpeedBoost * SpeedLeft / SpeedDuration);
+        public float Speed => IsNascimento ? NascimentoSpeed() : MoveSpeed * (1 + SpeedBoost * SpeedLeft / SpeedDuration);
         public CombatTarget AttackTarget { get; private set; }
         public bool IsAttackMoving { get; private set; }
         public CombatTarget ClinchTarget { get; private set; }
         public float ClinchLeft { get; private set; }
         public bool Clinched => ClinchTarget != null;
-        public bool Dashing => dashLeft > 0;
-        public float DashProgress => 1 - dashLeft / DashRange;
+        public bool Dashing => dashLeft > 0 || GroundDash.HasValue;
+        public float DashProgress => GroundDash.HasValue ? 1 - travelLeft / travelRange : 1 - dashLeft / DashRange;
         // Prediction for presentation only. StepDash still resolves actual
         // collisions against the current targets on every simulation tick.
-        public float RemainingDashTime => Dashing
+        public float RemainingDashTime => GroundDash.HasValue ? travelLeft / travelSpeed : Dashing
             ? Sweep(Position, Facing, dashLeft, Targets, null, out _, out _) / DashSpeed : 0;
-        public bool Locked => Clinched || Dashing || StunLeft > 0;
+        public bool Locked => Clinched || Dashing || RoarLeft > 0 || StunLeft > 0;
         public CombatTarget Shooter { get; private set; }
         public ArenaPoint? Shot { get; private set; }
-        public float Cooldown(Skill skill) => cooldowns[(int)skill];
+        public float Cooldown(Skill skill) => cooldowns[IsWorgen && skill <= Skill.W ? (int)skill + 4 : (int)skill];
         public event Action<FighterMove, ArenaPoint, ArenaPoint, bool> Performed;
         // A null target denotes the local fighter.
         public event Action<CombatTarget, HitKind, float> Impact;
 
-        private readonly float[] cooldowns = new float[4];
+        private readonly float[] cooldowns = new float[6];
         private readonly Func<double> roll;
-        private double health = MaxHealth, lombra, combatTime, regenTime, regenRate, charging;
+        private double health, lombra, combatTime, regenTime, regenRate, charging;
         private float nextShot, dashLeft;
         private float attackWait, comboLeft, followDelay;
         private CombatTarget followTarget;
         private bool pressure, dashHeated;
 
-        public FighterState(MarkerState body, IReadOnlyList<CombatTarget> targets, Func<double> criticalRoll = null)
+        public FighterState(MarkerState body, IReadOnlyList<CombatTarget> targets,
+            Func<double> criticalRoll = null, FighterKind kind = FighterKind.Tigre)
         {
+            Kind = kind;
+            health = HealthCap;
             Body = body ?? throw new ArgumentNullException(nameof(body));
             Targets = targets ?? throw new ArgumentNullException(nameof(targets));
             roll = criticalRoll ?? new Random().NextDouble;
@@ -81,7 +91,11 @@ namespace NntMoba.Simulation
             if (cancelBasic && !pressure) followTarget = null;
         }
 
-        public void Stop() => Halt(cancelBasic: true);
+        public void Stop()
+        {
+            CancelCharge();
+            Halt(cancelBasic: true);
+        }
 
         private void Halt(bool cancelBasic)
         {
@@ -91,7 +105,7 @@ namespace NntMoba.Simulation
 
         public bool Attack(CombatTarget target)
         {
-            if (Locked || target == null || !target.Targetable) return false;
+            if (Locked || IsCharging || target == null || !target.Targetable) return false;
             if (AttackTarget == target) return true;
             Stop();
             AttackTarget = target;
@@ -101,7 +115,7 @@ namespace NntMoba.Simulation
 
         public bool AttackMove(ArenaPoint goal)
         {
-            if (Locked || !Arena.IsWalkable(goal.X, goal.Z)) return false;
+            if (Locked || IsCharging || !Arena.IsWalkable(goal.X, goal.Z)) return false;
             var target = FindInRange(goal);
             if (target != null) return Attack(target);
             if (!Move(goal)) return false;
@@ -114,7 +128,7 @@ namespace NntMoba.Simulation
             // Use one basic range around the order point as the cursor's
             // neighbourhood. Distant clicks favour the nearest threat instead.
             CombatTarget nearCursor = null, nearFighter = null;
-            float bestCursor = BasicRange, bestFighter = float.PositiveInfinity;
+            float bestCursor = AttackRange, bestFighter = float.PositiveInfinity;
             for (int i = 0; i < Targets.Count; i++)
             {
                 var candidate = Targets[i];
@@ -162,7 +176,8 @@ namespace NntMoba.Simulation
                     var target = Targets[i];
                     if (target.PushLeft > 0) StepPush(target, dt);
                 }
-                if (Clinched)
+                if (IsNascimento) StepNascimento(dt);
+                else if (Clinched)
                 {
                     ClinchLeft -= dt;
                     if (ClinchLeft <= .000005f) EndClinch(null, default);
@@ -199,7 +214,7 @@ namespace NntMoba.Simulation
         }
 
         private void Gain(double points) => lombra = Math.Min(MaxLombra, lombra + points);
-        private void Heal(double points) => health = Math.Min(MaxHealth, health + points);
+        private void Heal(double points) => health = Math.Min(HealthCap, health + points);
 
         private bool Hit(CombatTarget target, float damage, HitKind kind = HitKind.Normal)
         {
@@ -235,6 +250,7 @@ namespace NntMoba.Simulation
             if (Clinched || !(seconds > 0)) return false;
             StunLeft = Math.Max(StunLeft, seconds);
             dashLeft = 0;
+            if (IsNascimento) InterruptTravel();
             followTarget = null;
             Stop();
             return true;
@@ -275,7 +291,7 @@ namespace NntMoba.Simulation
                 Body.TrySetDestination(target.Position.X, target.Position.Z);
             var before = Position;
             Body.Step(dt * Speed / MarkerState.MovementSpeed);
-            Facing = Direction(before, Position, Facing);
+            if (!IsCharging) Facing = Direction(before, Position, Facing);
             if (IsAttackMoving)
             {
                 // Scan at simulation frequency, including the final step, so a
@@ -286,12 +302,21 @@ namespace NntMoba.Simulation
             }
         }
 
-        private bool InReach(CombatTarget target) =>
-            Distance(Position, target.Position) <= BasicRange && Visible(Position, target.Position);
+        private bool InReach(CombatTarget target)
+        {
+            float distance = Distance(Position, target.Position);
+            if (distance > AttackRange || !Visible(Position, target.Position)) return false;
+            return !IsWorgen || distance <= NascimentoConfig.MeleeReach || CanFlash(target, out _);
+        }
 
         private void Strike(CombatTarget target)
         {
             Facing = Direction(Position, target.Position, Facing);
+            if (IsNascimento)
+            {
+                NascimentoBasic(target);
+                return;
+            }
             attackWait = AttackInterval;
             if (comboLeft <= 0)
             {
@@ -331,6 +356,7 @@ namespace NntMoba.Simulation
 
         public void CycleLombra()
         {
+            if (IsNascimento) return;
             charging = 0;
             lombra = Lombra < Hot ? Hot : Lombra < MaxLombra ? MaxLombra : 0;
             combatTime = OutOfCombat;

@@ -8,6 +8,7 @@ namespace NntMoba.Simulation
     {
         public bool Cast(Skill skill, ArenaPoint cursor)
         {
+            if (IsNascimento) return CastNascimento(skill, cursor);
             if (Clinched)
             {
                 if (skill == Skill.R) return false;
