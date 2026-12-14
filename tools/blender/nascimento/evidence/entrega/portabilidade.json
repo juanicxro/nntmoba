@@ -1,0 +1,98 @@
+{
+  "libraries": 2,
+  "images": 10,
+  "actors": {
+    "Humano • estudo": [
+      {
+        "clip": "Idle",
+        "max_motion_m": 0.026017145745305243
+      },
+      {
+        "clip": "Run",
+        "max_motion_m": 0.6876195743938915
+      },
+      {
+        "clip": "AA_Shoot",
+        "max_motion_m": 0.6774332630844296
+      },
+      {
+        "clip": "AA_Shoot.001",
+        "max_motion_m": 0.6774332630844296
+      },
+      {
+        "clip": "Q_Charge_Loop",
+        "max_motion_m": 0.014624025882882342
+      },
+      {
+        "clip": "Q_Fire",
+        "max_motion_m": 0.690795094917128
+      },
+      {
+        "clip": "W_Throw",
+        "max_motion_m": 0.948826500807621
+      },
+      {
+        "clip": "E_GroundDash",
+        "max_motion_m": 0.5335957415462947
+      },
+      {
+        "clip": "R_RoarTransform",
+        "max_motion_m": 0.37086478215483215
+      },
+      {
+        "clip": "Idle.001",
+        "max_motion_m": 0.026017145745305243
+      },
+      {
+        "clip": "Death",
+        "max_motion_m": 1.387647119986588
+      }
+    ],
+    "Worgen • estudo": [
+      {
+        "clip": "Idle_Combat",
+        "max_motion_m": 0.03333211899366345
+      },
+      {
+        "clip": "Run_Predator",
+        "max_motion_m": 0.9756989976671717
+      },
+      {
+        "clip": "AA_Slash_L",
+        "max_motion_m": 1.6057176420243864
+      },
+      {
+        "clip": "AA_Slash_R",
+        "max_motion_m": 1.4772614837932203
+      },
+      {
+        "clip": "W_Spin360",
+        "max_motion_m": 2.2142274005702873
+      },
+      {
+        "clip": "Q_Jugular",
+        "max_motion_m": 1.475452179719258
+      },
+      {
+        "clip": "AA_FlashZigZag",
+        "max_motion_m": 1.4184577311581381
+      },
+      {
+        "clip": "E_RollRevert",
+        "max_motion_m": 1.7934033676373498
+      },
+      {
+        "clip": "R_DragLoop",
+        "max_motion_m": 0.9756989976671717
+      },
+      {
+        "clip": "R_Slam",
+        "max_motion_m": 1.416059699852436
+      },
+      {
+        "clip": "Death",
+        "max_motion_m": 1.5297345590792764
+      }
+    ]
+  }
+}

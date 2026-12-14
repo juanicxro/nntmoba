@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Nascimento • NNT MOBA</title>
+<style>
+:root{--bg:#151719;--card:#202328;--cream:#f6eee0;--muted:#bbb8b2;--edge:#3b3d40;--red:#ff735f;--gold:#f2bb79;--mono:Consolas,monospace;--heavy:'Arial Black','Segoe UI',Arial,sans-serif;color:var(--cream);background:var(--bg);font:16px/1.55 'Segoe UI',Arial,sans-serif;scroll-padding-top:22px}
+*{box-sizing:border-box}
+body,figure,h1,h2,h3,p{margin:0}
+main{width:min(1410px,91vw);margin:auto}
+a{color:inherit;text-decoration-color:#746b60;text-underline-offset:5px}
+button,a{font:inherit;cursor:pointer;outline-offset:4px}
+button{color:inherit;background:transparent;border:1px solid var(--edge);padding:8px 15px;border-radius:5px;line-height:1.32}
+button:hover,button:focus-visible,.file:hover{background:#353638}
+a:hover{color:var(--gold)}
+button[aria-pressed=true]{color:var(--gold);border-color:#a98153;background:#382e23}
+img,video{display:block;width:100%}
+header,footer,.line,nav,.tools,.brand,.files{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header,footer,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--edge);padding:20px 0}
+nav{font-size:.92rem;gap:26px}
+nav a,.file{text-decoration:none}
+.brand{gap:12px;font-weight:850;letter-spacing:.045em}
+.brand svg{width:36px;height:32px}
+.tag,.index,.num{font:700 .8rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.105em;color:var(--gold)}
+.index{color:var(--red)}
+section{padding:clamp(38px,5vw,78px) 0;border-bottom:1px solid var(--edge)}
+h1,h2,h3{font-family:var(--heavy);font-weight:900;line-height:1.04;letter-spacing:-.05em}
+h1{font-size:clamp(3rem,5.9vw,94px);margin:17px 0 24px}
+h2{font-size:clamp(1.96rem,3.35vw,58px);margin:12px 0 18px}
+h3{font-size:1.44rem;letter-spacing:-.035em}
+p{color:var(--muted);max-width:54ch;margin:12px 0}
+.hero,.film,.study,.test{display:grid;grid-template-columns:35fr 61fr;align-items:center;gap:4%}
+.hero{padding-top:clamp(30px,3.5vw,56px)}
+.hero p{font-size:1.1rem}
+.tools,.files{gap:8px;margin-top:18px}
+.file{display:inline-flex;gap:10px;align-items:center;padding:11px 18px;border-radius:5px;font-size:.94rem;border:1px solid var(--edge)}
+.primary,.primary:hover{color:#241511;background:var(--red);border-color:transparent;font-weight:700}
+.primary:hover{background:#ff9c8c}
+.quick{margin-top:27px;gap:12px}
+.quick .file{padding:13px 18px}
+.stage{position:relative}
+.stage>a,.screen{border-radius:9px;overflow:hidden;display:block;background:#2e343e}
+.stage img{aspect-ratio:40/27;object-fit:contain}
+.stage .tools{justify-content:center;margin-top:12px}
+.stage .tools button{font-size:.88rem}
+.deck{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.plate{background:var(--card);border-radius:9px;overflow:hidden}
+.plate .detail{background:#2e343e;display:block;overflow:hidden}
+.plate img{height:clamp(365px,39vw,590px);object-fit:contain}
+.plate .desc{padding:23px 25px}
+.plate .desc p{max-width:58ch}
+.num{color:var(--muted);letter-spacing:.03em}
+video{background:#272e36;aspect-ratio:8/5;border-radius:8px}
+.film{grid-template-columns:57fr 39fr}
+.film .text{order:2}
+.film .tools{gap:6px}
+.film .tools button{font-size:.89rem}
+.film .legend{font:14px/1.5 var(--mono);color:var(--gold);min-height:22px;margin:16px 0}
+.study{grid-template-columns:51fr 45fr}
+#poses{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0}
+#poses button{text-align:left;font-size:.97rem}
+#poses span{display:inline-block;margin-right:8px;color:var(--red);font-family:var(--mono);font-size:.76rem}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;background:var(--card);font:.93rem var(--mono)}
+.test .plate{border-radius:6px}
+.proof{display:flex;position:relative;height:285px;align-items:center;justify-content:center;overflow:hidden}
+.proof img{position:absolute;width:1920px;height:1080px;flex-shrink:0}
+.notes{color:var(--muted);font-size:.89rem}
+footer{padding:26px 0 46px}
+footer a{font-size:.93rem}
+@media(max-width:1000px){.hero,.film,.study,.test{grid-template-columns:1fr;gap:24px}.hero p{max-width:66ch}.film .text{order:0}h1{font-size:min(11vw,90px);margin:12px 0}.study .screen{max-width:590px;margin:auto;width:100%}.plate img{height:340px}#poses{grid-template-columns:repeat(3,minmax(0,1fr))}.brand+nav{gap:14px}}
+@media(max-width:690px){body{font-size:15px}header{gap:12px}.brand+nav{font-size:.83rem;gap:14px}header .tag{display:none}h1{font-size:13vw}.hero p{font-size:1rem}.deck{grid-template-columns:1fr}.quick .file,.file,button{padding:9px 11px}.stage .tools,.tools{justify-content:flex-start}.stage .tools{gap:5px}.stage .tools button{font-size:.82rem}.plate img{height:auto;max-height:440px}.plate .desc{padding:20px}.tools{margin-top:12px}.line{gap:8px}#poses{grid-template-columns:1fr 1fr;gap:5px}#poses button{font-size:.87rem}.cap{font-size:.8rem}.proof{height:215px}.proof img{height:1080px;max-height:none;width:1920px}.test .plate{min-width:0}.hero,.film,.study,.test{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header id="inicio">
+<div class="brand">
+<svg viewBox="0 0 42 36" aria-hidden="true"><path fill="#efb679" d="M4 7l8 3Q10 22 0 26Q6 17 4 7m12 5h10q-2 15-14 23 6-11 4-23m14-2 8-3q0 11 4 19-10-4-12-16"/><path fill="none" stroke="#ff735f" stroke-width="3.1" d="M0 2Q21 14 42 2"/></svg>
+NNT MOBA
+</div>
+<nav aria-label="Seções"><a href="#formas">Formas</a><a href="#movimento">Movimento</a><a href="#estudos">Poses</a><a href="#escala">Câmera</a></nav>
+<span class="tag">Modelagem / 02</span>
+</header>
+<section class="hero">
+<div>
+<div class="index">Campeão 02&nbsp; / &nbsp;Estudo 3D</div>
+<h1>Nascimento</h1>
+<p>A farda escura e o colar de presas ligam o veterano à fera. A crina prateada, as garras e a postura do Worgen mudam sua silhueta mesmo à distância.</p>
+<div class="tools quick"><a class="file primary" href="#movimento" id="play">▶ &nbsp;Ver vídeo · 12 s</a><a class="file" href="nascimento_dupla.blend">Cena dupla ↗</a></div>
+</div>
+<div class="stage">
+<a id="pairLink" href="evidence/entrega/Dupla.png" target="_blank" rel="noopener"><img id="pair" alt="Nascimento e Worgen lado a lado, vistos de frente" src="evidence/entrega/Dupla.png"></a>
+<div class="tools" role="group" aria-label="Ângulo da câmera" id="views">
+<button aria-pressed="true" data-file="Dupla">Frente</button>
+<button aria-pressed="false" data-file="Costas">Costas</button>
+<button aria-pressed="false" data-file="Combate">Ação</button>
+<button aria-pressed="false" data-file="MOBA_56">Vista a 56°</button>
+</div>
+</div>
+</section>
+<section id="formas">
+<div class="line">
+<div><div class="index">01 / Desenho</div><h2>Duas formas</h2></div>
+<div class="tools" id="angle" role="group" aria-label="Vista das duas formas">
+<button aria-pressed="true" data-file="Rosto">Rosto</button><button aria-pressed="false" data-file="Frente">Frente</button><button aria-pressed="false" data-file="Perfil">Perfil</button><button aria-pressed="false" data-file="Costas">Costas</button><button aria-pressed="false" data-file="Wire">Malha</button></div>
+</div>
+<div class="deck">
+<article class="plate">
+<a class="detail" href="evidence/entrega/Humano_Rosto.png" target="_blank" rel="noopener"><img id="Humano" src="evidence/entrega/Humano_Rosto.png" alt="Rosto do Humano"></a>
+<div class="desc"><div class="line"><h3>Humano</h3><span class="num">1,90 m · 33.142 tri</span></div>
+<p>Postura ereta, têmporas grisalhas e cicatriz na maçã do rosto. O rádio, o relógio e o cilindro vermelho marcam a assimetria do uniforme.</p>
+<div class="files"><a class="file" href="nascimento_humano.blend">Fonte .blend ↗</a><a class="file" href="../../../assets/characters/nascimento/nascimento_humano.glb">Modelo .glb ↗</a></div></div>
+</article>
+<article class="plate">
+<a class="detail" href="evidence/entrega/Worgen_Rosto.png" target="_blank" rel="noopener"><img id="Worgen" src="evidence/entrega/Worgen_Rosto.png" alt="Rosto do Worgen"></a>
+<div class="desc"><div class="line"><h3>Worgen</h3><span class="num">2,375 m · 30.660 tri</span></div>
+<p>Olhos vermelhos, cicatrizes claras, pernas digitígradas e apoio bípede. Segui a indicação do kit para o dorso e mantive a forma sem cauda.</p>
+<div class="files"><a class="file" href="nascimento_worgen.blend">Fonte .blend ↗</a><a class="file" href="../../../assets/characters/nascimento/nascimento_worgen.glb">Modelo .glb ↗</a></div></div>
+</article>
+</div>
+<div class="notes">As alturas usam a pose de modelagem. Os retratos vêm dos GLBs e as vistas de construção mostram a geometria antes da pintura.</div>
+</section>
+<section id="movimento" class="film">
+<div class="text">
+<div class="index">02 / Movimento</div>
+<h2>Da guarda ao giro</h2>
+<p>Os dois GLBs foram reabertos em uma cena vazia. Use a câmera lenta para observar os apoios, o movimento da crina e o espaço entre as mãos e o colete.</p>
+<div class="tools" role="group" aria-label="Trechos do vídeo" id="chapters"><button data-sec="0" aria-pressed="true">Volta completa</button><button data-sec="6" aria-pressed="false">Corrida</button><button data-sec="8.667" aria-pressed="false">Ações</button></div>
+<div class="tools" role="group" aria-label="Velocidade da reprodução" id="speed"><button data-rate="0.25" aria-pressed="false">0,25×</button><button data-rate="0.5" aria-pressed="false">0,5×</button><button data-rate="1" aria-pressed="true">1×</button></div>
+<div class="legend"><a href="evidence/entrega/Nascimento.mp4">Abrir MP4 ↗</a> &nbsp; 24 fps · 1440 × 900</div>
+</div>
+<video id="reel" controls playsinline muted loop preload="metadata" poster="evidence/entrega/Dupla.png" aria-label="Volta completa, corrida e ações das duas formas de Nascimento" src="evidence/entrega/Nascimento.mp4"></video>
+</section>
+<section id="estudos" class="study">
+<div>
+<div class="index">03 / Estudo de deformação</div>
+<h2>Uma pose por clipe</h2>
+<p>Os números indicam o primeiro quadro de cada trecho na <a href="nascimento_dupla.blend">cena dupla</a>. Em cada forma, o movimento acontece no lugar. A troca de forma e o lançamento do cilindro ficam para a integração.</p>
+<div class="tools" role="group" id="forms" aria-label="Forma das poses">
+<button data-form="Humano" aria-pressed="true">Humano · 9</button><button data-form="Worgen" aria-pressed="false">Worgen · 11</button></div>
+<div id="poses" role="group" aria-label="Estudos de pose"></div>
+</div>
+<figure class="screen">
+<a href="evidence/clipes/Humano_00_Idle.png" id="stillLink" target="_blank" rel="noopener"><img id="still" alt="Humano em guarda" src="evidence/clipes/Humano_00_Idle.png"></a>
+<figcaption class="cap" aria-live="polite"><span id="clipName">Idle</span><span class="tag" id="clipStart">Quadro 001</span></figcaption>
+</figure>
+</section>
+<section class="test" id="escala">
+<div><div class="index">04 / Enquadramento</div>
+<h2>Leitura na rota</h2>
+<p>Recorte central de uma simulação de estúdio em 1080p. A câmera segue as medidas do cliente Windows com inclinação de 56°, FOV vertical de 27°, rotação horizontal de 8° e zoom 74.</p>
+<p>Em guarda, as silhuetas medem cerca de 84 e 101 pixels de altura.</p>
+<div class="tools" id="framing" role="group" aria-label="Postura na câmera de jogo">
+<button data-file="Frente" aria-pressed="true">Guarda</button><button data-file="Corrida" aria-pressed="false">Corrida</button><button data-file="Costas" aria-pressed="false">Costas</button><button data-file="Ataque" aria-pressed="false">Ação</button>
+</div></div>
+<figure class="plate">
+<div class="proof"><img src="evidence/entrega/Arena_Frente.png" id="arena" alt="Escala das formas em guarda na câmera simulada do jogo"></div>
+<figcaption class="cap"><span>1 pixel da imagem por pixel CSS</span><a id="arenaLink" href="evidence/entrega/Arena_Frente.png" target="_blank" rel="noopener">Quadro completo ↗</a></figcaption>
+</figure>
+</section>
+<footer><span class="tag">Nascimento / estudo 3D</span><nav aria-label="Documentação"><a href="README.md">Como abrir</a><a href="RELATORIO.md">Auditoria</a><a href="#inicio">Voltar ao início ↑</a></nav></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+function select(group,active) {
+  group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===active)))
+}
+function controls(id,callback) {
+  const group=el(id)
+  group.addEventListener('click',e=>{
+    const b=e.target.closest('button')
+    if(!b)return
+    select(group,b)
+    callback(b)
+  })
+}
+function replace(id,path,description,anchor) {
+  const img=el(id)
+  img.src=path
+  img.alt=description
+  ;(anchor||img.parentElement).href=path
+}
+controls('views',b=>replace('pair','evidence/entrega/'+b.dataset.file+'.png','As duas formas de Nascimento • '+b.textContent))
+controls('angle',b=>{
+  const dir=b.dataset.file==='Rosto'?'entrega':'iter_05'
+  for(const key of ['Humano','Worgen']) replace(key,'evidence/'+dir+'/'+key+'_'+b.dataset.file+'.png',key+' • '+b.textContent)
+})
+controls('framing',b=>replace('arena','evidence/entrega/Arena_'+b.dataset.file+'.png','Escala em 1080p • '+b.textContent,el('arenaLink')))
+const v=el('reel')
+const start=()=>v.play().catch(()=>{v.controls=true})
+el('play').addEventListener('click',()=>{v.currentTime=0;start()})
+controls('chapters',b=>{v.currentTime=Number(b.dataset.sec);start()})
+controls('speed',b=>{v.playbackRate=Number(b.dataset.rate)})
+v.addEventListener('timeupdate',()=>{
+  const i=v.currentTime<6?0:v.currentTime<208/24?1:2
+  select(el('chapters'),el('chapters').children[i])
+})
+const study={
+  Humano:[
+    ['Idle','Guarda',1],['Run','Corrida',50],['AA_Shoot','Ataque',115],
+    ['Q_Charge_Loop','Concentração',159],['Q_Fire','Disparo',188],
+    ['W_Throw','Lançamento',212],['E_GroundDash','Avanço',240],
+    ['R_RoarTransform','Rugido',269],['Death','Queda',339]
+  ],
+  Worgen:[
+    ['Idle_Combat','Guarda',1],['Run_Predator','Corrida',50],
+    ['AA_Slash_L','Garra esquerda',115],['AA_Slash_R','Garra direita',137],
+    ['AA_FlashZigZag','Lampejo',212],['Q_Jugular','Rasgo',188],['W_Spin360','Giro',159],
+    ['R_DragLoop','Arrasto',269],['R_Slam','Impacto',290],['E_RollRevert','Recuo',240],['Death','Queda',339]
+  ]
+}
+const padded=(n,k=3)=>String(n).padStart(k,'0')
+function showForm(key){
+  const list=el('poses')
+  list.replaceChildren()
+  study[key].forEach(([clip,label,frame],i)=>{
+    const b=document.createElement('button')
+    const code=document.createElement('span')
+    code.textContent=padded(frame)
+    b.append(code,label)
+    b.addEventListener('click',()=>{
+      select(list,b)
+      replace('still','evidence/clipes/'+key+'_'+padded(i,2)+'_'+clip+'.png',key+' • '+label)
+      el('clipName').textContent=clip
+      el('clipStart').textContent='Quadro '+padded(frame)
+    })
+    list.append(b)
+  })
+  list.firstElementChild.click()
+}
+controls('forms',b=>showForm(b.dataset.form))
+showForm('Humano')
+</script>
+</body>
+</html>

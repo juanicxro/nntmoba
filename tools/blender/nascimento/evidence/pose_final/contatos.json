@@ -1,0 +1,748 @@
+{
+  "Humano": {
+    "contacts": {
+      "Farda • túnica": [
+        "Colete • couraça",
+        "Pescoço",
+        "Gola.R",
+        "Gola.L",
+        "Cinturão",
+        "Suspensório.R",
+        "Suspensório.L",
+        "Calça.R",
+        "Calça.L",
+        "Manga.R",
+        "Manga.L",
+        "Bolsos • colete",
+        "Bolsos • cinto"
+      ],
+      "Colete • couraça": [
+        "Farda • túnica",
+        "Pescoço",
+        "Gola.R",
+        "Gola.L",
+        "Suspensório.R",
+        "Suspensório.L",
+        "Manga.R",
+        "Manga.L",
+        "Bolsos • colete",
+        "Comunicador"
+      ],
+      "Pescoço": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Gola.R",
+        "Gola.L",
+        "Rosto • veterano",
+        "Barba.R",
+        "Barba.L",
+        "Barba • queixo",
+        "Cabelo • nuca"
+      ],
+      "Gola.R": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Pescoço",
+        "Gola.L",
+        "Suspensório.R",
+        "Rosto • veterano"
+      ],
+      "Gola.L": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Pescoço",
+        "Gola.R",
+        "Suspensório.L"
+      ],
+      "Cinturão": [
+        "Farda • túnica",
+        "Suspensório.R",
+        "Calça.R",
+        "Calça.L",
+        "Bolsos • cinto",
+        "Cordão",
+        "Passador • brecha"
+      ],
+      "Suspensório.R": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Gola.R",
+        "Cinturão",
+        "Manga.R",
+        "Colar • frente",
+        "Colar • dorso",
+        "Bolsos • colete"
+      ],
+      "Suspensório.L": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Gola.L",
+        "Manga.L",
+        "Colar • frente",
+        "Colar • dorso",
+        "Bolsos • colete",
+        "Comunicador"
+      ],
+      "Calça.R": [
+        "Farda • túnica",
+        "Cinturão",
+        "Painel lateral.R",
+        "Joelheira.R",
+        "Polaina.R",
+        "Calça.L",
+        "Bolsos • cinto"
+      ],
+      "Painel lateral.R": [
+        "Calça.R",
+        "Calça.L"
+      ],
+      "Joelheira.R": [
+        "Calça.R",
+        "Polaina.R"
+      ],
+      "Polaina.R": [
+        "Calça.R",
+        "Joelheira.R",
+        "Coturno.R"
+      ],
+      "Coturno.R": [
+        "Polaina.R"
+      ],
+      "Calça.L": [
+        "Farda • túnica",
+        "Cinturão",
+        "Calça.R",
+        "Painel lateral.R",
+        "Painel lateral.L",
+        "Joelheira.L",
+        "Polaina.L",
+        "Bolsos • cinto",
+        "Cordão",
+        "Passador • brecha"
+      ],
+      "Painel lateral.L": [
+        "Calça.L"
+      ],
+      "Joelheira.L": [
+        "Calça.L",
+        "Polaina.L"
+      ],
+      "Polaina.L": [
+        "Calça.L",
+        "Joelheira.L",
+        "Coturno.L"
+      ],
+      "Coturno.L": [
+        "Polaina.L"
+      ],
+      "Manga.R": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Suspensório.R",
+        "Punho dobrado.R",
+        "Antebraço.R"
+      ],
+      "Punho dobrado.R": [
+        "Manga.R",
+        "Antebraço.R"
+      ],
+      "Antebraço.R": [
+        "Manga.R",
+        "Punho dobrado.R",
+        "Munhequeira.R",
+        "Luva.R",
+        "Relíquia • Canhão de Mão"
+      ],
+      "Munhequeira.R": [
+        "Antebraço.R",
+        "Luva.R",
+        "Relíquia • Canhão de Mão"
+      ],
+      "Luva.R": [
+        "Antebraço.R",
+        "Munhequeira.R",
+        "Relíquia • Canhão de Mão"
+      ],
+      "Manga.L": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Suspensório.L",
+        "Punho dobrado.L",
+        "Antebraço.L"
+      ],
+      "Punho dobrado.L": [
+        "Manga.L",
+        "Antebraço.L"
+      ],
+      "Antebraço.L": [
+        "Manga.L",
+        "Punho dobrado.L",
+        "Munhequeira.L",
+        "Luva.L"
+      ],
+      "Munhequeira.L": [
+        "Antebraço.L",
+        "Luva.L"
+      ],
+      "Luva.L": [
+        "Antebraço.L",
+        "Munhequeira.L"
+      ],
+      "Rosto • veterano": [
+        "Pescoço",
+        "Gola.R",
+        "Nariz",
+        "Rosto • orelha.R",
+        "Olhos.R",
+        "Barba.R",
+        "Rosto • orelha.L",
+        "Olhos.L",
+        "Barba.L",
+        "Barba • queixo",
+        "Rosto • expressão",
+        "Cabelo • nuca",
+        "Cabelo • têmpora.R",
+        "Cabelo • têmpora.L",
+        "Cabelo • ondas"
+      ],
+      "Nariz": [
+        "Rosto • veterano",
+        "Olhos.R",
+        "Barba.R",
+        "Olhos.L",
+        "Barba.L"
+      ],
+      "Rosto • orelha.R": [
+        "Rosto • veterano",
+        "Barba.R",
+        "Cabelo • têmpora.R"
+      ],
+      "Olhos.R": [
+        "Rosto • veterano",
+        "Nariz",
+        "Rosto • expressão"
+      ],
+      "Barba.R": [
+        "Pescoço",
+        "Rosto • veterano",
+        "Nariz",
+        "Rosto • orelha.R",
+        "Barba.L",
+        "Barba • queixo",
+        "Rosto • expressão"
+      ],
+      "Rosto • orelha.L": [
+        "Rosto • veterano",
+        "Barba.L",
+        "Cabelo • têmpora.L"
+      ],
+      "Olhos.L": [
+        "Rosto • veterano",
+        "Nariz",
+        "Rosto • expressão"
+      ],
+      "Barba.L": [
+        "Pescoço",
+        "Rosto • veterano",
+        "Nariz",
+        "Barba.R",
+        "Rosto • orelha.L",
+        "Barba • queixo",
+        "Rosto • expressão"
+      ],
+      "Barba • queixo": [
+        "Pescoço",
+        "Rosto • veterano",
+        "Barba.R",
+        "Barba.L"
+      ],
+      "Rosto • expressão": [
+        "Rosto • veterano",
+        "Olhos.R",
+        "Barba.R",
+        "Olhos.L",
+        "Barba.L"
+      ],
+      "Cabelo • nuca": [
+        "Pescoço",
+        "Rosto • veterano",
+        "Cabelo • têmpora.R",
+        "Cabelo • têmpora.L",
+        "Cabelo • ondas"
+      ],
+      "Cabelo • têmpora.R": [
+        "Rosto • veterano",
+        "Rosto • orelha.R",
+        "Cabelo • nuca",
+        "Cabelo • ondas"
+      ],
+      "Cabelo • têmpora.L": [
+        "Rosto • veterano",
+        "Rosto • orelha.L",
+        "Cabelo • nuca",
+        "Cabelo • ondas"
+      ],
+      "Cabelo • ondas": [
+        "Rosto • veterano",
+        "Cabelo • nuca",
+        "Cabelo • têmpora.R",
+        "Cabelo • têmpora.L"
+      ],
+      "Colar • frente": [
+        "Suspensório.R",
+        "Suspensório.L",
+        "Comunicador"
+      ],
+      "Colar • dorso": [
+        "Suspensório.R",
+        "Suspensório.L"
+      ],
+      "Bolsos • colete": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Suspensório.R",
+        "Suspensório.L"
+      ],
+      "Comunicador": [
+        "Colete • couraça",
+        "Suspensório.L",
+        "Colar • frente"
+      ],
+      "Bolsos • cinto": [
+        "Farda • túnica",
+        "Cinturão",
+        "Calça.R",
+        "Calça.L"
+      ],
+      "Cordão": [
+        "Cinturão",
+        "Calça.L"
+      ],
+      "Passador • brecha": [
+        "Cinturão",
+        "Calça.L",
+        "Cilindro • brecha"
+      ],
+      "Cilindro • brecha": [
+        "Passador • brecha"
+      ],
+      "Relíquia • Canhão de Mão": [
+        "Antebraço.R",
+        "Munhequeira.R",
+        "Luva.R"
+      ]
+    },
+    "isolated": {}
+  },
+  "Worgen": {
+    "contacts": {
+      "Farda • túnica": [
+        "Colete • couraça",
+        "Pescoço",
+        "Cinturão",
+        "Suspensório.R",
+        "Suspensório.L",
+        "Calça.R",
+        "Calça.L",
+        "Manga.R",
+        "Manga.L",
+        "Rosto • lupino",
+        "Crina • face.R",
+        "Crina • face.L",
+        "Bolsos • colete",
+        "Bolsos • cinto"
+      ],
+      "Colete • couraça": [
+        "Farda • túnica",
+        "Pescoço",
+        "Suspensório.R",
+        "Suspensório.L",
+        "Manga.R",
+        "Manga.L",
+        "Crina • face.R",
+        "Crina • garganta.R",
+        "Crina • face.L",
+        "Crina • garganta.L",
+        "Bolsos • colete",
+        "Comunicador"
+      ],
+      "Pescoço": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Suspensório.R",
+        "Suspensório.L",
+        "Rosto • lupino",
+        "Orelha.R",
+        "Orelha.L",
+        "Crina • dorso",
+        "Crina • face.R",
+        "Crina • garganta.R",
+        "Crina • face.L",
+        "Crina • garganta.L"
+      ],
+      "Cinturão": [
+        "Farda • túnica",
+        "Suspensório.R",
+        "Calça.R",
+        "Calça.L",
+        "Bolsos • cinto",
+        "Cordão",
+        "Passador • brecha"
+      ],
+      "Suspensório.R": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Pescoço",
+        "Cinturão",
+        "Crina • face.R",
+        "Crina • garganta.R",
+        "Colar • frente",
+        "Colar • dorso",
+        "Bolsos • colete"
+      ],
+      "Suspensório.L": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Pescoço",
+        "Crina • face.L",
+        "Crina • garganta.L",
+        "Colar • frente",
+        "Colar • dorso",
+        "Bolsos • colete",
+        "Comunicador"
+      ],
+      "Calça.R": [
+        "Farda • túnica",
+        "Cinturão",
+        "Painel lateral.R",
+        "Joelheira.R",
+        "Jarrete.R",
+        "Calça.L",
+        "Bolsos • cinto"
+      ],
+      "Painel lateral.R": [
+        "Calça.R",
+        "Calça.L"
+      ],
+      "Joelheira.R": [
+        "Calça.R",
+        "Jarrete.R"
+      ],
+      "Jarrete.R": [
+        "Calça.R",
+        "Joelheira.R",
+        "Pata.R",
+        "Pelagem • jarrete.R"
+      ],
+      "Pata.R": [
+        "Jarrete.R"
+      ],
+      "Pelagem • jarrete.R": [
+        "Jarrete.R"
+      ],
+      "Calça.L": [
+        "Farda • túnica",
+        "Cinturão",
+        "Calça.R",
+        "Painel lateral.R",
+        "Painel lateral.L",
+        "Joelheira.L",
+        "Jarrete.L",
+        "Bolsos • cinto",
+        "Cordão",
+        "Passador • brecha"
+      ],
+      "Painel lateral.L": [
+        "Calça.L"
+      ],
+      "Joelheira.L": [
+        "Calça.L",
+        "Jarrete.L"
+      ],
+      "Jarrete.L": [
+        "Calça.L",
+        "Joelheira.L",
+        "Pata.L",
+        "Pelagem • jarrete.L"
+      ],
+      "Pata.L": [
+        "Jarrete.L"
+      ],
+      "Pelagem • jarrete.L": [
+        "Jarrete.L"
+      ],
+      "Manga.R": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Punho dobrado.R",
+        "Antebraço • pelo.R",
+        "Crina • face.R"
+      ],
+      "Punho dobrado.R": [
+        "Manga.R",
+        "Antebraço • pelo.R"
+      ],
+      "Antebraço • pelo.R": [
+        "Manga.R",
+        "Punho dobrado.R",
+        "Munhequeira.R",
+        "Luva.R"
+      ],
+      "Munhequeira.R": [
+        "Antebraço • pelo.R",
+        "Luva.R"
+      ],
+      "Luva.R": [
+        "Antebraço • pelo.R",
+        "Munhequeira.R"
+      ],
+      "Manga.L": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Punho dobrado.L",
+        "Antebraço • pelo.L",
+        "Crina • face.L",
+        "Comunicador"
+      ],
+      "Punho dobrado.L": [
+        "Manga.L",
+        "Antebraço • pelo.L"
+      ],
+      "Antebraço • pelo.L": [
+        "Manga.L",
+        "Punho dobrado.L",
+        "Munhequeira.L",
+        "Luva.L"
+      ],
+      "Munhequeira.L": [
+        "Antebraço • pelo.L",
+        "Luva.L"
+      ],
+      "Luva.L": [
+        "Antebraço • pelo.L",
+        "Munhequeira.L"
+      ],
+      "Rosto • lupino": [
+        "Farda • túnica",
+        "Pescoço",
+        "Face • focinho.R",
+        "Dentes.R",
+        "Olhos • brasa.R",
+        "Face • cicatriz.R",
+        "Orelha.R",
+        "Suíças.R",
+        "Face • focinho.L",
+        "Dentes.L",
+        "Olhos • brasa.L",
+        "Face • cicatriz.L",
+        "Orelha.L",
+        "Suíças.L",
+        "Nariz • lobo",
+        "Barba • lobo",
+        "Crina • coroa",
+        "Crina • dorso",
+        "Crina • face.R",
+        "Crina • garganta.R",
+        "Crina • face.L",
+        "Crina • garganta.L"
+      ],
+      "Face • focinho.R": [
+        "Rosto • lupino",
+        "Dentes.R",
+        "Face • cicatriz.R",
+        "Suíças.R",
+        "Face • focinho.L",
+        "Nariz • lobo"
+      ],
+      "Dentes.R": [
+        "Rosto • lupino",
+        "Face • focinho.R",
+        "Suíças.R",
+        "Dentes.L"
+      ],
+      "Olhos • brasa.R": [
+        "Rosto • lupino",
+        "Face • cicatriz.R",
+        "Orelha.R",
+        "Suíças.R",
+        "Crina • coroa"
+      ],
+      "Face • cicatriz.R": [
+        "Rosto • lupino",
+        "Face • focinho.R",
+        "Olhos • brasa.R",
+        "Suíças.R",
+        "Crina • coroa"
+      ],
+      "Orelha.R": [
+        "Pescoço",
+        "Rosto • lupino",
+        "Olhos • brasa.R",
+        "Crina • coroa",
+        "Crina • dorso",
+        "Crina • face.R"
+      ],
+      "Suíças.R": [
+        "Rosto • lupino",
+        "Face • focinho.R",
+        "Dentes.R",
+        "Olhos • brasa.R",
+        "Face • cicatriz.R"
+      ],
+      "Face • focinho.L": [
+        "Rosto • lupino",
+        "Face • focinho.R",
+        "Dentes.L",
+        "Face • cicatriz.L",
+        "Suíças.L",
+        "Nariz • lobo"
+      ],
+      "Dentes.L": [
+        "Rosto • lupino",
+        "Dentes.R",
+        "Face • focinho.L",
+        "Suíças.L"
+      ],
+      "Olhos • brasa.L": [
+        "Rosto • lupino",
+        "Face • cicatriz.L",
+        "Orelha.L",
+        "Suíças.L",
+        "Crina • coroa"
+      ],
+      "Face • cicatriz.L": [
+        "Rosto • lupino",
+        "Face • focinho.L",
+        "Olhos • brasa.L",
+        "Suíças.L",
+        "Crina • coroa"
+      ],
+      "Orelha.L": [
+        "Pescoço",
+        "Rosto • lupino",
+        "Olhos • brasa.L",
+        "Crina • coroa",
+        "Crina • dorso",
+        "Crina • face.L"
+      ],
+      "Suíças.L": [
+        "Rosto • lupino",
+        "Face • focinho.L",
+        "Dentes.L",
+        "Olhos • brasa.L",
+        "Face • cicatriz.L"
+      ],
+      "Nariz • lobo": [
+        "Rosto • lupino",
+        "Face • focinho.R",
+        "Face • focinho.L"
+      ],
+      "Barba • lobo": [
+        "Rosto • lupino"
+      ],
+      "Crina • coroa": [
+        "Rosto • lupino",
+        "Olhos • brasa.R",
+        "Face • cicatriz.R",
+        "Orelha.R",
+        "Olhos • brasa.L",
+        "Face • cicatriz.L",
+        "Orelha.L",
+        "Crina • dorso"
+      ],
+      "Crina • dorso": [
+        "Pescoço",
+        "Rosto • lupino",
+        "Orelha.R",
+        "Orelha.L",
+        "Crina • coroa",
+        "Crina • face.R",
+        "Crina • face.L"
+      ],
+      "Crina • face.R": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Pescoço",
+        "Suspensório.R",
+        "Manga.R",
+        "Rosto • lupino",
+        "Orelha.R",
+        "Crina • dorso",
+        "Crina • garganta.R"
+      ],
+      "Crina • garganta.R": [
+        "Colete • couraça",
+        "Pescoço",
+        "Suspensório.R",
+        "Rosto • lupino",
+        "Crina • face.R",
+        "Crina • garganta.L",
+        "Colar • frente"
+      ],
+      "Crina • face.L": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Pescoço",
+        "Suspensório.L",
+        "Manga.L",
+        "Rosto • lupino",
+        "Orelha.L",
+        "Crina • dorso",
+        "Crina • garganta.L",
+        "Comunicador"
+      ],
+      "Crina • garganta.L": [
+        "Colete • couraça",
+        "Pescoço",
+        "Suspensório.L",
+        "Rosto • lupino",
+        "Crina • garganta.R",
+        "Crina • face.L",
+        "Colar • frente"
+      ],
+      "Colar • frente": [
+        "Suspensório.R",
+        "Suspensório.L",
+        "Crina • garganta.R",
+        "Crina • garganta.L",
+        "Comunicador"
+      ],
+      "Colar • dorso": [
+        "Suspensório.R",
+        "Suspensório.L"
+      ],
+      "Bolsos • colete": [
+        "Farda • túnica",
+        "Colete • couraça",
+        "Suspensório.R",
+        "Suspensório.L"
+      ],
+      "Comunicador": [
+        "Colete • couraça",
+        "Suspensório.L",
+        "Manga.L",
+        "Crina • face.L",
+        "Colar • frente"
+      ],
+      "Bolsos • cinto": [
+        "Farda • túnica",
+        "Cinturão",
+        "Calça.R",
+        "Calça.L"
+      ],
+      "Cordão": [
+        "Cinturão",
+        "Calça.L"
+      ],
+      "Passador • brecha": [
+        "Cinturão",
+        "Calça.L",
+        "Cilindro • brecha"
+      ],
+      "Cilindro • brecha": [
+        "Passador • brecha"
+      ]
+    },
+    "isolated": {}
+  }
+}

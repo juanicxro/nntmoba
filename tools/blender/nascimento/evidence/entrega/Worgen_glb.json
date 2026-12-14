@@ -1,0 +1,479 @@
+{
+  "generator": "Khronos glTF Blender I/O v5.3.43",
+  "bytes": 13011860,
+  "images": {
+    "T_Worgen_Albedo": "e8bb6684ddb2281277a23f2ad5a143efa2ff9341a9a66f0eb1218729f1637b39",
+    "T_Worgen_Normal": "c216d01f855f765df2bd3523ee555ab38120f9ef4728f87580e7d4328874ed24",
+    "T_Worgen_MaskRoughnessMetallic": "1f01b85fb1f76f7b198fa3930587685334924889afd1138e7c4b665031c5148f",
+    "T_Worgen_Emissive": "1d82868972c669b4c1119c2c80c5cf45e32fccd19dea4de7261910bde0d29c32"
+  },
+  "sockets": {
+    "Socket_Claw_L": "Middle.L",
+    "Socket_Claw_R": "Middle.R",
+    "Socket_Chest": "Chest"
+  },
+  "joints": [
+    "Root",
+    "Hips",
+    "Canister",
+    "Spine",
+    "Chest",
+    "Clavicle.L",
+    "UpperArm.L",
+    "Forearm.L",
+    "Hand.L",
+    "Index.L",
+    "Middle.L",
+    "Pinky.L",
+    "Ring.L",
+    "Thumb.L",
+    "Clavicle.R",
+    "UpperArm.R",
+    "Forearm.R",
+    "Hand.R",
+    "Index.R",
+    "Middle.R",
+    "Pinky.R",
+    "Ring.R",
+    "Thumb.R",
+    "Neck",
+    "Head",
+    "Thigh.L",
+    "Knee.L",
+    "Shin.L",
+    "Foot.L",
+    "Toe.L",
+    "Thigh.R",
+    "Knee.R",
+    "Shin.R",
+    "Foot.R",
+    "Toe.R"
+  ],
+  "skin_count": 1,
+  "materials": [
+    {
+      "name": "Nascimento_Worgen",
+      "normalTexture": {
+        "index": 1
+      },
+      "emissiveTexture": {
+        "index": 3
+      },
+      "emissiveFactor": [
+        1,
+        1,
+        1
+      ],
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 2.2
+        }
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      }
+    }
+  ],
+  "animations": {
+    "Idle_Combat": {
+      "seconds": [
+        0.0,
+        2.0
+      ],
+      "samples": 49,
+      "channels": 105,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "max_root_translation": 0.0
+    },
+    "Run_Predator": {
+      "seconds": [
+        0.0,
+        0.6666666865348816
+      ],
+      "samples": 17,
+      "channels": 105,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "max_root_translation": 0.0
+    },
+    "AA_Slash_L": {
+      "seconds": [
+        0.0,
+        0.625
+      ],
+      "samples": 16,
+      "channels": 105,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "max_root_translation": 0.0
+    },
+    "AA_Slash_R": {
+      "seconds": [
+        0.0,
+        0.625
+      ],
+      "samples": 16,
+      "channels": 105,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "max_root_translation": 0.0
+    },
+    "AA_FlashZigZag": {
+      "seconds": [
+        0.0,
+        0.7083333134651184
+      ],
+      "samples": 18,
+      "channels": 105,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "max_root_translation": 0.0
+    },
+    "Q_Jugular": {
+      "seconds": [
+        0.0,
+        0.6666666865348816
+      ],
+      "samples": 17,
+      "channels": 105,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "max_root_translation": 0.0
+    },
+    "W_Spin360": {
+      "seconds": [
+        0.0,
+        0.9166666865348816
+      ],
+      "samples": 23,
+      "channels": 105,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "max_root_translation": 0.0
+    },
+    "R_DragLoop": {
+      "seconds": [
+        0.0,
+        0.6666666865348816
+      ],
+      "samples": 17,
+      "channels": 105,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "max_root_translation": 0.0
+    },
+    "R_Slam": {
+      "seconds": [
+        0.0,
+        0.7916666865348816
+      ],
+      "samples": 20,
+      "channels": 105,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "max_root_translation": 0.0
+    },
+    "E_RollRevert": {
+      "seconds": [
+        0.0,
+        0.9166666865348816
+      ],
+      "samples": 23,
+      "channels": 105,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "max_root_translation": 0.0
+    },
+    "Death": {
+      "seconds": [
+        0.0,
+        1.4583333730697632
+      ],
+      "samples": 36,
+      "channels": 105,
+      "frames_24": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "max_root_translation": 0.0
+    }
+  },
+  "meshes": {
+    "Worgen_Body": [
+      {
+        "triangles": 30388,
+        "material": "Nascimento_Worgen",
+        "max_weight_sum_error": 0.0,
+        "influences": 2
+      }
+    ],
+    "Worgen_Canister": [
+      {
+        "triangles": 272,
+        "material": "Nascimento_Worgen",
+        "max_weight_sum_error": 0.0,
+        "influences": 1
+      }
+    ]
+  },
+  "triangles": 30660,
+  "max_influences": 2,
+  "sha256": "63aefe592490e574a0761a281f11274e856ea6899aae96b7e98b7d60d8ee0f5a",
+  "blend": "271826de96c71bd89a381ae11d1299c1f8a1a35b075a97974458444d57cbce6c"
+}

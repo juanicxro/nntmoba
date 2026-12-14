@@ -1,0 +1,57 @@
+{
+  "blender": "5.3.1",
+  "frame_end": 389,
+  "markers": 11,
+  "forms": {
+    "Humano": {
+      "parts": 51,
+      "triangles": 33142,
+      "sockets": {
+        "Socket_Weapon_R": "Hand.R",
+        "Socket_Muzzle": "Hand.R",
+        "Socket_Belt_Canister": "Canister"
+      },
+      "bones": 35,
+      "clips": [
+        "AA_Shoot",
+        "Death",
+        "E_GroundDash",
+        "Idle",
+        "Q_Charge_Loop",
+        "Q_Fire",
+        "R_RoarTransform",
+        "Run",
+        "W_Throw"
+      ],
+      "packed_images": 5,
+      "sha256": "81d221ec6e33f368d6149e77451a3c13fac5523d3cea3ba7178328eec966224a"
+    },
+    "Worgen": {
+      "parts": 57,
+      "triangles": 30660,
+      "sockets": {
+        "Socket_Claw_R": "Middle.R",
+        "Socket_Claw_L": "Middle.L",
+        "Socket_Chest": "Chest"
+      },
+      "bones": 35,
+      "clips": [
+        "AA_FlashZigZag",
+        "AA_Slash_L",
+        "AA_Slash_R",
+        "Death",
+        "E_RollRevert",
+        "Idle_Combat",
+        "Q_Jugular",
+        "R_DragLoop",
+        "R_Slam",
+        "Run_Predator",
+        "W_Spin360"
+      ],
+      "packed_images": 5,
+      "sha256": "271826de96c71bd89a381ae11d1299c1f8a1a35b075a97974458444d57cbce6c"
+    }
+  },
+  "focus": true,
+  "previous_untouched": true
+}

@@ -1,0 +1,16 @@
+{
+  "Humano": {
+    "uv_degenerate": 0,
+    "coverage": 0.5606875419616699,
+    "emissive_texels": 1441,
+    "resolution": 2048,
+    "ao_rays": 40
+  },
+  "Worgen": {
+    "uv_degenerate": 0,
+    "coverage": 0.6194770336151123,
+    "emissive_texels": 2074,
+    "resolution": 2048,
+    "ao_rays": 40
+  }
+}

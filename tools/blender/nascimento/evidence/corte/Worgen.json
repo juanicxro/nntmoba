@@ -1,0 +1,14 @@
+{
+  "islands": 327,
+  "density": 5.1513671875,
+  "occupancy": 0.6710362434387207,
+  "parts": 16,
+  "vertices": 4327,
+  "triangles": 8218,
+  "boundary": 0,
+  "zero": 0,
+  "loose": 0,
+  "nonmanifold": 0,
+  "bad_weights": 0,
+  "quads": 3370
+}

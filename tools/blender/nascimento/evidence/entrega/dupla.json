@@ -1,0 +1,110 @@
+{
+  "libraries": [
+    "//nascimento_humano.blend",
+    "//nascimento_worgen.blend"
+  ],
+  "parts": 108,
+  "fps": 24,
+  "total": 389,
+  "markers": [
+    {
+      "section": "01 • Guarda",
+      "frame": 1,
+      "end": 49,
+      "clips": [
+        "Idle",
+        "Idle_Combat"
+      ]
+    },
+    {
+      "section": "02 • Corrida",
+      "frame": 50,
+      "end": 114,
+      "clips": [
+        "Run",
+        "Run_Predator"
+      ]
+    },
+    {
+      "section": "03 • Ataque I",
+      "frame": 115,
+      "end": 131,
+      "clips": [
+        "AA_Shoot",
+        "AA_Slash_L"
+      ]
+    },
+    {
+      "section": "04 • Ataque II",
+      "frame": 137,
+      "end": 153,
+      "clips": [
+        "AA_Shoot",
+        "AA_Slash_R"
+      ]
+    },
+    {
+      "section": "05 • Concentração e giro",
+      "frame": 159,
+      "end": 183,
+      "clips": [
+        "Q_Charge_Loop",
+        "W_Spin360"
+      ]
+    },
+    {
+      "section": "06 • Disparo e rasgo",
+      "frame": 188,
+      "end": 206,
+      "clips": [
+        "Q_Fire",
+        "Q_Jugular"
+      ]
+    },
+    {
+      "section": "07 • Lançamento e lampejo",
+      "frame": 212,
+      "end": 233,
+      "clips": [
+        "W_Throw",
+        "AA_FlashZigZag"
+      ]
+    },
+    {
+      "section": "08 • Troca de postura",
+      "frame": 240,
+      "end": 262,
+      "clips": [
+        "E_GroundDash",
+        "E_RollRevert"
+      ]
+    },
+    {
+      "section": "09 • Arranque",
+      "frame": 269,
+      "end": 287,
+      "clips": [
+        "R_RoarTransform",
+        "R_DragLoop"
+      ]
+    },
+    {
+      "section": "10 • Impacto",
+      "frame": 290,
+      "end": 338,
+      "clips": [
+        "Idle",
+        "R_Slam"
+      ]
+    },
+    {
+      "section": "11 • Queda",
+      "frame": 339,
+      "end": 374,
+      "clips": [
+        "Death",
+        "Death"
+      ]
+    }
+  ]
+}

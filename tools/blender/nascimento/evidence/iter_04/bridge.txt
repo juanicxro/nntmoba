@@ -1,0 +1,7 @@
+BB_DIGEST_BEFORE:8e8e7eee2ca95a5bdeb90e37d5720c70d1f4e610
+BB_DIGEST_TEST_RESULT:{"ok": true, "skipped": true, "reason": "explicit_diagnostic_only"}
+BB_DIGEST_AFTER:8e8e7eee2ca95a5bdeb90e37d5720c70d1f4e610
+{"islands": 1524, "density": 3.86962890625, "occupancy": 0.6526587009429932, "parts": 50, "vertices": 17415, "triangles": 32798, "boundary": 0, "zero": 0, "loose": 0, "nonmanifold": 0, "bad_weights": 0, "quads": 13577, "scale": 0.009370386519112537, "form": "Humano", "unchanged": true}
+{"islands": 1419, "density": 3.570556640625, "occupancy": 0.6820917129516602, "parts": 56, "vertices": 16104, "triangles": 30316, "boundary": 0, "zero": 0, "loose": 0, "nonmanifold": 0, "bad_weights": 0, "quads": 12451, "scale": 0.011585365853658536, "form": "Worgen", "unchanged": true}
+
+BB_DELTA_ALWAYS:ok
