@@ -1,0 +1,31 @@
+# Mídia completa do kit (vídeo)
+
+Use só quando o pedido for gravar o kit inteiro. Um close que testa uma correção pertence à [revisão de movimento](revisao-movimento.md). Esta página descreve o processo usado nos vídeos do Tigre e do Nascimento, sem copiar scripts.
+
+## Pré-requisitos
+
+- Campeão **jogável no checkout de captura**. A mídia exige o kit jogável, não um merge.
+- Unity do projeto, Python e FFmpeg disponíveis. Se faltar qualquer ferramenta, pare.
+- Os scripts originais de captura (roteiro em Python, três classes C# de build, direção e câmera, e a pós-produção) **não estão versionados aqui**. Os diretores usavam `FighterKind` e uma assinatura de `FighterState` que a `main` e `codex/tigre-na-brasa` não têm; a revisão `d1a8cf3` (`codex/nascimento-jogavel`) tem. Adapte a instrumentação às APIs existentes, nunca o contrário, e recuse checkouts incompatíveis.
+
+## Etapas
+
+1. **Inspecionar** o campeão: habilidades, passivas, variantes e combos reais da versão escolhida.
+2. **Roteirizar** em JSON: alvos, posições, comandos, tempos, enquadramentos, estado e semente iguais entre a tomada e a reprise.
+3. **Compilar uma cópia temporária** com instrumentação de captura. Ela executa o combate real; a câmera de captura não altera o jogo.
+4. **Renderizar** da RenderTexture direto para o FFmpeg. Câmera lenta usa passo `velocidade / 60` e mantém 60 quadros por segundo reais.
+5. **Telemetria:** comandos, impactos, dano, recurso e estados em `.csv` e `.events`. Sincronize legendas, indicadores e som por esses registros, não por tempos inferidos da animação.
+6. **Prévia inspecionada** antes da renderização final: preparação, contato e recuperação; compare disparo e impacto com estado, dano e recurso.
+7. **Montagem:** legendas e teclas, som do jogo, cortes, capítulos.
+8. **Entregáveis conforme o pedido:** clipes por habilidade e variante, combos, reprises em câmera lenta, compilação 1080p60 com indicadores, 4K60 limpa, galeria HTML com avanço quadro a quadro, ZIPs. A quantidade é escolhida por kit: 21 clipes e cinco combos foi o formato do Tigre, não um mínimo.
+9. **Verificar a mídia** (quadros, eventos, som, navegação) e **limpar** a build temporária.
+
+## Verificação e limites
+
+- Distinga prova curta de uma tomada da entrega completa em 1080p ou 4K. Declare só o que foi renderizado e verificado.
+- Não versione MP4, ZIP, binário ou captura completa no catálogo.
+- Nenhuma etapa altera arquivos do jogo no checkout de entrega.
+
+## Parada
+
+Revisão, ativos ou ferramentas ausentes; API incompatível; captura que exigiria mudar a simulação.
