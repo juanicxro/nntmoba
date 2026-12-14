@@ -1,12 +1,12 @@
 # Exemplo: ruínas da selva
 
-Origem: `codex/ruinas-da-selva` (fora da `main` em `b71e400`; não é pré-requisito). O passe das ruínas tocou enquadramento, testes de enquadramento e de layout e a cena inicial.
+Origem: PR 18 (merge `3bc06fb`, revisão `4d6f77f`), já integrada à `main`. Passe visual que preservou a navegação.
 
-Critério a aprender, não valores: mudar a aparência não concede licença para mudar a navegação. Cada passe visual mostra, com a mesma rota e a mesma câmera, que layout e colisão permanecem; os testes de layout e de enquadramento são a prova mecânica.
+Critério a aprender, não valores: mudar a aparência não concede licença para mudar a navegação. A prova mecânica está em `ArenaSceneTests.SceneryPreservesEverySolidAndCastsShadows` (PlayMode): confere que cada sólido do layout mantém um colisor, na camada, nas dimensões e na posição esperadas, e que o cenário projeta sombras. Os testes de layout e de enquadramento completam a prova.
 
 Checklist rápido:
 
 - [ ] Câmera jogável e panorama antes e depois.
 - [ ] Mesmas proporções de tela da `README.md`.
 - [ ] Clique no piso e destino mantido quando o raio acerta colisor.
-- [ ] Testes de layout e de enquadramento executados e relatados.
+- [ ] Teste de cenário que verifica colisores, testes de layout e de enquadramento executados e relatados.

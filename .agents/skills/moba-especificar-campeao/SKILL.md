@@ -19,7 +19,7 @@ description: Use quando o pedido for transformar um conceito de campeão do MOBA
 
 1. Inspecione movimento, entrada, câmera, colisores e arquitetura existentes. O kit parte do mapa e do treino atuais; não altere nenhum deles por conta da ficha.
 2. Preencha a ficha com o modelo em [references/ficha-modelo.md](references/ficha-modelo.md). Marque cada item como **decisão** (aprovada), **hipótese** (a testar) ou **lacuna** (falta resposta).
-3. Defina o recurso do campeão (se houver), seus limiares e o que acontece ao cruzá-los, incluindo arredondamento de valores fracionários.
+3. Decida o recurso: defina-o com limiares e efeito ao cruzá-los (incluindo arredondamento de valores fracionários) ou registre "sem recurso" como **decisão**. Se o campeão tiver mais de uma forma, escreva as regras de cada forma separadamente.
 4. Descreva estados, transições, cancelamentos, colisões e sobreposição de efeitos como regras da simulação, nunca como detalhe de animação.
 5. Escreva os cenários de aceite observáveis: cada habilidade, cada borda (parede, outro alvo, limiar do recurso, cancelamento perto do fim da recarga).
 6. Peça ao responsável a decisão de cada lacuna que bloqueia arte ou simulação. Não preencha lacunas com valores inventados.
@@ -37,4 +37,4 @@ A ficha em Markdown, com decisões, hipóteses, lacunas e cenários de aceite. A
 
 ## Parada
 
-Pare e pergunte quando faltar o recurso, o papel ou um cancelamento que muda a simulação. Uma ficha com lacunas abertas pode iniciar arte e simulação provisória; não vá para o ativo final sem a decisão registrada.
+Pare e pergunte quando o recurso estiver em branco (ausência deliberada é decisão, não lacuna), ou faltar o papel ou um cancelamento que muda a simulação. Uma ficha com lacunas abertas pode iniciar arte e simulação provisória; não vá para o ativo final sem a decisão registrada.

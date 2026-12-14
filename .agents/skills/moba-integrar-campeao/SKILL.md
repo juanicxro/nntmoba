@@ -39,5 +39,5 @@ Campeão jogável no treino: configuração, simulação, input/HUD, integraçã
 ## Parada
 
 - Ativo ausente ou não conferido: pare na etapa provisória e diga que a integração visual não foi feita.
-- Revisão incompatível com as APIs que os scripts de captura esperam: pare; não adapte a simulação ao script.
+- Gravação do kit sem meio compatível de acionar o combate real no treino: pare; não adapte a simulação ao script.
 - Pedido que exija mudar câmera, colisores ou rede sem autorização: pergunte.

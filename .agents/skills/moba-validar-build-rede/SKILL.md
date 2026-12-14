@@ -21,9 +21,10 @@ description: Use quando o pedido for validar um build do MOBA em rede (clientes 
 2. Gere `Windows` e `LinuxServer` **do mesmo commit**; marque o que foi só compilado.
 3. Siga o roteiro do README: servidor Linux no Docker e, depois, dois clientes em sequência.
 4. Movimento simultâneo: compare as posições finais dos clientes e do servidor até a terceira casa decimal.
-5. Destino inválido ou fora da arena (teste automatizado): o servidor descarta e mantém o estado válido.
-6. Parada no destino e reconexão: um cliente sai e volta sem duplicar jogador nem interromper o outro.
-7. Declare por item: **compilado**, **executado** ou **não coberto** ([references/checklist.md](references/checklist.md)).
+5. Destino inválido (fora da arena, em obstáculo, NaN ou infinito): rode o teste automatizado existente (`MovementTests.RejectedInputDoesNotChangeAnOngoingMovement`, `AuthoritativeMovementTests`) e confirme que posição e destino não mudam.
+6. Parada: confirme em `[NntMoba] Repouso` que cada cliente parou na posição do servidor. Registre isso separadamente da reconexão.
+7. Reconexão: um cliente sai e volta sem duplicar jogador nem interromper o outro.
+8. Declare por item: **compilado**, **executado** ou **não coberto** ([references/checklist.md](references/checklist.md)).
 
 ## Saída
 
