@@ -20,6 +20,8 @@ namespace NntMoba.Client
         private float nextMove;
         private bool repeating, clinched;
         public Command? Aim { get; private set; }
+        public bool SwitchRequested { get; private set; }
+        private bool Human => fighter.IsNascimento && !fighter.IsWorgen;
 
         public FighterControls(ArenaInput input, FighterState fighter, FighterHud hud,
             FighterView view, Func<Vector2, CombatTarget> pick)
@@ -36,6 +38,7 @@ namespace NntMoba.Client
         private void Cancel(bool keepMoving = false)
         {
             Aim = null;
+            fighter.CancelCharge();
             buffered = null;
             if (!keepMoving) repeating = false;
         }
@@ -62,8 +65,10 @@ namespace NntMoba.Client
                 if (e.Released) continue;
                 if (e.Button == Command.AttackMove && !hud.Settings.InstantAttackMove)
                     return true;
-                if (e.Button != Command.Q && e.Button != Command.E && e.Button != Command.R) continue;
-                if (hud.Settings.EffectiveMode((Skill)e.Button, fighter.Clinched) != CastMode.QuickCast)
+                if (e.Button > Command.R) continue;
+                var slot = (Skill)e.Button;
+                if (Human && slot == Skill.Q) return true;
+                if (!ControlSettings.IsInstant(slot, fighter) && hud.Settings[slot] != CastMode.QuickCast)
                     return true;
             }
             return false;
@@ -89,6 +94,11 @@ namespace NntMoba.Client
                     input.MenuOpen = false;
                     return true;
                 }
+                if (hud.ClickedSwitch(e.Pixel))
+                {
+                    SwitchRequested = true;
+                    return true;
+                }
                 if (hud.ClickedMenu(e.Pixel))
                 {
                     input.MenuOpen = true;
@@ -112,12 +122,16 @@ namespace NntMoba.Client
             else if (HandleMenu()) Reset();
             else if (Pressed(Command.Order))
             {
-                if (Aim.HasValue || StartingAim())
+                // A live Q channel permits right-click movement, including a
+                // direction change on the frame the key goes up.
+                bool walkAndAim = Human && !fighter.ChargeFrozen &&
+                    (fighter.IsCharging || Pressed(Command.Q));
+                if (!walkAndAim && (Aim.HasValue || StartingAim()))
                 {
                     Reset();
                     return;
                 }
-                Cancel();
+                if (!walkAndAim) Cancel();
                 if (fighter.Locked) return;
                 foreach (var e in events)
                     if (e.Button == Command.Order) Order(e, false);
@@ -153,6 +167,9 @@ namespace NntMoba.Client
                 fighter.Cast(ready.skill, ready.cursor);
             }
             if (repeating) FollowCursor(dt);
+            if (fighter.IsCharging && input.CursorRay is Ray cursor &&
+                ArenaInput.TryGround(cursor, out var aim, out _))
+                fighter.AimCharge(ArenaProjection.FromWorld(aim));
             clinched = fighter.Clinched;
         }
 
@@ -170,7 +187,7 @@ namespace NntMoba.Client
                     return true;
                 }
                 var skill = (Skill)Aim.Value;
-                if (hud.Settings[skill] != CastMode.Normal) return false;
+                if (!fighter.IsCharging && hud.Settings[skill] != CastMode.Normal) return false;
                 return Commit(skill, e.Ray);
             }
 
@@ -186,13 +203,26 @@ namespace NntMoba.Client
             var slot = (Skill)e.Button;
             if (e.Released)
             {
-                if (Aim != e.Button || hud.Settings[slot] != CastMode.QuickCastOnRelease) return false;
+                if (Aim != e.Button) return false;
+                if (slot == Skill.Q && fighter.IsCharging)
+                {
+                    if (hud.Settings[slot] != CastMode.Normal) return Commit(slot, e.Ray);
+                    fighter.FreezeCharge();
+                    return false;
+                }
+                if (hud.Settings[slot] != CastMode.QuickCastOnRelease) return false;
                 return Commit(slot, e.Ray);
             }
 
-            Cancel(keepMoving: slot == Skill.W);
+            Cancel(keepMoving: slot == Skill.W || (Human && slot == Skill.Q));
             if (!Available(slot)) return false;
-            if (ControlSettings.IsInstant(slot, clinched))
+            if (Human && slot == Skill.Q)
+            {
+                if (e.Ray is Ray ray && ArenaInput.TryGround(ray, out var point, out _) &&
+                    fighter.BeginCharge(ArenaProjection.FromWorld(point))) Aim = Command.Q;
+                return false;
+            }
+            if (ControlSettings.IsInstant(slot, fighter))
                 return Cast(slot, default);
             if (hud.Settings[slot] == CastMode.QuickCast)
                 return Commit(slot, e.Ray);
@@ -204,8 +234,10 @@ namespace NntMoba.Client
         {
             Aim = null;
             // A skill can aim into a wall. Only path orders require walkability.
-            return ray.HasValue && ArenaInput.TryGround(ray.Value, out var world, out _) &&
-                Cast(slot, ArenaProjection.FromWorld(world));
+            if (ray.HasValue && ArenaInput.TryGround(ray.Value, out var world, out _))
+                return Cast(slot, ArenaProjection.FromWorld(world));
+            fighter.CancelCharge();
+            return false;
         }
 
         private bool Cast(Skill slot, ArenaPoint cursor)

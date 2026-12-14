@@ -42,10 +42,15 @@ namespace NntMoba.Client
 
         public void Cast(FighterMove move)
         {
-            if (move == FighterMove.Dash || move == FighterMove.Teep || move == FighterMove.Throw)
+            if (move is FighterMove.Dash or FighterMove.Teep or FighterMove.Throw or FighterMove.Advance or
+                FighterMove.Retreat or FighterMove.DragRush or FighterMove.Flash or FighterMove.Frenzy or FighterMove.Jugular)
                 source.PlayOneShot(rush, .29f);
-            if (move == FighterMove.Drag || move == FighterMove.Clinch)
+            if (move is FighterMove.Drag or FighterMove.Clinch or FighterMove.Breach)
                 source.PlayOneShot(block, .18f);
+            if (move is FighterMove.Pierce or FighterMove.RangedBasic)
+                source.PlayOneShot(strike, move == FighterMove.Pierce ? .65f : .38f);
+            if (move is FighterMove.Roar or FighterMove.Slam or FighterMove.Detonate)
+                source.PlayOneShot(slam, .42f);
         }
 
         public void Hit(HitKind kind)

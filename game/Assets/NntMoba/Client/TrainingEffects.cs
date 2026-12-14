@@ -8,7 +8,7 @@ using Object = UnityEngine.Object;
 namespace NntMoba.Client
 {
     // One dynamic mesh for the entire practice range. No lights or physics bodies.
-    internal sealed class TrainingEffects : IDisposable
+    internal sealed partial class TrainingEffects : IDisposable
     {
         private struct Ripple
         {
@@ -49,6 +49,7 @@ namespace NntMoba.Client
             fighter = state;
             avatar = character;
             this.presentation = presentation;
+            if (state.IsNascimento) AttachBreach(root.transform);
             ink = new Material(shader) { name = "Indicadores", renderQueue = 3010 };
             mesh = new Mesh { name = "Indicadores de treino" };
             mesh.MarkDynamic();
@@ -63,6 +64,11 @@ namespace NntMoba.Client
 
         public void Cast(FighterMove move, ArenaPoint start, ArenaPoint direction, bool hot, Transform pad)
         {
+            if (fighter.IsNascimento)
+            {
+                NascimentoCast(move, start, direction, pad);
+                return;
+            }
             if (move != FighterMove.Drag) strikeTarget = pad;
             if (move != FighterMove.Teep && move != FighterMove.Elbow &&
                 move != FighterMove.Dash && move != FighterMove.Throw) return;
@@ -101,10 +107,12 @@ namespace NntMoba.Client
             for (int i = 0; i < fighter.Targets.Count; i++)
             {
                 var target = fighter.Targets[i];
+                if (!target.Visible) continue;
                 var p = Floor(presentation.DisplayPosition(target));
                 bool active = target == fighter.AttackTarget || target == hover;
                 Ring(p, Arena.MarkerRadius, active ? .12f : .055f, Alpha(Scarlet, active ? .96f : .5f));
-                if (presentation.ShowStun(target) || target.MiniRemaining > 0)
+                if (fighter.IsNascimento) DrawMark(target, p);
+                else if (presentation.ShowStun(target) || target.MiniRemaining > 0)
                 {
                     var above = p + Vector3.up * FighterView.DummyHeight;
                     Ring(above, .82f * S, .065f, Gold);
@@ -151,11 +159,11 @@ namespace NntMoba.Client
             }
             else if (preview == Command.AttackMove)
             {
-                Ring(center, BasicRange - .07f * S, .14f, Alpha(new Color(.08f, .018f, .012f), .65f));
-                Ring(center, BasicRange - .045f * S, .09f, Scarlet);
+                Ring(center, fighter.AttackRange - .07f * S, .14f, Alpha(new Color(.08f, .018f, .012f), .65f));
+                Ring(center, fighter.AttackRange - .045f * S, .09f, Scarlet);
                 if (cursor.HasValue) Reticle(Floor(cursor.Value));
             }
-            else if (preview.HasValue && cursor.HasValue)
+            else if (!fighter.IsNascimento && preview.HasValue && cursor.HasValue)
             {
                 var direction = AimAxis(center, cursor.Value);
                 var color = fighter.Heated ? Gold : Cyan;
@@ -171,6 +179,7 @@ namespace NntMoba.Client
                 if (cast == FighterMove.Dash) Arrow(origin, axis, DashRange, color);
                 if (cast == FighterMove.Throw) Arrow(origin, axis, ThrowRange, color);
             }
+            if (fighter.IsNascimento) DrawNascimento(dt, center, cursor, preview);
             remaining -= dt;
             if (fighter.Shot.HasValue)
             {
@@ -186,7 +195,7 @@ namespace NntMoba.Client
                 var hit = ripples[i];
                 bool heavy = hit.Kind == HitKind.Burst || hit.Kind == HitKind.Critical ||
                     hit.Kind == HitKind.Wall || hit.Kind == HitKind.Clash;
-                var color = heavy ? Gold : hit.Kind == HitKind.Normal ? Color.white : Cyan;
+                var color = fighter.IsNascimento ? Red : heavy ? Gold : hit.Kind == HitKind.Normal ? Color.white : Cyan;
                 float size = (1 - hit.Life) * (heavy ? 2.8f : 1.6f);
                 Ring(hit.Origin, (.75f + size) * S, .13f * hit.Life, Alpha(color, hit.Life));
                 if (heavy)

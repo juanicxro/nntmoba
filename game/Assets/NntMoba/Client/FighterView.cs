@@ -16,6 +16,7 @@ namespace NntMoba.Client
         private readonly Dictionary<CombatTarget, Pad> pads = new Dictionary<CombatTarget, Pad>();
         private readonly Mesh dummy;
         private readonly TigreAvatar character;
+        internal NascimentoAvatar Nascimento { get; }
         private readonly Material normal, ghost;
         private readonly MaterialPropertyBlock tint = new MaterialPropertyBlock();
         private readonly TrainingEffects effects;
@@ -94,7 +95,12 @@ namespace NntMoba.Client
             player = marker.GetComponent<MeshRenderer>();
             normal = player.sharedMaterial;
             character = marker.Character;
-            character.Bind(state);
+            if (state.IsNascimento)
+            {
+                Nascimento = marker.Nascimento;
+                Nascimento.Bind(state);
+            }
+            else character.Bind(state);
             var shader = Resources.Load<Shader>("TrainingFeedback");
             ghost = new Material(shader) { name = "Clínche" };
             ghost.SetFloat("_Ghost", 1);
@@ -130,6 +136,14 @@ namespace NntMoba.Client
 
         private void Animate(FighterMove move, ArenaPoint origin, ArenaPoint direction, bool enhanced)
         {
+            if (state.IsNascimento)
+            {
+                delay = Nascimento.Perform(move);
+                Transform focus = state.AttackTarget != null ? pads[state.AttackTarget].Body.transform : null;
+                effects.Cast(move, origin, direction, enhanced, focus);
+                audio.Cast(move);
+                return;
+            }
             character.Perform(move, enhanced);
             delay = character.ContactDelay;
             sway = move is FighterMove.LowKick or FighterMove.Elbow ? -15 : 0;
@@ -153,7 +167,7 @@ namespace NntMoba.Client
 
         private void Impact(CombatTarget victim, HitKind kind, float amount)
         {
-            if (kind != HitKind.Immune) character.RenewGuard();
+            if (!state.IsNascimento && kind != HitKind.Immune) character.RenewGuard();
             var cue = new HitCue { Target = victim, Kind = kind, Damage = amount, Wait = delay, Sway = sway };
             if (victim == null)
             {
@@ -183,6 +197,7 @@ namespace NntMoba.Client
 
         private void Show(HitCue cue)
         {
+            if (cue.Target != null && !cue.Target.Visible) return;
             effects.Hit(cue.Target != null ? DisplayPosition(cue.Target) : state.Position, cue.Kind);
             audio.Hit(cue.Kind);
             if (cue.Target != null) pads[cue.Target].React(cue);
@@ -213,7 +228,8 @@ namespace NntMoba.Client
         public void Step(float dt, CombatTarget hover, ArenaPoint? cursor, Command? preview)
         {
             player.transform.position = ArenaProjection.ToWorld(state.Position, .35f);
-            character.Sample(dt);
+            if (state.IsNascimento) Nascimento.Sample(dt);
+            else character.Sample(dt);
             if (hot != state.Heated || clinched != state.Clinched)
             {
                 hot = state.Heated;
@@ -233,7 +249,8 @@ namespace NntMoba.Client
                 var pad = pair.Value;
                 var renderer = pad.Body;
                 var delta = ArenaProjection.ToWorld(state.Position, 0) - renderer.transform.position;
-                float tug = pad.PullTime > 0 ? 9 : 0;
+                renderer.enabled = target.Visible;
+                float tug = target.Dragged ? 24 : pad.PullTime > 0 ? 9 : 0;
                 if (target.Clinched)
                 {
                     float seconds = MuayThaiFighterConfig.ClinchDuration - state.ClinchLeft;
@@ -306,6 +323,13 @@ namespace NntMoba.Client
             state.Impact -= Impact;
             audio.Dispose();
             effects.Dispose();
+            if (player != null)
+            {
+                player.sharedMaterial = normal;
+                player.SetPropertyBlock(null);
+                if (character != null) character.Bind(null);
+            }
+            if (root != null) root.SetActive(false);
             Object.Destroy(root);
             Object.Destroy(ghost);
             Object.Destroy(dummy);

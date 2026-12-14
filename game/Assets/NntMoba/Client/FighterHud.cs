@@ -67,8 +67,8 @@ namespace NntMoba.Client
         private float W => Screen.width / Scale;
         private float H => Screen.height / Scale;
         private Rect Footer => new Rect((W - Width) / 2, H - Height - 18, Width, Height);
-        private Rect GuideRect => new Rect(16, 14, Help || fighter.Shooter != null ? 380 : 264,
-            Help ? 42 + Guide.Length * 26 : 30);
+        private Rect GuideRect => new Rect(16, 14, fighter.Shooter != null ? 512 : 400,
+            Help ? 42 + Instructions.Length * 26 : 30);
         private Rect MenuButton => new Rect(GuideRect.x+112, GuideRect.y, 151, 30);
         private Rect AimBanner => new Rect(Footer.x+56, Footer.y-32, Width-112, 29);
 
@@ -92,7 +92,10 @@ namespace NntMoba.Client
             var p = ToHud(pixel);
             var f = Footer;
             if (fighter.Clinched) f.yMin -= 32;
-            return f.Contains(p) || GuideRect.Contains(p) || (aiming && AimBanner.Contains(p));
+            var guide = GuideRect;
+            if (fighter.IsNascimento && fighter.Targets[0].Concealed &&
+                new Rect(guide.x+1, guide.yMax+4, 180, 24).Contains(p)) return true;
+            return f.Contains(p) || guide.Contains(p) || (aiming && AimBanner.Contains(p));
         }
 
         private void Impact(CombatTarget target, HitKind kind, float value)
@@ -111,15 +114,17 @@ namespace NntMoba.Client
                 n.Side = Mathf.Sign(enemy.x - player.x);
             if (numbers.Count > 0 && numbers[numbers.Count - 1].Target == target && numbers[numbers.Count - 1].Age == 0)
                 n.Side = -numbers[numbers.Count - 1].Side;
+            if (fighter.IsNascimento && target != null) n.Side = DamageSide(target, n.Side);
             switch (kind)
             {
                 case HitKind.Critical:
                     n.Size = 32; n.Caption = "CRÍTICO"; n.Color = new Color32(255, 139, 67, 255);
                     break;
                 case HitKind.Burst:
-                    n.Size = 34;
-                    n.Caption = target != null && target.Health <= 0 ? "EXECUÇÃO" : "IMPACTO";
-                    n.Color = Gold;
+                    n.Size = fighter.IsNascimento ? 29 : 34;
+                    n.Caption = target != null && target.Health <= 0 ? "EXECUÇÃO" :
+                        fighter.IsNascimento ? null : "IMPACTO";
+                    n.Color = fighter.IsNascimento ? new Color32(255, 119, 98, 255) : Gold;
                     break;
                 case HitKind.Immune:
                     n.Text = "IMUNE"; n.Color = Gold;
@@ -168,6 +173,7 @@ namespace NntMoba.Client
                 DrawNumbers();
                 DrawFooter(aim);
                 DrawGuide(!menuOpen && ClickedMenu(pixel));
+                DrawSwitch(!menuOpen && ClickedSwitch(pixel));
                 if (menuOpen) DrawControls(pixel);
             }
             finally { GUI.matrix = previous; }
@@ -184,10 +190,16 @@ namespace NntMoba.Client
             Label(r.x+117, r.y+3, 38, 24, "ESC", 13, Gold);
             Label(r.x+154, r.y+3, 104, 24, "CONTROLES", 13, Snow);
             if (fighter.Shooter != null)
-                Label(r.x+264, r.y+3, 108, 24, "F6   •   ATIVO", 12, Coral);
+                Label(r.x+398, r.y+3, 108, 24, "F6   •   ATIVO", 12, Coral);
+            if (fighter.IsNascimento && fighter.Targets[0].Concealed)
+            {
+                Box(r.x+1, r.yMax+4, 180, 24, Ink, 4);
+                Label(r.x+5, r.yMax+4, 172, 24, fighter.Targets[0].Visible ?
+                    "F8    ·    01 REVELADO" : "F8    ·    01 OCULTO", 12, Coral);
+            }
             if (!Help) return;
-            for (int i = 0; i < Guide.Length; i++)
-                Label(r.x+15, r.y+34+i*26, 350, 24, Guide[i], 13, i < 8 ? Snow : Quiet, TextAnchor.MiddleLeft);
+            for (int i = 0; i < Instructions.Length; i++)
+                Label(r.x+15, r.y+34+i*26, 370, 24, Instructions[i], 13, i < 8 ? Snow : Quiet, TextAnchor.MiddleLeft);
         }
 
         private void DrawFooter(Command? aim)
@@ -197,12 +209,14 @@ namespace NntMoba.Client
             bool clinch = fighter.Clinched;
             bool gold = fighter.Heated || clinch;
             Panel(r, gold ? Gold : Edge);
-            Icon(x+12, y+14, 36, Mark.Tiger, Gold);
-            Label(x+55, y+13, 160, 21, "TIGRE NA BRASA", 16, Snow, TextAnchor.MiddleLeft);
-            string state = clinch ? "CLÍNCHE" : fighter.Shield > 0 ? "ESCUDO" :
+            Icon(x+12, y+10, 36, fighter.IsNascimento ? Mark.Wolf : Mark.Tiger, fighter.IsNascimento ? Coral : Gold);
+            Label(x+55, y+13, 160, 21, fighter.IsNascimento ? "NASCIMENTO" : "TIGRE NA BRASA",
+                16, Snow, TextAnchor.MiddleLeft);
+            string state = fighter.IsNascimento ? fighter.RoarLeft > 0 ? "RUGIDO" :
+                fighter.IsWorgen ? "WORGEN" : "HUMANO" : clinch ? "CLÍNCHE" : fighter.Shield > 0 ? "ESCUDO" :
                 fighter.RegenLeft > 0 ? "DEFESA" : fighter.Heated ? "AQUECIDO" :
                 fighter.InCombat ? "EM COMBATE" : "TREINO";
-            Label(x+203, y+13, 94, 21, state, 11, gold ? Gold : Quiet, TextAnchor.MiddleRight);
+            Label(x+203, y+13, 94, 21, state, 11, fighter.IsWorgen ? Coral : gold ? Gold : Quiet, TextAnchor.MiddleRight);
             Vitals(x+17, y+51, 279, 15, true);
             if (clinch)
             {
@@ -232,18 +246,18 @@ namespace NntMoba.Client
                 var outline = aim == (Command)i ? Snow : gold ? Gold : cd > 0 ? Slate : Edge;
                 Box(left, y+10, 85, 83, outline, 6);
                 Box(left+1.5f, y+11.5f, 82, 80, gold ? new Color32(54, 41, 26, 255) : Slate, 5);
-                var mark = (Mark)((int)(clinch ? Mark.Throw : Mark.Foot) + i);
-                Icon(left+26, y+15, 33, mark, cd > 0 ? Edge : gold ? Gold : Snow);
+                var mark = clinch ? (Mark)((int)Mark.Throw + i) : SlotIcon(i);
+                Icon(left+26, y+15, 33, mark, cd > 0 ? Edge : fighter.IsWorgen ? Coral : gold ? Gold : Snow);
                 if (cd > 0)
                 {
                     Box(left+2, y+12, 81, 78, new Color(0, .025f, .055f, .65f), 4);
                     Label(left, y+15, 85, 34, Seconds(cd), 22, Snow);
                 }
                 Label(left+3, y+13, 20, 20, Keys[i], 14, gold ? Gold : Quiet);
-                var mode = Settings.EffectiveMode((Skill)i, clinch);
+                var mode = ControlSettings.IsInstant((Skill)i, fighter) ? CastMode.QuickCast : Settings[(Skill)i];
                 Box(left+31, y+50, 23, 15, ModeColor(mode), 4);
                 Label(left+31, y+49, 23, 16, Letters[(int)mode], 11, Ink);
-                Label(left, y+65, 85, 23, clinch ? Choices[i] : Names[i], 13, cd > 0 ? Quiet : Snow);
+                Label(left, y+65, 85, 23, clinch ? Choices[i] : SlotNames[i], 13, cd > 0 ? Quiet : Snow);
             }
         }
 
@@ -251,7 +265,10 @@ namespace NntMoba.Client
         {
             if (command == Command.AttackMove) return "A-MOVE    ·    Clique esquerdo confirma    ·    RMB ou Esc cancela";
             bool normal = Settings[(Skill)command] == CastMode.Normal;
-            var name = fighter.Clinched ? Choices[0] : Names[(int)command];
+            if (fighter.IsCharging)
+                return normal ? "Perfurante    ·    Clique esquerdo para disparar    ·    Esc cancela" :
+                    "Perfurante    ·    Solte Q ou clique para disparar    ·    Esc cancela";
+            var name = fighter.Clinched ? Choices[0] : SlotNames[(int)command];
             var action = normal ? "Clique esquerdo" : "Solte " + Keys[(int)command];
             return name + "    ·    " + action + " para lançar    ·    RMB ou Esc cancela";
         }
@@ -261,12 +278,18 @@ namespace NntMoba.Client
 
         private void Vitals(float x, float y, float width, float height, bool large)
         {
-            float hp = fighter.Health / MaxHealth;
+            float hp = fighter.Health / fighter.HealthCap;
             float resource = fighter.Lombra / MaxLombra;
             float row = y + height + (large ? 7 : 3);
             Bar(x, y, width, height, hp, Green);
             if (fighter.Shield > 0)
                 Box(x, y, width * fighter.Shield / MaxHealth, height, new Color32(180, 246, 255, 240), 1);
+            if (fighter.IsNascimento)
+            {
+                DrawNascimentoBars(x, row, width, height, large);
+                if (large) Value(y, "VIDA", $"{Mathf.CeilToInt(fighter.Health)} / {fighter.HealthCap:0}");
+                return;
+            }
             Bar(x, row, width, height, resource, fighter.Heated ? Gold : Blue);
             float threshold = x + width * Hot / MaxLombra;
             Box(threshold-1.5f, row-2, 3, height+4, Ink);
@@ -288,8 +311,10 @@ namespace NntMoba.Client
             {
                 var p = i == 0 ? fighter.Position : presentation.DisplayPosition(fighter.Targets[i-1]);
                 float height = i == 0 ? ArenaGreybox.PlayerHeight : FighterView.DummyHeight;
-                if (i == 0 && fighter.Dashing) height += 1.5f * Arena.Scale;
+                if (i == 0 && fighter.IsWorgen) height *= 1.25f;
+                if (i == 0 && fighter.Dashing && !fighter.IsNascimento) height += 1.5f * Arena.Scale;
                 bodies[i] = default;
+                if (i > 0 && !fighter.Targets[i-1].Visible) continue;
                 if (!ScreenPoint(p, height, out var point)) continue;
                 var foot = ArenaProjection.ToWorld(p, 0);
                 float bottom = (Screen.height - camera.WorldToScreenPoint(foot).y) / Scale;
@@ -353,10 +378,12 @@ namespace NntMoba.Client
                 string tag = target.Clinched ? "CLINCH" :
                     target.Health <= 0 ? target.RecoveryLocked ? "F6  •  PAUSA" : $"VOLTA  {Seconds(target.Recovery)}" :
                     presentation.ShowStun(target) ? "STUN" : target.MiniRemaining > 0 ? "MINI-STUN" :
+                    fighter.IsNascimento && NascimentoTag(target) is string statusTag ? statusTag :
                     target.Slow > 0 ? $"SLOW  {Mathf.CeilToInt(target.Slow * 100)}%" :
                     shooter ? "F6  •  ATIVO" : null;
                 if (tag != null)
-                    Shadow(x-8, y-20, width+16, 20, tag, 13, target.Slow > 0 && target.CanAct ? Snow : Gold);
+                    Shadow(x-8, y-20, width+16, 20, tag, 13, fighter.IsNascimento ? Snow :
+                        target.Slow > 0 && target.CanAct ? Snow : Gold);
             }
         }
 
@@ -388,6 +415,7 @@ namespace NntMoba.Client
             for (int i = 0; i < numbers.Count; i++)
             {
                 var n = numbers[i];
+                if (n.Target != null && !n.Target.Visible) continue;
                 if (!ScreenPoint(n.Target == null ? n.Point : presentation.DisplayPosition(n.Target), ArenaGreybox.PlayerHeight, out var p)) continue;
                 var color = n.Color;
                 color.a = Mathf.Clamp01((.92f - n.Age) * 5);
@@ -397,11 +425,28 @@ namespace NntMoba.Client
                 float x = p.x + n.Side * (69 + 28 * n.Age + n.Offset);
                 float top = n.Caption == null ? 20 : 37;
                 var span = new Rect(x-half, y-top, 2*half, top+22);
-                // Send overlapping numbers outwards and keep the extra offset
-                // as they rise, so the text never jumps back across a health bar.
                 var free = FreeSpace(span, n.Side);
-                n.Offset += Mathf.Abs(free.x - span.x);
-                numbers[i] = n;
+                if (fighter.IsNascimento)
+                {
+                    // Moving a group with R changes screen neighbours every frame.
+                    // Stack successive hits locally instead of accumulating that drift.
+                    if (Mathf.Abs(free.x - span.x) > 55)
+                    {
+                        var below = span;
+                        below.y += span.height + 3;
+                        var row = FreeSpace(below, n.Side);
+                        if (row.yMax < Footer.yMin && Mathf.Abs(row.x - span.x) < Mathf.Abs(free.x - span.x))
+                        {
+                            y += row.y - span.y;
+                            free = row;
+                        }
+                    }
+                }
+                else
+                {
+                    n.Offset += Mathf.Abs(free.x - span.x);
+                    numbers[i] = n;
+                }
                 occupied.Add(free);
                 x = Mathf.Clamp(free.center.x, half, W - half);
                 Shadow(x-68, y-22, 136, 44, n.Text, size, color);

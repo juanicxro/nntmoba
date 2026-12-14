@@ -23,6 +23,9 @@ namespace NntMoba.Client
         public CastMode EffectiveMode(Skill slot, bool clinched) =>
             IsInstant(slot, clinched) ? CastMode.QuickCast : this[slot];
 
+        internal static bool IsInstant(Skill slot, FighterState fighter) =>
+            fighter.IsNascimento ? slot == Skill.W && fighter.IsWorgen : IsInstant(slot, fighter.Clinched);
+
         internal static bool IsInstant(Skill slot, bool clinched) =>
             slot == Skill.W || (clinched && slot == Skill.E);
 

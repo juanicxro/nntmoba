@@ -599,6 +599,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   input: {fileID: 330585549}
   characterPrefab: {fileID: 1749155044932744754, guid: 11ea3d855c0f29142a42b3d2ff3a93ef, type: 3}
+  nascimentoPrefab: {fileID: 6015233383634029333, guid: 4d355d1d1570f6542b53212d99996d0e, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -52,7 +52,7 @@ namespace NntMoba.Client
             Bind(Command.Stop, "<Keyboard>/s");
             Bind(Command.Menu, "<Keyboard>/escape");
             Bind(Command.Q, "<Keyboard>/q", true);
-            Bind(Command.W, "<Keyboard>/w");
+            Bind(Command.W, "<Keyboard>/w", true);
             Bind(Command.E, "<Keyboard>/e", true);
             Bind(Command.R, "<Keyboard>/r", true);
         }

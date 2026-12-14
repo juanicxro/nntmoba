@@ -9,6 +9,7 @@ namespace NntMoba.Client
     internal sealed class TrainingArena : IDisposable
     {
         public FighterState State { get; }
+        public bool SwitchRequested { get; private set; }
 
         private readonly ArenaInput input;
         private readonly Camera camera;
@@ -16,11 +17,12 @@ namespace NntMoba.Client
         private readonly FighterView view;
         private readonly FighterControls controls;
 
-        public TrainingArena(LocalMarker player, MarkerState body, ArenaInput input)
+        public TrainingArena(LocalMarker player, MarkerState body, ArenaInput input, FighterKind kind)
         {
             this.input = input;
             camera = input.GetComponent<Camera>();
-            State = new FighterState(body, TrainingTargets());
+            var targets = TrainingTargets(kind == FighterKind.Nascimento ? NascimentoConfig.TrainingArmor : 0);
+            State = new FighterState(body, targets, kind: kind);
             view = new FighterView(player, State);
             hud = new FighterHud(State, camera, view);
             controls = new FighterControls(input, State, hud, view, Pick);
@@ -36,12 +38,22 @@ namespace NntMoba.Client
             if (keys != null && input.isActiveAndEnabled && !input.MenuOpen)
             {
                 if (keys.f1Key.wasPressedThisFrame) hud.Help = !hud.Help;
-                if (keys.f3Key.wasPressedThisFrame) State.ReceiveDamage(MaxHealth * TestDamageRatio);
-                if (keys.f4Key.wasPressedThisFrame) State.CycleLombra();
+                if (keys.f3Key.wasPressedThisFrame) State.ReceiveDamage(State.HealthCap * TestDamageRatio);
+                if (keys.f4Key.wasPressedThisFrame)
+                {
+                    if (State.IsNascimento)
+                        foreach (var target in State.Targets) target.Heal(NascimentoConfig.TestHeal);
+                    else State.CycleLombra();
+                }
                 if (keys.f5Key.wasPressedThisFrame) State.ResetCooldowns();
                 if (keys.f6Key.wasPressedThisFrame) State.ToggleShooter();
+                if (keys.f7Key.wasPressedThisFrame) SwitchRequested = true;
+                if (State.IsNascimento && keys.f8Key.wasPressedThisFrame)
+                    State.Targets[0].Concealed = !State.Targets[0].Concealed;
             }
 
+            SwitchRequested |= controls.SwitchRequested;
+            if (SwitchRequested) return;
             controls.AfterStep(dt);
             ArenaPoint? cursor = null;
             var ray = input.CursorRay;

@@ -1,7 +1,8 @@
 # nntmoba
 
 **O foco atual é o cliente Windows.** Abra o jogo sem parâmetros para
-[treinar com o Tigre na Brasa](#treinar-com-o-tigre-na-brasa). Em rede, o
+[treinar com o Tigre na Brasa](#treinar-com-o-tigre-na-brasa) ou use **F7** para
+[assumir o Nascimento](#treinar-com-o-nascimento). Em rede, o
 protótipo conecta dois jogadores a um servidor dedicado Linux. O servidor
 valida o destino e envia as posições aos dois clientes.
 
@@ -50,6 +51,56 @@ Em uma cópia limpa, o último comando não exibe arquivos.
 
 Para preparar os builds Linux no Windows, inclua os módulos **Linux Build
 Support (Mono)** e **Linux Dedicated Server Build Support** no editor.
+
+## Treinar com o Nascimento
+
+No treino local, **F7** ou o nome do outro campeão no canto superior esquerdo
+troca de personagem e reinicia os três alvos. Para entrar direto com o
+Nascimento no Windows, a partir da raiz do repositório, execute
+
+```powershell
+.\game\Builds\Windows\nntmoba.exe -champion nascimento
+```
+
+Mire no chão aos pés do boneco **02**. Lance **W**, segure **Q** por um
+segundo e solte. O feixe detona a zona, enraíza os alvos por 1,1 s e os
+expõe por 4 s. O anel vermelho indica armadura reduzida em 15%.
+
+| Tecla | Humano | Worgen |
+|---|---|---|
+| Botão direito ou A | Ataca à distância. | Causa 30% a mais de dano base em corpo a corpo. Com lampejos, cruza o alvo, cura e recupera 1 s da recarga do W por acerto. |
+| Q | Carrega por até 1 s. Durante a carga, o botão direito move a 80% da velocidade. O disparo atravessa tropas e para no primeiro campeão ou obstáculo. | Avança e corta em arco. Consome a marca para causar dano extra e reduzir a cura por 3 s. |
+| W | Posiciona uma brecha por 3,5 s. Revela os alvos e reduz em 30% a velocidade na área. | Gira imediatamente. Recebe dois lampejos por campeão ou boneco e um por tropa ou monstro, até três por 4 s. |
+| E | Avança como Worgen. O contato com um alvo exposto concede um lampejo. | Rola de volta à forma humana e ganha 25% de velocidade por 1 s ao sair. |
+| R | Anuncia o avanço com um rugido de 0,45 s e vira Worgen. | Avança de imediato. Em ambas as formas, arrasta o grupo e finaliza com dano baseado na vida perdida. |
+
+Depois de **W + Q**, use **E → W** e ataque o alvo com o botão direito.
+Observe o zigue-zague. Use **S** para parar, mire o **R** e finalize com
+**Q**. O Worgen corre mais ao perseguir um inimigo exposto ou abaixo de 45%
+de vida. **Q e W** têm recargas próprias por forma. O **E** compartilha 5 s
+e o **R** também tem recarga única.
+
+Os [controles do PC](#controles-no-pc) valem para as duas formas. O Q humano
+dispara ao soltar ou clicar com o botão esquerdo em Quick Cast e On Release.
+No modo Normal, soltar fixa a potência até confirmar com o botão esquerdo.
+**Esc** ou **S** cancela sem gastar a habilidade. O W do Worgen sempre é instantâneo.
+
+**F1** mostra a ajuda. **F3** tira vida do jogador, **F4** tenta curar
+250 de vida de cada alvo para conferir Feridas, **F5** libera todas as
+recargas e **F6** alterna o atirador. **F8** simula a ocultação do alvo
+01 para testar a revelação do W. A arena ainda não contém moitas funcionais.
+
+A [demonstração do combo](tools/unity/evidence/nascimento/Nascimento.mp4)
+mostra o treino no cliente Windows em 1440 × 810 a 60 quadros por segundo.
+A gravação é silenciosa e usa entradas simuladas de mouse e teclado.
+
+O [ajuste do kit](game/Assets/NntMoba/Simulation/NascimentoConfig.cs) inclui
+os valores provisórios de dano, alcance e recarga e a armadura dos alvos.
+Os [modelos de origem](assets/characters/nascimento/) usam um rig por forma.
+Para atualizar os FBX e os mapas de material, execute
+`blender -b --factory-startup --python-exit-code 1 -P tools/unity/export_nascimento.py`
+com o editor fechado. No Unity, use **NNT MOBA → Nascimento → Rebuild avatar**.
+Esse passo só é necessário ao alterar os modelos.
 
 ## Treinar com o Tigre na Brasa
 

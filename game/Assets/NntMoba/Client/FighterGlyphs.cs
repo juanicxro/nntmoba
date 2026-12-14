@@ -7,8 +7,12 @@ namespace NntMoba.Client
     // for cooldowns and enhanced casts without rebuilding textures every frame.
     internal sealed class FighterGlyphs : IDisposable
     {
-        public enum Mark { Tiger, Foot, Smoke, Elbow, Claws, Throw, Knees, Finish }
-        private readonly Texture2D[] icons = new Texture2D[8];
+        public enum Mark
+        {
+            Tiger, Foot, Smoke, Elbow, Claws, Throw, Knees, Finish,
+            Wolf, Pierce, Breach, Advance, Hunt, Spin, Roll
+        }
+        private readonly Texture2D[] icons = new Texture2D[(int)Mark.Roll + 1];
         public Texture2D this[Mark mark] => icons[(int)mark];
 
         public FighterGlyphs()
@@ -44,6 +48,45 @@ namespace NntMoba.Client
             }
             switch (mark)
             {
+                case Mark.Wolf:
+                    Path(2, 4,3, 12,8, 16,7, 20,8, 28,3, 26,14, 29,18, 23,18, 21,24, 16,29,
+                        11,24, 9,18, 3,18, 6,14, 4,3);
+                    Path(2.4f, 9,13, 13,16);
+                    Path(2.4f, 23,13, 19,16);
+                    Path(2.5f, 14,21, 18,21, 16,23, 14,21);
+                    break;
+                case Mark.Pierce:
+                    Path(2.8f, 4,28, 26,6);
+                    Path(1.6f, 17,5, 28,4, 27,15);
+                    Path(1.7f, 4,19, 14,9);
+                    Path(1.7f, 13,28, 22,19);
+                    break;
+                case Mark.Breach:
+                    Path(2.2f, 11,6, 21,6, 21,20, 16,23, 11,20, 11,6);
+                    Path(2, 14,3, 18,3);
+                    Path(2, 11,12, 21,12);
+                    Path(1.8f, 7,17, 3,21, 6,25, 16,28, 26,25, 29,21, 25,17);
+                    break;
+                case Mark.Advance:
+                    Path(3, 16,5, 28,16, 16,27);
+                    Path(2.4f, 7,7, 17,16, 7,25);
+                    Path(1.6f, 3,13, 6,16, 3,19);
+                    break;
+                case Mark.Hunt:
+                    Path(2.5f, 3,7, 10,13, 14,22, 4,17);
+                    Path(2.5f, 29,7, 22,13, 18,22, 28,17);
+                    Path(2, 16,4, 16,15);
+                    Path(2, 8,24, 16,28, 24,24);
+                    break;
+                case Mark.Spin:
+                    Path(2.6f, 4,18, 6,11, 12,6, 21,5, 27,9, 19,10);
+                    Path(2.6f, 28,14, 26,21, 20,26, 11,27, 5,23, 13,22);
+                    Path(2, 11,16, 16,13, 21,16, 16,19, 11,16);
+                    break;
+                case Mark.Roll:
+                    Path(2.5f, 3,11, 15,7, 23,9, 28,15, 26,23, 15,26, 9,22, 10,17, 17,15);
+                    Path(2.5f, 8,4, 3,11, 10,13);
+                    break;
                 case Mark.Tiger:
                     Path(1.8f, 3,5, 10,7, 16,5, 22,7, 29,5, 27,13, 29,19, 22,26, 16,29, 10,26, 3,19, 5,13, 3,5);
                     Path(2.6f, 16,7, 16,13);

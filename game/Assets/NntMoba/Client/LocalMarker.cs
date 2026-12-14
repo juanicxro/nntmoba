@@ -7,12 +7,13 @@ namespace NntMoba.Client
     public sealed class LocalMarker : MonoBehaviour
     {
         internal TigreAvatar Character { get; private set; }
+        internal NascimentoAvatar Nascimento { get; private set; }
         internal bool Tracked { get; private set; }
 
 #if !UNITY_SERVER || UNITY_EDITOR
         [SerializeField] private ArenaInput input = null;
         [SerializeField] private TigreAvatar characterPrefab;
-        private readonly MarkerState marker = new MarkerState(new ArenaPoint(-Arena.SpawnOffset, 0));
+        [SerializeField] private NascimentoAvatar nascimentoPrefab;
         private Mesh ring;
         private TrainingArena training;
         public FighterState Fighter => training?.State;
@@ -47,10 +48,32 @@ namespace NntMoba.Client
         private void Start()
         {
             if (!gameObject.scene.isLoaded) return;
-            training = new TrainingArena(this, marker, input);
+            var args = System.Environment.GetCommandLineArgs();
+            int index = System.Array.IndexOf(args, "-champion");
+            bool startNascimento = index >= 0 && index + 1 < args.Length &&
+                string.Equals(args[index + 1], "nascimento", System.StringComparison.OrdinalIgnoreCase);
+            StartTraining(startNascimento ? FighterKind.Nascimento : FighterKind.Tigre);
         }
 
-        private void Update() => training?.Step(Time.deltaTime);
+        private void StartTraining(FighterKind kind)
+        {
+            training?.Dispose();
+            bool alternate = kind == FighterKind.Nascimento;
+            Character.gameObject.SetActive(!alternate);
+            if (alternate && Nascimento == null) Nascimento = Instantiate(nascimentoPrefab, transform, false);
+            if (Nascimento != null) Nascimento.gameObject.SetActive(alternate);
+            var marker = new MarkerState(new ArenaPoint(-Arena.SpawnOffset, 0));
+            transform.position = ArenaProjection.ToWorld(marker.Position, .35f);
+            training = new TrainingArena(this, marker, input, kind);
+        }
+
+        private void Update()
+        {
+            if (training == null) return;
+            training.Step(Time.deltaTime);
+            if (training.SwitchRequested)
+                StartTraining(Fighter.IsNascimento ? FighterKind.Tigre : FighterKind.Nascimento);
+        }
 
         private void OnGUI()
         {
@@ -67,7 +90,8 @@ namespace NntMoba.Client
         internal void ShowSilhouette(bool visible)
         {
             Tracked = visible;
-            if (Character != null) Character.Appearance();
+            if (Character != null && Character.isActiveAndEnabled) Character.Appearance();
+            if (Nascimento != null && Nascimento.isActiveAndEnabled) Nascimento.Appearance();
         }
 
         public void PresentSnapshot(Vector3 delta, bool atDestination)

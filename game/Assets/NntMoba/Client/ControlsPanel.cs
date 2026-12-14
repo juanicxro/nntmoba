@@ -72,9 +72,9 @@ namespace NntMoba.Client
                 float top = ModeButton(0, slot).y;
                 var mode = Settings[(Skill)slot];
                 mixed |= mode != Settings.Global;
-                Icon(31, top+6, 28, (Mark)((int)Mark.Foot + slot), Quiet);
+                Icon(31, top+6, 28, SlotIcon(slot), Quiet);
                 Label(63, top, 32, 40, Keys[slot], 16, Gold);
-                Label(103, top, 108, 40, Names[slot], 15, Snow, TextAnchor.MiddleLeft);
+                Label(103, top, 108, 40, SlotNames[slot], 15, Snow, TextAnchor.MiddleLeft);
                 for (int col = 0; col < 3; col++)
                 {
                     var r = ModeButton(col, slot);
@@ -95,7 +95,9 @@ namespace NntMoba.Client
                 Label(r.x+43, r.y+5, 115, 26, ModeNames[col], 15, Snow, TextAnchor.MiddleLeft);
                 Label(r.x, r.y+30, r.width, 20, ModeActions[col], 13, Quiet);
             }
-            Label(31, 378, 680, 24, "W sempre dispara ao pressionar. No clínche, isso também vale para E.",
+            Label(31, 378, 680, 24, fighter.IsNascimento ?
+                "Segure Q humano para carregar. O W do Worgen é sempre instantâneo." :
+                "W sempre dispara ao pressionar. No clínche, isso também vale para E.",
                 13, Quiet, TextAnchor.MiddleLeft);
 
             Section(420, "MOVIMENTO E ATAQUE", 187);
